@@ -1091,7 +1091,7 @@ table { max-width:100%; }
 <div class="field"><label for="amount">Фиксированный номинал · USDT</label><select id="amount"><option value="100">100 USDT</option><option value="250">250 USDT</option><option value="500">500 USDT</option><option value="750">750 USDT</option><option value="1000">1 000 USDT</option><option value="2500">2 500 USDT</option><option value="5000">5 000 USDT</option><option value="7500">7 500 USDT</option><option value="10000">10 000 USDT</option><option value="25000">25 000 USDT</option><option value="50000">50 000 USDT</option><option value="75000">75 000 USDT</option><option value="100000">100 000 USDT</option></select><div class="hint">Можно выбрать только номинал из фиксированного списка.</div></div>
 <div class="field"><label for="rate">Фиксированный курс подтяжки · USDT за 1 ECR</label><input id="rate" type="number" min="0.00000001" step="any" value="25" readonly aria-readonly="true" inputmode="none"></div>
 <div class="field"><label>Срок и выплата</label><div class="metric"><strong>30 дней</strong><span>Выплата единой суммой в конце 30-го начисления</span></div></div>
-<div class="hint" id="dailyHint">Курс ECR фиксированный — 25 USDT за 1 ECR. Он установлен автоматически и доступен только для просмотра.</div></section>
+<div class="hint" id="dailyHint">Курс ECR фиксированный — 27 USDT за 1 ECR. Он установлен автоматически и доступен только для просмотра.</div></section>
 <section class="card result"><h2>📊 Результат расчёта</h2><div class="tariff"><span>Применённый процент</span><strong id="pct">+10,1%</strong><span id="threshold">Порог тарифа: 100 USDT</span></div><div class="metrics">
 <div class="metric"><span>Начальный номинал</span><strong id="principal">100 USDT</strong></div>
 <div class="metric"><span>Результат за 30 дней</span><strong id="profit">10,10 USDT</strong></div>
@@ -1138,7 +1138,7 @@ table { max-width:100%; }
   <h2 id="usageTitle">ℹ️ Как пользоваться VIP Fast Flow</h2>
   <ol class="usage-steps">
     <li><strong>Выберите номинал.</strong> Укажите сумму USDT из фиксированного списка.</li>
-    <li><strong>Проверьте фиксированный курс ECR.</strong> Он установлен автоматически — 25 USDT за 1 ECR — и недоступен для ручного изменения.</li>
+    <li><strong>Проверьте фиксированный курс ECR.</strong> Он установлен автоматически — 27 USDT за 1 ECR — и недоступен для ручного изменения.</li>
     <li><strong>Проверьте расчёт.</strong> Симулятор автоматически применит тариф выбранного номинала и покажет результат за 30 дней.</li>
     <li><strong>Посмотрите количество ECR.</strong> Оно рассчитывается автоматически по фиксированному курсу.</li>
     <li><strong>Скопируйте результат.</strong> Нажмите «Скопировать расчёт», чтобы сохранить параметры и итоговые значения.</li>
@@ -1156,7 +1156,7 @@ table { max-width:100%; }
   const amount = document.getElementById('amount');
   
   const rate = document.getElementById('rate');
-  const FIXED_ECR_RATE = 25;
+  const FIXED_ECR_RATE = 27;
   rate.value = String(FIXED_ECR_RATE);
   rate.readOnly = true; rate.setAttribute('readonly', ''); rate.setAttribute('aria-readonly', 'true'); rate.setAttribute('inputmode', 'none');
   const $ = id => document.getElementById(id);

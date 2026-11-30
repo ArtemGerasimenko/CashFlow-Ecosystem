@@ -668,7 +668,7 @@ const markets={
  RU:{name:'RUB',label:'Россия',rows:scaleRows([1000,2500,5000,10000,25000,50000,100000])}
 };
 const $=id=>document.getElementById(id),fmt=(n,d=2)=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
-const rateValues={VIP:'25',EU:'25',ES:'25',UK:'25',PL:'100',CN:'180',KG:'2500'};
+const rateValues={VIP:'27',EU:'25',ES:'25',UK:'20',PL:'100',CN:'180',KG:'2500'};
 const minimumDeposits={VIP:100,EU:10,ES:10,UK:10,PL:50,CN:100,KG:1000,RU:1000};
 let market=$('market').value||'VIP';
 const selectedYear=()=>Number(document.querySelector('input[name="period"]:checked').value);

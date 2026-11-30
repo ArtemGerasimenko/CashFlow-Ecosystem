@@ -808,7 +808,7 @@ const tiersByMarket = {
 function getTiers(){ return tiersByMarket[document.querySelector('#market').value] || tiersByMarket.ES; }
 const marketNames = {ES:'🇪🇸 Испания',EU:'🇪🇺 Европа',GB:'🇬🇧 Британия',PL:'🇵🇱 Польша',CN:'🇨🇳 Китай',KG:'🇰🇬 Кыргызстан',RU:'🇷🇺 Россия'};
 const marketCurrency = {ES:'EUR',EU:'EUR',GB:'GBP',PL:'PLN',CN:'CNY',KG:'KGS',RU:'RUB'};
-const marketRate = {ES:25,EU:25,GB:25,PL:100,CN:180,KG:2500,RU:''};
+const marketRate = {ES:25,EU:25,GB:20,PL:100,CN:180,KG:2500,RU:''};
 const minDepositByMarket = {ES:1,EU:1,GB:1,PL:1,CN:1,KG:100,RU:100};
 function getMinThreshold(market=document.querySelector('#market').value){ return minDepositByMarket[market] ?? 1; }
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
