@@ -30,6 +30,7 @@ transition:transform .2s,filter .2s,box-shadow .2s}
 .card:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 0 13px var(--accent),0 0 34px var(--glow),inset 0 1px 0 #ffffff35}
 .card:focus-visible{outline:3px solid white;outline-offset:4px}
 .card.growing,.card.year,.card.cumulative{--accent:#12cfff;--glow:rgba(0,190,255,.38)}
+
 .card.vip{--accent:#ffc34d;--glow:rgba(255,178,40,.4);background:radial-gradient(ellipse at 0 50%,rgba(255,176,38,.2),transparent 48%),linear-gradient(115deg,#33263b,#14213e 62%,#08162f)}
 .art{position:relative;z-index:1;display:grid;place-items:center;height:100%;min-height:164px;border-right:1px solid #2686d66b;background:linear-gradient(90deg,#0b3a7022,transparent);font-size:clamp(4.2rem,8vw,5.6rem);filter:drop-shadow(0 8px 12px #0009)}
 .content{position:relative;z-index:1;min-width:0;padding:17px 23px}
@@ -632,6 +633,11 @@ table { max-width:100%; }
 <a class="card cumulative" href="cumulative-flow.html">
 <div aria-hidden="true" class="art">📊</div>
 <div class="content"><h2>Cumulative Flow</h2><p>Симулятор накопительного потока</p><div class="tags"><span class="tag">▦ Накопление</span></div></div>
+<span aria-hidden="true" class="arrow">›</span>
+</a>
+<a class="card stable" href="stable-flow.html">
+<div aria-hidden="true" class="art">⚖️</div>
+<div class="content"><h2>Стабильный Поток</h2><p>Симулятор стабильного потока · Россия</p><div class="tags"><span class="tag">▦ Фиксированные выплаты · 300 дней</span></div></div>
 <span aria-hidden="true" class="arrow">›</span>
 </a>
 </section>
