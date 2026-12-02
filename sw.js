@@ -1,4 +1,4 @@
-const CACHE_NAME = "cashflow-ecosystem-v5";
+const CACHE_NAME = "cashflow-ecosystem-v6";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const APP_FILES = [
   "./withdrawal-calculator.html",
   "./manifest.webmanifest",
   "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/icon-512.png",
+  "./assets/cashflow-withdrawal-logo-v2.webp",
+  "./assets/cashflow-withdrawal-calculator-logo.webp"
 ];
 
 self.addEventListener("install", event => {
