@@ -817,28 +817,15 @@ table { max-width:100%; }
  const cancelBtn=modal.querySelector('#referralCancel');
  const feedback=modal.querySelector('#referralFeedback');
  let pendingUrl='',selected='';
- function showContactPrompt(destination){
-  let prompt=document.getElementById('cashflowContactPrompt');
-  if(!prompt){
-   prompt=document.createElement('div');
-   prompt.id='cashflowContactPrompt';
-   prompt.className='referral-modal is-open';
-   prompt.setAttribute('role','dialog');
-   prompt.setAttribute('aria-modal','true');
-   prompt.innerHTML='<div class="referral-dialog" role="document"><h2>🤝 СВЯЖИТЕСЬ С АРТЁМОМ</h2><p class="referral-warning">Чтобы получить помощь с регистрацией и подключением к CashFlow, пожалуйста, свяжитесь со мной в личном Telegram.</p><div class="referral-actions"><button type="button" class="referral-cancel" id="cashflowContactClose">Закрыть</button><a class="referral-continue" id="cashflowContactTelegram" href="https://t.me/ArtLiveChatMercury" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Связаться с Артёмом</a></div></div>';
-   document.body.appendChild(prompt);
-   prompt.querySelector('#cashflowContactClose').addEventListener('click',()=>prompt.classList.remove('is-open'));
-   prompt.addEventListener('click',e=>{if(e.target===prompt)prompt.classList.remove('is-open');});
-  }
-  prompt.classList.add('is-open');
- }
  function close(){modal.classList.remove('is-open');pendingUrl='';selected='';options.forEach(b=>b.setAttribute('aria-pressed','false'));continueBtn.disabled=true;feedback.classList.remove('show');feedback.textContent='';}
  function open(url){pendingUrl=url;selected='';options.forEach(b=>b.setAttribute('aria-pressed','false'));continueBtn.disabled=true;feedback.classList.remove('show');feedback.textContent='';modal.classList.add('is-open');cancelBtn.focus();}
  document.addEventListener('click',e=>{
   const link=e.target.closest('a[href]');
   if(!link)return;
   const label=(link.innerText||link.textContent||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('ru');
-  if(!label.includes('ПЕРЕЙТИ К РЕГИСТРАЦИИ'))return;
+  let isReferral=false;
+  try{isReferral=/\/ref(?:\/|$)/i.test(new URL(link.href,location.href).pathname);}catch(_){}
+  if(!isReferral&&!label.includes('ПЕРЕЙТИ К РЕГИСТРАЦИИ'))return;
   e.preventDefault();e.stopPropagation();open(link.href);
  },true);
  options.forEach(btn=>btn.addEventListener('click',()=>{
@@ -863,7 +850,7 @@ table { max-width:100%; }
   }
   const destination=pendingUrl;
   close();
-  showContactPrompt(destination);
+  window.location.assign(destination);
  });
  cancelBtn.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
