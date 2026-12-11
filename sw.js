@@ -1,4 +1,4 @@
-const CACHE_NAME = "cashflow-ecosystem-v7";
+const CACHE_NAME = "cashflow-ecosystem-v10";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -8,12 +8,14 @@ const APP_FILES = [
   "./vip-fast-flow.html",
   "./year-flow.html",
   "./cumulative-flow.html",
-  "./withdrawal-calculator.html",
   "./manifest.webmanifest",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/cashflow-withdrawal-logo-v2.webp",
-  "./assets/cashflow-withdrawal-calculator-logo.webp"
+  "./assets/contact-live-chat.png",
+  "./assets/contact-info.png",
+  "./assets/contact-besedka.png",
+  "./assets/contact-personal.png",
+  "./assets/cashflow-monitor-logo.png"
 ];
 
 self.addEventListener("install", event => {

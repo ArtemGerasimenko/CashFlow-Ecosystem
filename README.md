@@ -10,7 +10,6 @@
 - `vip-fast-flow.html` — VIP Fast Flow.
 - `year-flow.html` — Year Flow.
 - `cumulative-flow.html` — Cumulative Flow.
-- `withdrawal-calculator.html` — Калькулятор вывода.
 - `manifest.webmanifest`, `sw.js`, `assets/icon-192.png и assets/icon-512.png` — файлы PWA и значок приложения.
 
 ## Публикация на GitHub Pages
