@@ -857,11 +857,18 @@ table { max-width:100%; }
     <button class="cf-guard-close" type="button" aria-label="Закрыть" data-guard-close>×</button>
     <div class="cf-guard-shield" aria-hidden="true">🛡️</div>
     <h2 id="cfGuardTitle">Проверка безопасности</h2>
-    <p class="cf-guard-description">Подтвердите, что вы человек. После успешной проверки откроется доступ ко всем трём Telegram-сообществам.</p>
+    <p class="cf-guard-description">Выберите сообщество, пройдите проверку и укажите имя и фамилию для продолжения.</p>
     <div class="cf-turnstile-slot" id="cfTurnstile"></div>
+    <div class="cf-guard-identity" id="cfGuardIdentity" hidden>
+      <label for="cfGuardFirstName">Имя</label>
+      <input id="cfGuardFirstName" type="text" maxlength="40" autocomplete="given-name" placeholder="Ваше имя">
+      <label for="cfGuardLastName">Фамилия</label>
+      <input id="cfGuardLastName" type="text" maxlength="60" autocomplete="family-name" placeholder="Ваша фамилия">
+      <button class="cf-guard-continue" id="cfGuardContinue" type="button">Продолжить в Telegram</button>
+    </div>
     <p class="cf-guard-status" id="cfGuardStatus" role="status" aria-live="polite">Ожидаем проверку…</p>
     <button class="cf-guard-retry" id="cfGuardRetry" type="button" hidden>Попробовать ещё раз</button>
-    <p class="cf-guard-footnote">Защита от автоматических переходов • CashFlow Ecosystem</p>
+    <p class="cf-guard-footnote">Имя и фамилия не подтверждают личность и не сохраняются • CashFlow Ecosystem</p>
   </section>
 </div>
 <style>
@@ -874,6 +881,12 @@ table { max-width:100%; }
 .cf-guard-dialog h2{margin:10px 0 8px;color:#19ddf5;font-size:1.35rem;font-weight:950}
 .cf-guard-description{margin:0 auto 18px;max-width:350px;color:#b9cde8;font-size:.9rem;line-height:1.5}
 .cf-turnstile-slot{display:flex;justify-content:center;min-height:66px;max-width:100%;overflow:hidden}
+.cf-guard-identity{width:min(100%,340px);margin:14px auto 0;text-align:left}
+.cf-guard-identity[hidden]{display:none}
+.cf-guard-identity label{display:block;margin:9px 0 4px;color:#c9e6ff;font-size:.82rem}
+.cf-guard-identity input{display:block;width:100%;padding:12px;border:1px solid #258ac7;border-radius:10px;background:#06152d;color:#fff;font:inherit}
+.cf-guard-continue{width:100%;margin-top:14px;padding:12px;border:1px solid #19c8ef;border-radius:999px;background:linear-gradient(90deg,#087dff,#08a9c5);color:white;font-weight:900;cursor:pointer}
+.cf-guard-continue:disabled{opacity:.6;cursor:wait}
 .cf-guard-status{min-height:22px;margin:12px 0 0;color:#a9c5e9;font-size:.82rem}
 .cf-guard-status.is-error{color:#ff9292}
 .cf-guard-status.is-success{color:#75e6b0}
@@ -887,60 +900,48 @@ table { max-width:100%; }
 <script>
 (() => {
   "use strict";
-  // Заполнить после создания сайта в Cloudflare Turnstile.
   const CONFIG = window.CASHFLOW_GUARD_CONFIG || {
     siteKey: "0x4AAAAAAGrsAQ9HypQr7nns",
     apiBase: ""
   };
-  const STORAGE_KEY = "cashflowCommunityAccessV1";
   const modal = document.getElementById("cfGuardModal");
   const status = document.getElementById("cfGuardStatus");
   const slot = document.getElementById("cfTurnstile");
   const retry = document.getElementById("cfGuardRetry");
-  let requestedCommunity = null;
-  let widgetId = null;
-  let busy = false;
+  const identity = document.getElementById("cfGuardIdentity");
+  const firstName = document.getElementById("cfGuardFirstName");
+  const lastName = document.getElementById("cfGuardLastName");
+  const continueButton = document.getElementById("cfGuardContinue");
+  let requestedCommunity = null, widgetId = null, verifiedToken = null, busy = false;
 
   const setStatus = (message, type = "") => {
     status.textContent = message;
     status.className = "cf-guard-status" + (type ? " is-" + type : "");
   };
-  const getAccess = () => {
-    try { return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null"); }
-    catch (_) { return null; }
-  };
-  const redirectToCommunity = key => {
-    const access = getAccess();
-    const url = access && access.links && access.links[key];
-    if (!url || !/^https:\/\/t\.me\//i.test(url)) return false;
-    window.location.assign(url);
-    return true;
-  };
   const closeModal = () => {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    identity.hidden = true;
+    verifiedToken = null;
   };
   const openModal = key => {
     requestedCommunity = key;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    retry.hidden = true;
-    setStatus("Ожидаем проверку…");
-    if (getAccess() && redirectToCommunity(key)) return;
+    retry.hidden = true; identity.hidden = true;
+    firstName.value = ""; lastName.value = ""; verifiedToken = null;
+    setStatus("Подтвердите, что вы не робот.");
     if (!CONFIG.siteKey || CONFIG.siteKey.includes("YOUR_")) {
-      setStatus("Защита ещё не настроена: добавьте Site Key и адрес API после развёртывания.", "error");
-      retry.hidden = false;
-      return;
+      setStatus("Защита ещё не настроена.", "error"); retry.hidden = false; return;
     }
     renderWidget();
   };
   const renderWidget = () => {
     if (!window.turnstile) {
       setStatus("Не удалось загрузить проверку. Проверьте соединение и попробуйте ещё раз.", "error");
-      retry.hidden = false;
-      return;
+      retry.hidden = false; return;
     }
     if (widgetId !== null) {
       try { window.turnstile.reset(widgetId); } catch (_) {}
@@ -948,61 +949,67 @@ table { max-width:100%; }
     }
     try {
       widgetId = window.turnstile.render(slot, {
-        sitekey: CONFIG.siteKey,
-        theme: "dark",
-        size: "flexible",
-        callback: onVerified,
-        "expired-callback": () => setStatus("Проверка истекла. Подтвердите её ещё раз.", "error"),
+        sitekey: CONFIG.siteKey, theme: "dark", size: "flexible",
+        callback: token => {
+          verifiedToken = token; identity.hidden = false; retry.hidden = true;
+          setStatus("Проверка пройдена. Укажите имя и фамилию.", "success");
+          firstName.focus();
+        },
+        "expired-callback": () => {
+          verifiedToken = null; identity.hidden = true;
+          setStatus("Проверка истекла. Подтвердите её ещё раз.", "error");
+        },
         "error-callback": () => {
-          setStatus("Ошибка проверки. Обновите проверку и попробуйте снова.", "error");
-          retry.hidden = false;
+          verifiedToken = null; identity.hidden = true;
+          setStatus("Ошибка проверки. Попробуйте снова.", "error"); retry.hidden = false;
         }
       });
     } catch (_) {
-      setStatus("Не удалось запустить проверку. Попробуйте ещё раз.", "error");
-      retry.hidden = false;
+      setStatus("Не удалось запустить проверку. Попробуйте ещё раз.", "error"); retry.hidden = false;
     }
   };
-  const onVerified = async token => {
-    if (busy) return;
-    busy = true;
-    retry.hidden = true;
-    setStatus("Проверяем результат…");
+  continueButton.addEventListener("click", async () => {
+    if (busy || !verifiedToken) return;
+    const first = firstName.value.trim(), last = lastName.value.trim();
+    const namePattern = /^[\p{L}\p{M}][\p{L}\p{M}\s'’-]{0,59}$/u;
+    if (!namePattern.test(first) || !namePattern.test(last)) {
+      setStatus("Введите корректные имя и фамилию.", "error"); return;
+    }
+    busy = true; continueButton.disabled = true;
+    setStatus("Проверяем данные и готовим переход…");
     try {
       const response = await fetch("/api/verify", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({token})
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ token: verifiedToken, firstName: first, lastName: last, community: requestedCommunity })
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success || !result.links) {
+      if (!response.ok || !result.success || !result.link) {
         throw new Error(result.message || "Проверка не пройдена. Попробуйте ещё раз.");
       }
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({links: result.links, verifiedAt: Date.now()}));
       setStatus("Проверка пройдена. Открываем Telegram…", "success");
-      setTimeout(() => redirectToCommunity(requestedCommunity), 350);
+      window.location.assign(result.link);
     } catch (error) {
-      setStatus(error.message || "Не удалось подтвердить проверку.", "error");
-      retry.hidden = false;
-      if (window.turnstile && widgetId !== null) {
-        try { window.turnstile.reset(widgetId); } catch (_) {}
-      }
+      verifiedToken = null; identity.hidden = true;
+      setStatus(error.message || "Не удалось завершить проверку.", "error");
+      if (window.turnstile && widgetId !== null) { try { window.turnstile.reset(widgetId); } catch (_) {} }
     } finally {
-      busy = false;
+      busy = false; continueButton.disabled = false;
     }
-  };
+  });
   document.querySelectorAll(".telegram-protected-link").forEach(link => {
     link.addEventListener("click", event => {
       event.preventDefault();
       const key = link.dataset.community;
-      if (getAccess() && redirectToCommunity(key)) return;
+      if (!["chat", "besedka", "info"].includes(key)) return;
       openModal(key);
     });
   });
   modal.querySelectorAll("[data-guard-close]").forEach(el => el.addEventListener("click", closeModal));
-  document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
   retry.addEventListener("click", () => {
-    retry.hidden = true;
+    retry.hidden = true; identity.hidden = true; verifiedToken = null;
     setStatus("Запускаем проверку…");
     if (window.turnstile && widgetId !== null) {
       try { window.turnstile.reset(widgetId); return; } catch (_) {}
