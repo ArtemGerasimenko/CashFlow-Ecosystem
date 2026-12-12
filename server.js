@@ -121,6 +121,23 @@ async function verifyTurnstileToken(token, ip) {
   return response.json();
 }
 
+app.post("/api/verify-action", rateLimit, async (req, res) => {
+  try {
+    if (!TURNSTILE_SECRET) return res.status(503).json({ success: false, message: "Защита не настроена." });
+    const token = typeof req.body?.token === "string" ? req.body.token : "";
+    if (!token || token.length > 2048) return res.status(400).json({ success: false, message: "Пройдите CAPTCHA." });
+    const result = await verifyTurnstileToken(token, req.ip);
+    if (!result.success) return res.status(403).json({ success: false, message: "Проверка Cloudflare не пройдена." });
+    if (ALLOWED_ORIGINS.length && (!result.hostname || !allowedHostMatches(result.hostname, ALLOWED_ORIGINS))) {
+      return res.status(403).json({ success: false, message: "Проверка выполнена для другого сайта." });
+    }
+    return res.json({ success: true });
+  } catch (error) {
+    console.error("Turnstile action verification error:", error.message);
+    return res.status(502).json({ success: false, message: "Сервис проверки временно недоступен." });
+  }
+});
+
 app.post("/api/verify", rateLimit, async (req, res) => {
   try {
     if (!TURNSTILE_SECRET) {

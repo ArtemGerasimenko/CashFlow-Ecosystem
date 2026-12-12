@@ -108,3 +108,10 @@ In addition to script, capitalization, length, and repeated-character checks, ea
 - Service-worker cache version is bumped to v14 to reduce stale-page issues.
 
 This is a heuristic anti-random-text filter, not a dictionary or identity verification. It can reject genuine uncommon names and cannot guarantee that an accepted name is real.
+
+
+### Global CAPTCHA with community name checks (v17)
+- All links, buttons, role=button controls, submit buttons and forms trigger Cloudflare Turnstile once per browser session.
+- The three community cards (`data-community=chat|besedka|info`) additionally require first and last name, then submit to `/api/verify`, which validates the name fields server-side and returns the selected Telegram invite URL.
+- Other site controls use `/api/verify-action` and require CAPTCHA only.
+- Names are not requested for calculator and ordinary site actions.

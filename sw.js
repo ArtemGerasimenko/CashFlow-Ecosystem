@@ -2,6 +2,7 @@ const CACHE_NAME = "cashflow-ecosystem-v15";
 const APP_FILES = [
   "./",
   "./index.html",
+  "./global-captcha.js",
   "./fast-flow-super-fast-flow.html",
   "./growing-flow.html",
   "./stable-flow.html",
