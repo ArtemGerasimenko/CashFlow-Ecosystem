@@ -36,3 +36,17 @@
 ### Иконка приложения
 
 В архив включены новые PNG-иконки CashFlow Ecosystem размером 192×192 и 512×512 для установки PWA на Android и iOS.
+
+
+## Защита Telegram-сообществ
+
+В `index.html` добавлена проверка Cloudflare Turnstile для трёх групповых ресурсов: «Вопросы и ответы», «Беседка» и «INFO». Личная связь с Артёмом остаётся прямой ссылкой. После успешной проверки сервер возвращает ссылки на три сообщества, доступ сохраняется в текущей вкладке браузера.
+
+Серверная часть находится в `guard-server/`. Для полноценного запуска требуется развернуть её на Railway, создать сайт Cloudflare Turnstile и добавить ключи/переменные окружения согласно `guard-server/README.md`. До настройки ключей и API проверка намеренно не пропускает посетителя.
+
+
+## Railway deployment
+
+- Main website service: repository root, Dockerfile builder (root `Dockerfile`).
+- CAPTCHA verification service: second service from the same repository, Root Directory `/guard-server`, Dockerfile builder.
+- Configure Cloudflare Turnstile and Railway environment variables using `guard-server/README.md`.

@@ -708,7 +708,7 @@ table { max-width:100%; }
 <h2>📲 СВЯЗЬ СО МНОЙ</h2>
 <p>Присоединяйтесь к моим Telegram-ресурсам</p>
 </div>
-<a class="telegram-card telegram-chat" href="https://t.me/+wxKrJ5_uNYI0ZjE6" rel="noopener noreferrer" target="_blank">
+<a class="telegram-card telegram-chat telegram-protected-link" href="#" data-community="chat" aria-label="Проверить и перейти: ВОПРОСЫ И ОТВЕТЫ">
 <div aria-hidden="true" class="telegram-icon"><img alt="Логотип чата — Live Chat" src="./assets/contact-live-chat.png" width="640" height="640" loading="lazy" decoding="async"/></div>
 <div class="telegram-content">
 <h3>ВОПРОСЫ И ОТВЕТЫ</h3>
@@ -716,7 +716,7 @@ table { max-width:100%; }
 </div>
 <span class="telegram-action">ПЕРЕЙТИ В ЧАТ <span aria-hidden="true">↗</span></span>
 </a>
-<a class="telegram-card telegram-besedka" href="https://t.me/+0EOKPEnUC74wMzMy" rel="noopener noreferrer" target="_blank">
+<a class="telegram-card telegram-besedka telegram-protected-link" href="#" data-community="besedka" aria-label="Проверить и перейти: БЕСЕДКА">
 <div aria-hidden="true" class="telegram-icon"><img alt="Логотип группы Беседка CashFlow" src="./assets/contact-besedka.png" width="1280" height="1280" loading="lazy" decoding="async"/></div>
 <div class="telegram-content">
 <h3>БЕСЕДКА</h3>
@@ -724,7 +724,7 @@ table { max-width:100%; }
 </div>
 <span class="telegram-action">ПЕРЕЙТИ В БЕСЕДКУ <span aria-hidden="true">↗</span></span>
 </a>
-<a class="telegram-card telegram-info" href="https://t.me/+fG6IYVm_x5piOWEy" rel="noopener noreferrer" target="_blank">
+<a class="telegram-card telegram-info telegram-protected-link" href="#" data-community="info" aria-label="Проверить и перейти: INFO — ИНФОРМАЦИОННЫЙ КАНАЛ">
 <div aria-hidden="true" class="telegram-icon"><img alt="Логотип информационного канала INFO" src="./assets/contact-info.png" width="640" height="640" loading="lazy" decoding="async"/></div>
 <div class="telegram-content">
 <h3>INFO — ИНФОРМАЦИОННЫЙ КАНАЛ</h3>
@@ -846,6 +846,169 @@ table { max-width:100%; }
  cancelBtn.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+})();
+</script>
+
+
+<!-- Защита Telegram-сообществ: Cloudflare Turnstile -->
+<div class="cf-guard-modal" id="cfGuardModal" aria-hidden="true">
+  <div class="cf-guard-backdrop" data-guard-close></div>
+  <section class="cf-guard-dialog" role="dialog" aria-modal="true" aria-labelledby="cfGuardTitle">
+    <button class="cf-guard-close" type="button" aria-label="Закрыть" data-guard-close>×</button>
+    <div class="cf-guard-shield" aria-hidden="true">🛡️</div>
+    <h2 id="cfGuardTitle">Проверка безопасности</h2>
+    <p class="cf-guard-description">Подтвердите, что вы человек. После успешной проверки откроется доступ ко всем трём Telegram-сообществам.</p>
+    <div class="cf-turnstile-slot" id="cfTurnstile"></div>
+    <p class="cf-guard-status" id="cfGuardStatus" role="status" aria-live="polite">Ожидаем проверку…</p>
+    <button class="cf-guard-retry" id="cfGuardRetry" type="button" hidden>Попробовать ещё раз</button>
+    <p class="cf-guard-footnote">Защита от автоматических переходов • CashFlow Ecosystem</p>
+  </section>
+</div>
+<style>
+.cf-guard-modal{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:18px}
+.cf-guard-modal.is-open{display:flex}
+.cf-guard-backdrop{position:absolute;inset:0;background:rgba(0,7,20,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cf-guard-dialog{position:relative;width:min(100%,440px);padding:30px 24px 22px;border:1px solid #19c8ef;border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(0,190,255,.16),transparent 55%),linear-gradient(145deg,#102d52,#06152d 78%);box-shadow:0 20px 70px #000c,0 0 28px #00bfff35;color:#f3f7ff;text-align:center}
+.cf-guard-close{position:absolute;top:8px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:#dcecff;font-size:26px;cursor:pointer}
+.cf-guard-shield{font-size:2.5rem;line-height:1.2}
+.cf-guard-dialog h2{margin:10px 0 8px;color:#19ddf5;font-size:1.35rem;font-weight:950}
+.cf-guard-description{margin:0 auto 18px;max-width:350px;color:#b9cde8;font-size:.9rem;line-height:1.5}
+.cf-turnstile-slot{display:flex;justify-content:center;min-height:66px;max-width:100%;overflow:hidden}
+.cf-guard-status{min-height:22px;margin:12px 0 0;color:#a9c5e9;font-size:.82rem}
+.cf-guard-status.is-error{color:#ff9292}
+.cf-guard-status.is-success{color:#75e6b0}
+.cf-guard-retry{margin:8px auto 0;padding:10px 18px;border:1px solid #19c8ef;border-radius:999px;background:#087dff2b;color:#fff;font-weight:800;cursor:pointer}
+.cf-guard-footnote{margin:18px 0 0;color:#6f91b8;font-size:.65rem;letter-spacing:.04em}
+.telegram-protected-link{cursor:pointer}
+.telegram-protected-link .telegram-action{pointer-events:none}
+@media(max-width:480px){.cf-guard-dialog{padding:27px 14px 18px}.cf-guard-dialog h2{font-size:1.15rem}.cf-guard-description{font-size:.82rem}}
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+(() => {
+  "use strict";
+  // Заполнить после создания сайта в Cloudflare Turnstile.
+  const CONFIG = window.CASHFLOW_GUARD_CONFIG || {
+    siteKey: "YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY",
+    apiBase: "https://YOUR-RAILWAY-API-DOMAIN.up.railway.app"
+  };
+  const STORAGE_KEY = "cashflowCommunityAccessV1";
+  const modal = document.getElementById("cfGuardModal");
+  const status = document.getElementById("cfGuardStatus");
+  const slot = document.getElementById("cfTurnstile");
+  const retry = document.getElementById("cfGuardRetry");
+  let requestedCommunity = null;
+  let widgetId = null;
+  let busy = false;
+
+  const setStatus = (message, type = "") => {
+    status.textContent = message;
+    status.className = "cf-guard-status" + (type ? " is-" + type : "");
+  };
+  const getAccess = () => {
+    try { return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null"); }
+    catch (_) { return null; }
+  };
+  const redirectToCommunity = key => {
+    const access = getAccess();
+    const url = access && access.links && access.links[key];
+    if (!url || !/^https:\/\/t\.me\//i.test(url)) return false;
+    window.location.assign(url);
+    return true;
+  };
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+  const openModal = key => {
+    requestedCommunity = key;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    retry.hidden = true;
+    setStatus("Ожидаем проверку…");
+    if (getAccess() && redirectToCommunity(key)) return;
+    if (!CONFIG.siteKey || CONFIG.siteKey.includes("YOUR_") || !CONFIG.apiBase || CONFIG.apiBase.includes("YOUR-")) {
+      setStatus("Защита ещё не настроена: добавьте Site Key и адрес API после развёртывания.", "error");
+      retry.hidden = false;
+      return;
+    }
+    renderWidget();
+  };
+  const renderWidget = () => {
+    if (!window.turnstile) {
+      setStatus("Не удалось загрузить проверку. Проверьте соединение и попробуйте ещё раз.", "error");
+      retry.hidden = false;
+      return;
+    }
+    if (widgetId !== null) {
+      try { window.turnstile.reset(widgetId); } catch (_) {}
+      return;
+    }
+    try {
+      widgetId = window.turnstile.render(slot, {
+        sitekey: CONFIG.siteKey,
+        theme: "dark",
+        size: "flexible",
+        callback: onVerified,
+        "expired-callback": () => setStatus("Проверка истекла. Подтвердите её ещё раз.", "error"),
+        "error-callback": () => {
+          setStatus("Ошибка проверки. Обновите проверку и попробуйте снова.", "error");
+          retry.hidden = false;
+        }
+      });
+    } catch (_) {
+      setStatus("Не удалось запустить проверку. Попробуйте ещё раз.", "error");
+      retry.hidden = false;
+    }
+  };
+  const onVerified = async token => {
+    if (busy) return;
+    busy = true;
+    retry.hidden = true;
+    setStatus("Проверяем результат…");
+    try {
+      const response = await fetch(CONFIG.apiBase.replace(/\/+$/, "") + "/api/verify", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({token})
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success || !result.links) {
+        throw new Error(result.message || "Проверка не пройдена. Попробуйте ещё раз.");
+      }
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({links: result.links, verifiedAt: Date.now()}));
+      setStatus("Проверка пройдена. Открываем Telegram…", "success");
+      setTimeout(() => redirectToCommunity(requestedCommunity), 350);
+    } catch (error) {
+      setStatus(error.message || "Не удалось подтвердить проверку.", "error");
+      retry.hidden = false;
+      if (window.turnstile && widgetId !== null) {
+        try { window.turnstile.reset(widgetId); } catch (_) {}
+      }
+    } finally {
+      busy = false;
+    }
+  };
+  document.querySelectorAll(".telegram-protected-link").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const key = link.dataset.community;
+      if (getAccess() && redirectToCommunity(key)) return;
+      openModal(key);
+    });
+  });
+  modal.querySelectorAll("[data-guard-close]").forEach(el => el.addEventListener("click", closeModal));
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+  retry.addEventListener("click", () => {
+    retry.hidden = true;
+    setStatus("Запускаем проверку…");
+    if (window.turnstile && widgetId !== null) {
+      try { window.turnstile.reset(widgetId); return; } catch (_) {}
+    }
+    renderWidget();
+  });
 })();
 </script>
 

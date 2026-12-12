@@ -1,4 +1,4 @@
-const CACHE_NAME = "cashflow-ecosystem-v10";
+const CACHE_NAME = "cashflow-ecosystem-v11";
 const APP_FILES = [
   "./",
   "./index.html",
