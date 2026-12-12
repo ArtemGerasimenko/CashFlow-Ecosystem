@@ -922,23 +922,29 @@ table { max-width:100%; }
     if (s.length < 2 || s.length > 50 || /\d/.test(s)) return false;
     const hasLatin = /\p{Script=Latin}/u.test(s);
     const hasCyrillic = /\p{Script=Cyrillic}/u.test(s);
-    if (hasLatin === hasCyrillic) return false;
-    if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(s)) return false;
-    const parts = s.split(/[ '-]/);
-    const latinVowels = /^[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųýÿ]$/iu;
+    if (hasLatin === hasCyrillic || !/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(s)) return false;
+    const latinVowels = /^[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųÿ]$/iu;
     const cyrillicVowels = /^[аеёиоуыэюяіїєў]$/iu;
-    return parts.every(part => {
+    const allowedCyrillicPairs = new Set("ст ск сп сл см сн св сф сх тр др гр кр пр бр фр пл бл кл гл фл хв хл хм хн мн мл мр вр зл зм зн зд зв жн жд чн чк шл шт щ".split(" "));
+    const allowedLatinPairs = new Set("st sk sp sl sm sn sw sc tr dr gr kr pr br fr pl bl cl gl fl ph th ch sh wh qu".split(" "));
+    return s.split(/[ '-]/).every(part => {
       const letters = [...part].filter(ch => /\p{L}/u.test(ch));
       if (letters.length < 2 || !/^\p{Lu}[\p{Ll}\p{M}]*$/u.test(part)) return false;
       const folded = letters.map(ch => ch.toLocaleLowerCase());
       if (new Set(folded).size < 2 || /(.)\1{2,}/u.test(folded.join(""))) return false;
       const isLatin = /\p{Script=Latin}/u.test(part);
-      const vowels = letters.filter(ch => (isLatin ? latinVowels : cyrillicVowels).test(ch)).length;
-      if (vowels === 0 || (letters.length >= 5 && vowels / letters.length < 0.20)) return false;
-      const consonantRuns = folded.join("").split(isLatin
-        ? /[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųýÿ]+/i
-        : /[аеёиоуыэюяіїєў]+/i);
-      return !consonantRuns.some(run => [...run].length > 4);
+      const vowelRe = isLatin ? latinVowels : cyrillicVowels;
+      const vowels = letters.filter(ch => vowelRe.test(ch)).length;
+      if (vowels === 0 || (letters.length >= 6 && vowels < 2) || (letters.length >= 5 && vowels / letters.length < 0.25)) return false;
+      let run = "";
+      for (const ch of folded) {
+        if (/\p{L}/u.test(ch) && !vowelRe.test(ch) && !/[ьъ]/u.test(ch)) run += ch;
+        else {
+          if (run.length >= 2 && (run.length > 2 || !(isLatin ? allowedLatinPairs : allowedCyrillicPairs).has(run))) return false;
+          run = "";
+        }
+      }
+      return !(run.length >= 2 && (run.length > 2 || !(isLatin ? allowedLatinPairs : allowedCyrillicPairs).has(run)));
     });
   };
   const namesValid = () => validName(firstName.value) && validName(lastName.value);
