@@ -922,12 +922,24 @@ table { max-width:100%; }
     if (s.length < 2 || s.length > 50 || /\d/.test(s)) return false;
     const hasLatin = /\p{Script=Latin}/u.test(s);
     const hasCyrillic = /\p{Script=Cyrillic}/u.test(s);
-    if (hasLatin && hasCyrillic) return false;
+    if (hasLatin === hasCyrillic) return false;
     if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(s)) return false;
-    const letters = [...s.toLocaleLowerCase()].filter(ch => /\p{L}/u.test(ch));
-    if (letters.length < 2 || new Set(letters).size < 2) return false;
-    if (/(.)\\1{2,}/u.test(letters.join(""))) return false;
-    return s.split(/[ '-]/).every(part => [...part].filter(ch => /\p{L}/u.test(ch)).length >= 2);
+    const parts = s.split(/[ '-]/);
+    const latinVowels = /^[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųýÿ]$/iu;
+    const cyrillicVowels = /^[аеёиоуыэюяіїєў]$/iu;
+    return parts.every(part => {
+      const letters = [...part].filter(ch => /\p{L}/u.test(ch));
+      if (letters.length < 2 || !/^\p{Lu}[\p{Ll}\p{M}]*$/u.test(part)) return false;
+      const folded = letters.map(ch => ch.toLocaleLowerCase());
+      if (new Set(folded).size < 2 || /(.)\1{2,}/u.test(folded.join(""))) return false;
+      const isLatin = /\p{Script=Latin}/u.test(part);
+      const vowels = letters.filter(ch => (isLatin ? latinVowels : cyrillicVowels).test(ch)).length;
+      if (vowels === 0 || (letters.length >= 5 && vowels / letters.length < 0.20)) return false;
+      const consonantRuns = folded.join("").split(isLatin
+        ? /[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųýÿ]+/i
+        : /[аеёиоуыэюяіїєў]+/i);
+      return !consonantRuns.some(run => [...run].length > 4);
+    });
   };
   const namesValid = () => validName(firstName.value) && validName(lastName.value);
   const updateButton = () => { continueButton.disabled = !(token && namesValid()) || busy; };

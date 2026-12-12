@@ -70,11 +70,25 @@ function normalizePersonName(value, maxLength) {
   if (name.length < 2 || name.length > maxLength || /\d/.test(name)) return null;
   const hasLatin = /\p{Script=Latin}/u.test(name);
   const hasCyrillic = /\p{Script=Cyrillic}/u.test(name);
-  if (hasLatin && hasCyrillic) return null;
+  if (hasLatin === hasCyrillic) return null;
   if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(name)) return null;
-  const letters = [...name.toLocaleLowerCase()].filter(ch => /\p{L}/u.test(ch));
-  if (letters.length < 2 || new Set(letters).size < 2) return null;
-  if (/(.)\\1{2,}/u.test(letters.join(""))) return null;
+  const parts = name.split(/[ '-]/);
+  const latinVowels = /^[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųýÿ]$/iu;
+  const cyrillicVowels = /^[аеёиоуыэюяіїєў]$/iu;
+  for (const part of parts) {
+    const letters = [...part].filter(ch => /\p{L}/u.test(ch));
+    if (letters.length < 2 || !/^\p{Lu}[\p{Ll}\p{M}]*$/u.test(part)) return null;
+    const folded = letters.map(ch => ch.toLocaleLowerCase());
+    if (new Set(folded).size < 2 || /(.)\1{2,}/u.test(folded.join(""))) return null;
+    const isLatin = /\p{Script=Latin}/u.test(part);
+    const vowels = letters.filter(ch => (isLatin ? latinVowels : cyrillicVowels).test(ch)).length;
+    if (vowels === 0) return null;
+    if (letters.length >= 5 && vowels / letters.length < 0.20) return null;
+    const consonantRuns = folded.join("").split(isLatin
+      ? /[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųýÿ]+/i
+      : /[аеёиоуыэюяіїєў]+/i);
+    if (consonantRuns.some(run => [...run].length > 4)) return null;
+  }
   return name;
 }
 

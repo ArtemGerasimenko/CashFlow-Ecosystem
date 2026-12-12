@@ -85,3 +85,16 @@ Railway автоматически задаёт `PORT`.
 На Railway сохраняются прежние переменные `TURNSTILE_SECRET` и `TELEGRAM_CHAT_URL`, `TELEGRAM_BESEDKA_URL`, `TELEGRAM_INFO_URL` (если используются). Новые переменные и дополнительные CAPTCHA-ключи не нужны.
 
 Важно: проверка формата имени не удостоверяет личность и не доказывает, что пользователь не мошенник. Имя и фамилию можно указать вымышленные; это лишь дополнительный фильтр против случайного мусора и автоматических заявок.
+
+### Name and surname validation (v12)
+- Accepts either Cyrillic or Latin letters, but never a mixture.
+- Each name segment must start with an uppercase letter and continue with lowercase letters.
+- Allows spaces, hyphens, and apostrophes between name segments.
+- Rejects digits, emoji, symbols, segments shorter than two letters, repeated identical letters three times in a row, and segments made from only one distinct letter.
+- The same validation is enforced in the browser and on the server.
+
+These checks validate input format only. They do not prove a person's legal identity or that the entered name matches their Telegram profile.
+
+
+### Heuristic random-name filtering (v13)
+In addition to script, capitalization, length, and repeated-character checks, each name segment must contain vowels, have a plausible vowel ratio for longer words, and avoid unusually long consonant runs. The same rules run in the browser and on the server. This is a heuristic filter, not proof of identity or a universal name validator; some genuine uncommon names may be rejected.
