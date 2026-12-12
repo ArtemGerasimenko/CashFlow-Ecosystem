@@ -1,6 +1,5 @@
 const express = require("express");
 const path = require("path");
-const crypto = require("crypto");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -68,34 +67,44 @@ function allowedHostMatches(hostname, origins) {
 function normalizePersonName(value, maxLength) {
   if (typeof value !== "string") return null;
   const name = value.normalize("NFC").trim().replace(/\s+/g, " ");
-  if (name.length < 2 || name.length > maxLength) return null;
-  if (!/^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u.test(name)) return null;
-  const latin = /\p{Script=Latin}/u.test(name);
-  const cyrillic = /\p{Script=Cyrillic}/u.test(name);
-  if (latin === cyrillic) return null;
+  if (name.length < 2 || name.length > maxLength || /\d/.test(name)) return null;
+  const hasLatin = /\p{Script=Latin}/u.test(name);
+  const hasCyrillic = /\p{Script=Cyrillic}/u.test(name);
+  if (hasLatin === hasCyrillic) return null;
+  if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(name)) return null;
+  const parts = name.split(/[ '-]/);
+  const latinVowels = /^[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųÿ]$/iu;
+  const cyrillicVowels = /^[аеёиоуыэюяіїєў]$/iu;
+  const allowedCyrillicPairs = new Set("ст ск сп сл см сн св сф сх тр др гр кр пр бр фр пл бл кл гл фл хв хл хм хн мн мл мр вр зл зм зн зд зв жн жд чн чк шл шт щ".split(" "));
+  const allowedLatinPairs = new Set("st sk sp sl sm sn sw sc tr dr gr kr pr br fr pl bl cl gl fl ph th ch sh wh qu".split(" "));
+  for (const part of parts) {
+    const letters = [...part].filter(ch => /\p{L}/u.test(ch));
+    if (letters.length < 2 || !/^\p{Lu}[\p{Ll}\p{M}]*$/u.test(part)) return null;
+    const folded = letters.map(ch => ch.toLocaleLowerCase());
+    if (new Set(folded).size < 2 || /(.)\1{2,}/u.test(folded.join(""))) return null;
+    const isLatin = /\p{Script=Latin}/u.test(part);
+    const vowelRe = isLatin ? latinVowels : cyrillicVowels;
+    const vowels = letters.filter(ch => vowelRe.test(ch)).length;
+    if (vowels === 0 || (letters.length >= 6 && vowels < 2)) return null;
+    if (letters.length >= 5 && vowels / letters.length < 0.25) return null;
+    let run = "";
+    for (const ch of folded) {
+      if (/\p{L}/u.test(ch) && !vowelRe.test(ch) && !/[ьъ]/u.test(ch)) {
+        run += ch;
+      } else {
+        if (run.length >= 2) {
+          const allowed = isLatin ? allowedLatinPairs : allowedCyrillicPairs;
+          if (run.length > 2 || !allowed.has(run)) return null;
+        }
+        run = "";
+      }
+    }
+    if (run.length >= 2) {
+      const allowed = isLatin ? allowedLatinPairs : allowedCyrillicPairs;
+      if (run.length > 2 || !allowed.has(run)) return null;
+    }
+  }
   return name;
-}
-function validNamePair(firstName, lastName) {
-  const aLatin = /\p{Script=Latin}/u.test(firstName), aCyr = /\p{Script=Cyrillic}/u.test(firstName);
-  const bLatin = /\p{Script=Latin}/u.test(lastName), bCyr = /\p{Script=Cyrillic}/u.test(lastName);
-  return aLatin === bLatin && aCyr === bCyr;
-}
-const SESSION_COOKIE = "cf_verified";
-function makeSessionValue() {
-  const issued = String(Date.now());
-  const sig = crypto.createHmac("sha256", TURNSTILE_SECRET).update(issued).digest("hex");
-  return `${issued}.${sig}`;
-}
-function hasVerifiedSession(req) {
-  const raw = String(req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(SESSION_COOKIE + "="));
-  if (!raw || !TURNSTILE_SECRET) return false;
-  const value = decodeURIComponent(raw.slice(SESSION_COOKIE.length + 1));
-  const [issued, signature] = value.split(".");
-  if (!/^\d{10,}$/.test(issued || "") || !signature) return false;
-  const age = Date.now() - Number(issued);
-  if (age < 0 || age > 30 * 60 * 1000) return false;
-  const expected = crypto.createHmac("sha256", TURNSTILE_SECRET).update(issued).digest("hex");
-  return signature.length === expected.length && crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
 }
 
 async function verifyTurnstileToken(token, ip) {
@@ -112,24 +121,6 @@ async function verifyTurnstileToken(token, ip) {
   return response.json();
 }
 
-app.post("/api/verify-action", rateLimit, async (req, res) => {
-  try {
-    if (!TURNSTILE_SECRET) return res.status(503).json({ success: false, message: "Защита не настроена." });
-    const token = typeof req.body?.token === "string" ? req.body.token : "";
-    if (!token || token.length > 2048) return res.status(400).json({ success: false, message: "Пройдите CAPTCHA." });
-    const result = await verifyTurnstileToken(token, req.ip);
-    if (!result.success) return res.status(403).json({ success: false, message: "Проверка Cloudflare не пройдена." });
-    if (ALLOWED_ORIGINS.length && (!result.hostname || !allowedHostMatches(result.hostname, ALLOWED_ORIGINS))) {
-      return res.status(403).json({ success: false, message: "Проверка выполнена для другого сайта." });
-    }
-    res.setHeader("Set-Cookie", `${SESSION_COOKIE}=${encodeURIComponent(makeSessionValue())}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=1800`);
-    return res.json({ success: true });
-  } catch (error) {
-    console.error("Turnstile action verification error:", error.message);
-    return res.status(502).json({ success: false, message: "Сервис проверки временно недоступен." });
-  }
-});
-
 app.post("/api/verify", rateLimit, async (req, res) => {
   try {
     if (!TURNSTILE_SECRET) {
@@ -143,8 +134,8 @@ app.post("/api/verify", rateLimit, async (req, res) => {
     if (!token || token.length > 2048) {
       return res.status(400).json({ success: false, message: "Пройдите проверку безопасности." });
     }
-    if (!firstName || !lastName || !validNamePair(firstName, lastName)) {
-      return res.status(400).json({ success: false, message: "Проверьте имя и фамилию: используйте кириллицу или латиницу, не смешивая алфавиты." });
+    if (!firstName || !lastName) {
+      return res.status(400).json({ success: false, message: "Проверьте имя и фамилию. Допускаются буквы одного алфавита, пробел, дефис и апостроф." });
     }
     if (!Object.prototype.hasOwnProperty.call(COMMUNITY_LINKS, community)) {
       return res.status(400).json({ success: false, message: "Не выбрано сообщество." });
@@ -164,25 +155,11 @@ app.post("/api/verify", rateLimit, async (req, res) => {
     if (ALLOWED_ORIGINS.length && (!result.hostname || !allowedHostMatches(result.hostname, ALLOWED_ORIGINS))) {
       return res.status(403).json({ success: false, message: "Проверка выполнена для другого сайта." });
     }
-    res.setHeader("Set-Cookie", `${SESSION_COOKIE}=${encodeURIComponent(makeSessionValue())}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=1800`);
     return res.json({ success: true, link: selectedLink });
   } catch (error) {
     console.error("Turnstile verification error:", error.message);
     return res.status(502).json({ success: false, message: "Сервис проверки временно недоступен." });
   }
-});
-
-
-app.post("/api/community-link", rateLimit, (req, res) => {
-  if (!hasVerifiedSession(req)) return res.status(403).json({ success: false, message: "Сначала пройдите проверку безопасности." });
-  const community = typeof req.body?.community === "string" ? req.body.community : "";
-  const firstName = normalizePersonName(req.body?.firstName, 40);
-  const lastName = normalizePersonName(req.body?.lastName, 50);
-  if (!firstName || !lastName || !validNamePair(firstName, lastName)) return res.status(400).json({ success: false, message: "Проверьте имя и фамилию: используйте один алфавит." });
-  if (!Object.prototype.hasOwnProperty.call(COMMUNITY_LINKS, community)) return res.status(400).json({ success: false, message: "Не выбрано сообщество." });
-  const link = COMMUNITY_LINKS[community];
-  if (!link || !/^https:\/\/t\.me\//i.test(link)) return res.status(503).json({ success: false, message: "Ссылка Telegram не настроена." });
-  return res.json({ success: true, link });
 });
 
 // Publish only website files, not source code or server configuration.
