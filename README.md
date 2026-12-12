@@ -119,3 +119,8 @@ This is a heuristic anti-random-text filter, not a dictionary or identity verifi
 
 ### v18 compatibility fix
 Removed the leftover legacy community CAPTCHA/name modal and its event handlers from index.html and ref.html. The single global CAPTCHA gate now owns all click interception; community links request name and surname through that gate only.
+
+
+### v19 CAPTCHA delivery fix
+- Fixed the Docker image build: `global-captcha.js` is now copied into the served `public` directory. Without this file, every page referenced a missing script and the global Cloudflare Turnstile prompt could not initialize.
+- Bumped the service-worker cache to v19 so clients request the updated assets after deployment.
