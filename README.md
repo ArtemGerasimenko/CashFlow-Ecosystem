@@ -115,3 +115,7 @@ This is a heuristic anti-random-text filter, not a dictionary or identity verifi
 - The three community cards (`data-community=chat|besedka|info`) additionally require first and last name, then submit to `/api/verify`, which validates the name fields server-side and returns the selected Telegram invite URL.
 - Other site controls use `/api/verify-action` and require CAPTCHA only.
 - Names are not requested for calculator and ordinary site actions.
+
+
+### v18 compatibility fix
+Removed the leftover legacy community CAPTCHA/name modal and its event handlers from index.html and ref.html. The single global CAPTCHA gate now owns all click interception; community links request name and surname through that gate only.
