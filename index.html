@@ -970,10 +970,21 @@ table { max-width:100%; }
   };
   continueButton.addEventListener("click", async () => {
     if (busy || !verifiedToken) return;
-    const first = firstName.value.trim(), last = lastName.value.trim();
-    const namePattern = /^[\p{L}\p{M}][\p{L}\p{M}\s'’-]{0,59}$/u;
-    if (!namePattern.test(first) || !namePattern.test(last)) {
-      setStatus("Введите корректные имя и фамилию.", "error"); return;
+    const first = firstName.value.replace(/\s+/gu, " ").trim();
+    const last = lastName.value.replace(/\s+/gu, " ").trim();
+    const isValidPersonName = (value, maxLength) => {
+      if (!value || value.length > maxLength) return false;
+      const format = /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
+      if (!format.test(value)) return false;
+      const letters = value.match(/\p{L}/gu) || [];
+      if (letters.length < 2) return false;
+      const lettersOnly = value.replace(/[^\p{L}]/gu, "");
+      return /^\p{Script=Latin}+$/u.test(lettersOnly) ||
+             /^\p{Script=Cyrillic}+$/u.test(lettersOnly);
+    };
+    if (!isValidPersonName(first, 40) || !isValidPersonName(last, 60)) {
+      setStatus("Укажите имя и фамилию минимум из двух букв. Разрешена только латиница или кириллица; цифры и смешение алфавитов запрещены.", "error");
+      return;
     }
     busy = true; continueButton.disabled = true;
     setStatus("Проверяем данные и готовим переход…");

@@ -69,9 +69,27 @@ app.post("/api/verify", rateLimit, async (req, res) => {
     if (!token || token.length > 2048) {
       return res.status(400).json({ success: false, message: "Отсутствует токен проверки." });
     }
-    const namePattern = /^[\p{L}\p{M}][\p{L}\p{M}\s'’-]{0,59}$/u;
-    if (!namePattern.test(firstName) || !namePattern.test(lastName)) {
-      return res.status(400).json({ success: false, message: "Введите корректные имя и фамилию." });
+    const normalizePersonName = value => value.replace(/\s+/gu, " ").trim();
+    const normalizedFirstName = normalizePersonName(firstName);
+    const normalizedLastName = normalizePersonName(lastName);
+    const isValidPersonName = (value, maxLength) => {
+      if (!value || value.length > maxLength) return false;
+      // Only Latin OR Cyrillic letters in each field; separators are allowed
+      // only between letter groups. Digits, emoji, symbols and mixed scripts fail.
+      const format = /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
+      if (!format.test(value)) return false;
+      const letters = value.match(/\p{L}/gu) || [];
+      if (letters.length < 2) return false;
+      const lettersOnly = value.replace(/[^\p{L}]/gu, "");
+      return /^\p{Script=Latin}+$/u.test(lettersOnly) ||
+             /^\p{Script=Cyrillic}+$/u.test(lettersOnly);
+    };
+    if (!isValidPersonName(normalizedFirstName, 40) ||
+        !isValidPersonName(normalizedLastName, 60)) {
+      return res.status(400).json({
+        success: false,
+        message: "Имя и фамилия: минимум 2 буквы, только латиница или кириллица. Цифры и смешение алфавитов запрещены."
+      });
     }
     if (!Object.prototype.hasOwnProperty.call(COMMUNITY_LINKS, community)) {
       return res.status(400).json({ success: false, message: "Не выбрано сообщество." });
@@ -100,6 +118,15 @@ app.post("/api/verify", rateLimit, async (req, res) => {
     if (!result.success) {
       console.warn("Turnstile rejected request:", (result["error-codes"] || []).join(","));
       return res.status(403).json({ success: false, message: "Проверка не пройдена или срок её действия истёк. Попробуйте ещё раз." });
+    }
+
+    // When the allowed hostnames are configured, reject tokens verified for another hostname.
+    const allowedHosts = ALLOWED_ORIGINS.map(value => {
+      try { return new URL(value).hostname.toLowerCase(); } catch (_) { return ""; }
+    }).filter(Boolean);
+    if (allowedHosts.length && (!result.hostname || !allowedHosts.includes(String(result.hostname).toLowerCase()))) {
+      console.warn("Turnstile hostname mismatch:", result.hostname || "missing");
+      return res.status(403).json({ success: false, message: "Проверка выполнена для другого сайта." });
     }
 
     // Only the requested community link is returned; links to other groups are never exposed by this API response.
