@@ -63,6 +63,21 @@ function allowedHostMatches(hostname, origins) {
   return allowedHosts.includes(String(hostname || "").toLowerCase());
 }
 
+
+function normalizePersonName(value, maxLength) {
+  if (typeof value !== "string") return null;
+  const name = value.normalize("NFC").trim().replace(/\s+/g, " ");
+  if (name.length < 2 || name.length > maxLength || /\d/.test(name)) return null;
+  const hasLatin = /\p{Script=Latin}/u.test(name);
+  const hasCyrillic = /\p{Script=Cyrillic}/u.test(name);
+  if (hasLatin && hasCyrillic) return null;
+  if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(name)) return null;
+  const letters = [...name.toLocaleLowerCase()].filter(ch => /\p{L}/u.test(ch));
+  if (letters.length < 2 || new Set(letters).size < 2) return null;
+  if (/(.)\\1{2,}/u.test(letters.join(""))) return null;
+  return name;
+}
+
 async function verifyTurnstileToken(token, ip) {
   const form = new URLSearchParams();
   form.set("secret", TURNSTILE_SECRET);
@@ -83,14 +98,15 @@ app.post("/api/verify", rateLimit, async (req, res) => {
       return res.status(503).json({ success: false, message: "Защита ещё не настроена на сервере." });
     }
 
-    const firstToken = typeof req.body?.token === "string" ? req.body.token : "";
-    const secondToken = typeof req.body?.secondToken === "string" ? req.body.secondToken : "";
+    const token = typeof req.body?.token === "string" ? req.body.token : "";
     const community = typeof req.body?.community === "string" ? req.body.community : "";
-    if (!firstToken || firstToken.length > 2048 || !secondToken || secondToken.length > 2048) {
-      return res.status(400).json({ success: false, message: "Пройдите обе проверки безопасности." });
+    const firstName = normalizePersonName(req.body?.firstName, 40);
+    const lastName = normalizePersonName(req.body?.lastName, 50);
+    if (!token || token.length > 2048) {
+      return res.status(400).json({ success: false, message: "Пройдите проверку безопасности." });
     }
-    if (firstToken === secondToken) {
-      return res.status(400).json({ success: false, message: "Для второй проверки нужен отдельный ответ." });
+    if (!firstName || !lastName) {
+      return res.status(400).json({ success: false, message: "Проверьте имя и фамилию. Допускаются буквы одного алфавита, пробел, дефис и апостроф." });
     }
     if (!Object.prototype.hasOwnProperty.call(COMMUNITY_LINKS, community)) {
       return res.status(400).json({ success: false, message: "Не выбрано сообщество." });
@@ -100,24 +116,15 @@ app.post("/api/verify", rateLimit, async (req, res) => {
       return res.status(503).json({ success: false, message: "Ссылка Telegram не настроена на сервере." });
     }
 
-    // Each Turnstile token is verified separately; tokens are single-use.
-    const firstResult = await verifyTurnstileToken(firstToken, req.ip);
-    if (!firstResult.success) {
-      console.warn("First Turnstile rejected:", (firstResult["error-codes"] || []).join(","));
-      return res.status(403).json({ success: false, message: "Первая проверка не пройдена. Попробуйте ещё раз." });
-    }
-    const secondResult = await verifyTurnstileToken(secondToken, req.ip);
-    if (!secondResult.success) {
-      console.warn("Second Turnstile rejected:", (secondResult["error-codes"] || []).join(","));
-      return res.status(403).json({ success: false, message: "Вторая проверка не пройдена. Попробуйте ещё раз." });
+    // Turnstile tokens are single-use and verified on the server.
+    const result = await verifyTurnstileToken(token, req.ip);
+    if (!result.success) {
+      console.warn("Turnstile rejected:", (result["error-codes"] || []).join(","));
+      return res.status(403).json({ success: false, message: "Проверка безопасности не пройдена. Попробуйте ещё раз." });
     }
 
-    if (ALLOWED_ORIGINS.length) {
-      for (const result of [firstResult, secondResult]) {
-        if (!result.hostname || !allowedHostMatches(result.hostname, ALLOWED_ORIGINS)) {
-          return res.status(403).json({ success: false, message: "Проверка выполнена для другого сайта." });
-        }
-      }
+    if (ALLOWED_ORIGINS.length && (!result.hostname || !allowedHostMatches(result.hostname, ALLOWED_ORIGINS))) {
+      return res.status(403).json({ success: false, message: "Проверка выполнена для другого сайта." });
     }
     return res.json({ success: true, link: selectedLink });
   } catch (error) {
