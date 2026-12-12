@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "")
   .split(",").map(value => value.trim()).filter(Boolean);
 
 const COMMUNITY_LINKS = {
-  chat: process.env.TELEGRAM_CHAT_URL || "https://t.me/+QQQs91bsp_o0MzMy",
+  chat: process.env.TELEGRAM_CHAT_URL || "https://t.me/+gb6rNttHtwcyZGJi",
   besedka: process.env.TELEGRAM_BESEDKA_URL || "https://t.me/+KqwpoPPGTrs4ZGM6",
   info: process.env.TELEGRAM_INFO_URL || "https://t.me/+xaWALOWKScdhOTIy"
 };

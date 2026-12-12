@@ -42,7 +42,7 @@ Railway автоматически задаёт `PORT`.
 
 ## Актуальные Telegram-ссылки сообществ
 
-- Вопросы и ответы (`TELEGRAM_CHAT_URL`): https://t.me/+QQQs91bsp_o0MzMy
+- Вопросы и ответы (`TELEGRAM_CHAT_URL`): https://t.me/+gb6rNttHtwcyZGJi
 - Беседка (`TELEGRAM_BESEDKA_URL`): https://t.me/+KqwpoPPGTrs4ZGM6
 - INFO (`TELEGRAM_INFO_URL`): https://t.me/+xaWALOWKScdhOTIy
 
