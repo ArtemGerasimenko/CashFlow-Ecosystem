@@ -38,3 +38,12 @@ Railway автоматически задаёт `PORT`.
 ## Важно
 
 До добавления `TURNSTILE_SECRET` и трёх действующих Telegram-ссылок API намеренно не выдаёт ссылки. Проверка токена выполняется сервером Cloudflare Siteverify. После успешной проверки доступ к ссылкам хранится только в текущей вкладке браузера.
+
+
+## Актуальные Telegram-ссылки сообществ
+
+- Вопросы и ответы (`TELEGRAM_CHAT_URL`): https://t.me/+QQQs91bsp_o0MzMy
+- Беседка (`TELEGRAM_BESEDKA_URL`): https://t.me/+KqwpoPPGTrs4ZGM6
+- INFO (`TELEGRAM_INFO_URL`): https://t.me/+xaWALOWKScdhOTIy
+
+В серверном коде эти значения используются как резервные, если переменные Railway ещё не заданы. Переменные Railway при наличии имеют приоритет.

@@ -8,9 +8,9 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "")
   .split(",").map(value => value.trim()).filter(Boolean);
 
 const COMMUNITY_LINKS = {
-  chat: process.env.TELEGRAM_CHAT_URL,
-  besedka: process.env.TELEGRAM_BESEDKA_URL,
-  info: process.env.TELEGRAM_INFO_URL
+  chat: process.env.TELEGRAM_CHAT_URL || "https://t.me/+QQQs91bsp_o0MzMy",
+  besedka: process.env.TELEGRAM_BESEDKA_URL || "https://t.me/+KqwpoPPGTrs4ZGM6",
+  info: process.env.TELEGRAM_INFO_URL || "https://t.me/+xaWALOWKScdhOTIy"
 };
 
 app.disable("x-powered-by");
