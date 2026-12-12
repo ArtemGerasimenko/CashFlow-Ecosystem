@@ -2,30 +2,49 @@
   "use strict";
   if (window.__cashflowGlobalCaptchaInstalled) return;
   window.__cashflowGlobalCaptchaInstalled = true;
-  const KEY = "cashflow_global_captcha_ok_v17";
+  const KEY = "cashflow_global_captcha_ok";
   const SITE_KEY = "0x4AAAAAAGrsAQ9HypQr7nns";
-  let widgetId=null, token=null, pending=null, busy=false, group=null;
-  const style=document.createElement("style");
-  style.textContent=`#cfGlobalCaptcha{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:#020817e8;backdrop-filter:blur(8px)}#cfGlobalCaptcha.open{display:flex}#cfGlobalCaptcha .panel{width:min(100%,520px);max-height:92vh;overflow:auto;padding:25px 20px;border:1px solid #21c8ee;border-radius:24px;background:linear-gradient(145deg,#102d50,#06162d);color:#eaf5ff;text-align:center;box-shadow:0 20px 70px #0009}#cfGlobalCaptcha h2{color:#27d8f4;margin:0 0 10px;font-size:23px}#cfGlobalCaptcha p{color:#b9d1eb;line-height:1.45}#cfGlobalCaptcha label{display:block;text-align:left;color:#cfe4fa;margin:12px 0 6px}#cfGlobalCaptcha input{box-sizing:border-box;width:100%;padding:14px 16px;border:1px solid #287da8;border-radius:14px;background:#06162d;color:white;font-size:17px}#cfGlobalCaptcha .widget{display:flex;justify-content:center;margin:18px 0;min-height:65px}#cfGlobalCaptcha button{border:0;border-radius:28px;padding:13px 24px;background:linear-gradient(90deg,#087dff,#08b8c8);color:white;font-weight:700;font-size:16px}#cfGlobalCaptcha button:disabled{opacity:.45}#cfGlobalCaptcha .status{min-height:24px;color:#ffb3bd;font-size:14px}`;
+  let widgetId = null, token = null, pending = null, busy = false;
+  const style = document.createElement("style");
+  style.textContent = `
+  #cfGlobalCaptcha{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:20px;background:#020817d9;backdrop-filter:blur(8px)}
+  #cfGlobalCaptcha.open{display:flex}
+  #cfGlobalCaptcha .panel{width:min(100%,520px);padding:26px 22px;border:1px solid #21c8ee;border-radius:24px;background:linear-gradient(145deg,#102d50,#06162d);color:#eaf5ff;text-align:center;box-shadow:0 20px 70px #0009}
+  #cfGlobalCaptcha h2{color:#27d8f4;margin:0 0 12px;font-size:23px}
+  #cfGlobalCaptcha p{color:#b9d1eb;line-height:1.5}
+  #cfGlobalCaptcha .widget{display:flex;justify-content:center;margin:20px 0;min-height:65px}
+  #cfGlobalCaptcha button{border:0;border-radius:28px;padding:13px 24px;background:linear-gradient(90deg,#087dff,#08b8c8);color:white;font-weight:700;font-size:16px}
+  #cfGlobalCaptcha button:disabled{opacity:.45}
+  #cfGlobalCaptcha .status{min-height:24px;color:#ffb3bd;font-size:14px}`;
   document.head.appendChild(style);
-  const overlay=document.createElement("div");overlay.id="cfGlobalCaptcha";
-  overlay.innerHTML=`<div class="panel" role="dialog" aria-modal="true"><div style="font-size:38px;margin-bottom:8px">🛡️</div><h2>Проверка безопасности</h2><p id="cfGlobalText">Подтвердите, что вы не робот, чтобы продолжить.</p><div id="cfGlobalNames" hidden><label for="cfGlobalFirst">Имя</label><input id="cfGlobalFirst" maxlength="40" autocomplete="given-name" placeholder="Введите имя"><label for="cfGlobalLast">Фамилия</label><input id="cfGlobalLast" maxlength="50" autocomplete="family-name" placeholder="Введите фамилию"></div><div class="widget" id="cfGlobalWidget"></div><button id="cfGlobalContinue" disabled>Продолжить</button><div class="status" id="cfGlobalStatus" aria-live="polite"></div></div>`;
+  const overlay=document.createElement("div");
+  overlay.id="cfGlobalCaptcha";
+  overlay.innerHTML='<div class="panel" role="dialog" aria-modal="true"><div style="font-size:38px;margin-bottom:8px">🛡️</div><h2>Проверка безопасности</h2><p>Подтвердите, что вы не робот, чтобы пользоваться кнопками сайта.</p><div class="widget" id="cfGlobalWidget"></div><button id="cfGlobalContinue" disabled>Продолжить</button><div class="status" id="cfGlobalStatus" aria-live="polite"></div></div>';
   document.body.appendChild(overlay);
-  const $=sel=>overlay.querySelector(sel), btn=$("#cfGlobalContinue"), status=$("#cfGlobalStatus");
-  function open(target, community){pending=target;group=community||null;token=null;status.textContent="";$("#cfGlobalNames").hidden=!group;$("#cfGlobalText").textContent=group?"Для вступления в сообщество укажите имя и фамилию и пройдите CAPTCHA.":"Подтвердите, что вы не робот, чтобы продолжить.";btn.disabled=true;overlay.classList.add("open");
-    const render=()=>{if(!window.turnstile||widgetId!==null)return;widgetId=window.turnstile.render("#cfGlobalWidget",{sitekey:SITE_KEY,callback:t=>{token=t;btn.disabled=group?!(validName($("#cfGlobalFirst").value)&&validName($("#cfGlobalLast").value)):false;},'expired-callback':()=>{token=null;btn.disabled=true;},'error-callback':()=>{status.textContent="Не удалось загрузить CAPTCHA. Обновите страницу.";}});};
+  const continueBtn=overlay.querySelector("#cfGlobalContinue");
+  const status=overlay.querySelector("#cfGlobalStatus");
+  function open(target){pending=target;token=null;status.textContent="";continueBtn.disabled=true;overlay.classList.add("open");
+    const render=()=>{if(!window.turnstile||widgetId!==null)return;widgetId=window.turnstile.render("#cfGlobalWidget",{sitekey:SITE_KEY,callback:t=>{token=t;continueBtn.disabled=false;},'expired-callback':()=>{token=null;continueBtn.disabled=true;},'error-callback':()=>{status.textContent="Не удалось загрузить CAPTCHA. Обновите страницу.";}});};
     if(window.turnstile)render();else if(!document.querySelector('script[data-cf-global]')){const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.defer=true;sc.dataset.cfGlobal="1";sc.onload=render;document.head.appendChild(sc);}
   }
-  function validName(v){const s=v.normalize("NFC").trim().replace(/\s+/g," ");if(s.length<2||s.length>50||/\d/.test(s))return false;const l=/\p{Script=Latin}/u.test(s),c=/\p{Script=Cyrillic}/u.test(s);if(l===c||!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(s))return false;return s.split(/[ '-]/).every(p=>{const a=[...p],vow=l?/^[aeiouyáàâäãåāăąæéèêëēĕėęěíìîïīĭįóòôöõōŏőøœúùûüūŭůűųÿ]$/iu:/^[аеёиоуыэюяіїєў]$/iu;const letters=a.filter(x=>/\p{L}/u.test(x)),f=letters.map(x=>x.toLocaleLowerCase());return letters.length>=2&&/^\p{Lu}[\p{Ll}\p{M}]*$/u.test(p)&&new Set(f).size>=2&&!/(.)\1{2,}/u.test(f.join(""))&&letters.some(x=>vow.test(x));});}
-  ["#cfGlobalFirst","#cfGlobalLast"].forEach(sel=>$(sel).addEventListener("input",()=>{if(token)btn.disabled=!(validName($("#cfGlobalFirst").value)&&validName($("#cfGlobalLast").value));}));
-  document.addEventListener("click",e=>{const target=e.target.closest("a[href],button,[role='button'],input[type='button'],input[type='submit']");if(!target||target.closest("#cfGlobalCaptcha")||sessionStorage.getItem(KEY)==="1")return;if(target.matches("button[aria-label='Закрыть'],[data-guard-close]"))return;
-    const community=target.matches("[data-community]")?target.getAttribute("data-community"):null;
-    e.preventDefault();e.stopImmediatePropagation();open(target,community);
+  document.addEventListener("click",e=>{
+    const button=e.target.closest("button,[role='button'],input[type='button'],input[type='submit']");
+    if(!button||button.closest("#cfGlobalCaptcha")||window.sessionStorage.getItem(KEY)==="1")return;
+    e.preventDefault();e.stopImmediatePropagation();open(button);
   },true);
-  document.addEventListener("submit",e=>{if(sessionStorage.getItem(KEY)==="1")return;e.preventDefault();e.stopImmediatePropagation();open(e.submitter||e.target.querySelector("button"),null);},true);
-  btn.addEventListener("click",async()=>{if(!token||busy)return;if(group&&(!validName($("#cfGlobalFirst").value)||!validName($("#cfGlobalLast").value))){status.textContent="Проверьте имя и фамилию.";return;}busy=true;btn.disabled=true;status.textContent="Проверяем...";
-    try{const endpoint=group?"/api/verify":"/api/verify-action";const payload=group?{token,community:group,firstName:$("#cfGlobalFirst").value,lastName:$("#cfGlobalLast").value}:{token};const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||"Проверка не пройдена.");
-      if(group&&data.link){window.location.assign(data.link);return;}sessionStorage.setItem(KEY,"1");overlay.classList.remove("open");const t=pending;pending=null;if(t&&t.isConnected){if(t.tagName==="A"&&t.href&&t.getAttribute("href")!=="#")window.location.assign(t.href);else t.click();}
-    }catch(err){status.textContent=err.message||"Ошибка проверки.";token=null;if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);}finally{busy=false;btn.disabled=!token;}
+  document.addEventListener("submit",e=>{
+    if(window.sessionStorage.getItem(KEY)==="1")return;
+    e.preventDefault();e.stopImmediatePropagation();open(e.submitter||e.target.querySelector("button"));
+  },true);
+  continueBtn.addEventListener("click",async()=>{
+    if(!token||busy)return;busy=true;continueBtn.disabled=true;status.textContent="Проверяем...";
+    try{
+      const response=await fetch("/api/verify-action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});
+      const data=await response.json();
+      if(!response.ok||!data.success)throw new Error(data.message||"Проверка не пройдена.");
+      window.sessionStorage.setItem(KEY,"1");overlay.classList.remove("open");
+      if(pending&&pending.isConnected){const target=pending;pending=null;target.click();}
+    }catch(err){status.textContent=err.message||"Ошибка проверки.";token=null;if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);}
+    finally{busy=false;continueBtn.disabled=!token;}
   });
 })();
