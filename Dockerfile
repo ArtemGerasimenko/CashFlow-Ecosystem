@@ -1,10 +1,14 @@
-FROM caddy:2-alpine
+FROM node:20-alpine
 
-COPY Caddyfile /etc/caddy/Caddyfile
-COPY *.html *.webmanifest sw.js /usr/share/caddy/
-COPY assets/ /usr/share/caddy/assets/
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev
+COPY server.js ./
+RUN mkdir -p public
+COPY *.html *.webmanifest sw.js ./public/
+COPY assets/ ./public/assets/
 
-ENV PORT=8080
-EXPOSE 8080
+ENV NODE_ENV=production
+EXPOSE 3000
 
-CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+CMD ["npm", "start"]

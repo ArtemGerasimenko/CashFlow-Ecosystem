@@ -889,8 +889,8 @@ table { max-width:100%; }
   "use strict";
   // Заполнить после создания сайта в Cloudflare Turnstile.
   const CONFIG = window.CASHFLOW_GUARD_CONFIG || {
-    siteKey: "0x4AAAAAAGrsAQ9HypQr7nns",
-    apiBase: "https://YOUR-RAILWAY-API-DOMAIN.up.railway.app"
+    siteKey: "YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY",
+    apiBase: ""
   };
   const STORAGE_KEY = "cashflowCommunityAccessV1";
   const modal = document.getElementById("cfGuardModal");
@@ -929,7 +929,7 @@ table { max-width:100%; }
     retry.hidden = true;
     setStatus("Ожидаем проверку…");
     if (getAccess() && redirectToCommunity(key)) return;
-    if (!CONFIG.siteKey || CONFIG.siteKey.includes("YOUR_") || !CONFIG.apiBase || CONFIG.apiBase.includes("YOUR-")) {
+    if (!CONFIG.siteKey || CONFIG.siteKey.includes("YOUR_")) {
       setStatus("Защита ещё не настроена: добавьте Site Key и адрес API после развёртывания.", "error");
       retry.hidden = false;
       return;
@@ -969,7 +969,7 @@ table { max-width:100%; }
     retry.hidden = true;
     setStatus("Проверяем результат…");
     try {
-      const response = await fetch(CONFIG.apiBase.replace(/\/+$/, "") + "/api/verify", {
+      const response = await fetch("/api/verify", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({token})

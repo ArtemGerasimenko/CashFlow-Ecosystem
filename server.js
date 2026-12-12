@@ -1,0 +1,118 @@
+const express = require("express");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET;
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "")
+  .split(",").map(value => value.trim()).filter(Boolean);
+
+const COMMUNITY_LINKS = {
+  chat: process.env.TELEGRAM_CHAT_URL,
+  besedka: process.env.TELEGRAM_BESEDKA_URL,
+  info: process.env.TELEGRAM_INFO_URL
+};
+
+app.disable("x-powered-by");
+app.use(express.json({ limit: "20kb" }));
+
+// The site and API share one origin. Reject browser requests from other origins
+// when ALLOWED_ORIGINS is configured.
+app.use("/api", (req, res, next) => {
+  const origin = req.get("origin");
+  if (origin && ALLOWED_ORIGINS.length && !ALLOWED_ORIGINS.includes(origin)) {
+    return res.status(403).json({ success: false, message: "Источник запроса не разрешён." });
+  }
+  next();
+});
+
+const attempts = new Map();
+function rateLimit(req, res, next) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const ip = (forwarded || req.socket.remoteAddress || "unknown").toString().split(",")[0].trim();
+  const now = Date.now();
+  const recent = (attempts.get(ip) || []).filter(time => now - time < 10 * 60 * 1000);
+  if (recent.length >= 30) {
+    return res.status(429).json({ success: false, message: "Слишком много попыток. Попробуйте позже." });
+  }
+  recent.push(now);
+  attempts.set(ip, recent);
+  next();
+}
+const cleanup = setInterval(() => {
+  const cutoff = Date.now() - 10 * 60 * 1000;
+  for (const [ip, times] of attempts) {
+    const fresh = times.filter(time => time > cutoff);
+    if (fresh.length) attempts.set(ip, fresh);
+    else attempts.delete(ip);
+  }
+}, 5 * 60 * 1000);
+cleanup.unref();
+
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok", service: "cashflow-ecosystem" });
+});
+
+app.post("/api/verify", rateLimit, async (req, res) => {
+  try {
+    if (!TURNSTILE_SECRET) {
+      return res.status(503).json({ success: false, message: "Защита ещё не настроена на сервере." });
+    }
+
+    const token = typeof req.body?.token === "string" ? req.body.token : "";
+    if (!token || token.length > 2048) {
+      return res.status(400).json({ success: false, message: "Отсутствует токен проверки." });
+    }
+
+    if (Object.values(COMMUNITY_LINKS).some(url => !url || !/^https:\/\/t\.me\//i.test(url))) {
+      return res.status(503).json({ success: false, message: "Ссылки Telegram ещё не настроены на сервере." });
+    }
+
+    const form = new URLSearchParams();
+    form.set("secret", TURNSTILE_SECRET);
+    form.set("response", token);
+    const remoteIp = (req.headers["x-forwarded-for"] || "").toString().split(",")[0].trim();
+    if (remoteIp) form.set("remoteip", remoteIp);
+
+    const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form
+    });
+    if (!verification.ok) throw new Error("Turnstile verification service unavailable");
+
+    const result = await verification.json();
+    if (!result.success) {
+      return res.status(403).json({ success: false, message: "Проверка не пройдена. Попробуйте ещё раз." });
+    }
+
+    return res.json({ success: true, links: COMMUNITY_LINKS });
+  } catch (error) {
+    console.error("Turnstile verification error:", error.message);
+    return res.status(502).json({ success: false, message: "Сервис проверки временно недоступен." });
+  }
+});
+
+// Publish only website files, not source code or server configuration.
+const publicDir = path.join(__dirname, "public");
+app.use(express.static(publicDir, {
+  index: "index.html",
+  dotfiles: "deny",
+  setHeaders(res, filePath) {
+    if (filePath.endsWith(".html") || filePath.endsWith("sw.js")) {
+      res.setHeader("Cache-Control", "no-cache");
+    }
+    if (filePath.endsWith(".webmanifest")) {
+      res.setHeader("Content-Type", "application/manifest+json");
+    }
+  }
+}));
+
+app.get("*", (req, res) => {
+  if (req.path.startsWith("/api/")) return res.status(404).json({ success: false });
+  res.sendFile(path.join(publicDir, "index.html"));
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`CashFlow Ecosystem listening on ${PORT}`);
+});
