@@ -108,3 +108,11 @@ In addition to script, capitalization, length, and repeated-character checks, ea
 - Service-worker cache version is bumped to v14 to reduce stale-page issues.
 
 This is a heuristic anti-random-text filter, not a dictionary or identity verification. It can reject genuine uncommon names and cannot guarantee that an accepted name is real.
+
+
+## v20 — исправление общей CAPTCHA
+- Удалён конфликтующий старый обработчик Telegram CAPTCHA из index.html и ref.html.
+- Общая Cloudflare Turnstile проверка применяется к действиям сайта один раз на сессию.
+- Имя и фамилия требуются только для Telegram-сообществ; поддерживаются кириллица и латиница без смешивания алфавитов.
+- Для повторного перехода в сообщества используется подписанная сервером сессия на 30 минут без второй CAPTCHA.
+- Dockerfile копирует global-captcha.js в публичную сборку.
