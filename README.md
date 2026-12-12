@@ -98,13 +98,3 @@ These checks validate input format only. They do not prove a person's legal iden
 
 ### Heuristic random-name filtering (v13)
 In addition to script, capitalization, length, and repeated-character checks, each name segment must contain vowels, have a plausible vowel ratio for longer words, and avoid unusually long consonant runs. The same rules run in the browser and on the server. This is a heuristic filter, not proof of identity or a universal name validator; some genuine uncommon names may be rejected.
-
-
-### Hardened name-input filtering (v14)
-- Adds per-word consonant-cluster plausibility checks for Cyrillic and Latin.
-- Requires vowel presence and stronger vowel balance for longer words.
-- Rejects implausible consonant clusters, long consonant runs, repeated letters, digits, mixed scripts, and malformed capitalization.
-- Validation is duplicated on the server; browser checks are only for immediate feedback.
-- Service-worker cache version is bumped to v14 to reduce stale-page issues.
-
-This is a heuristic anti-random-text filter, not a dictionary or identity verification. It can reject genuine uncommon names and cannot guarantee that an accepted name is real.
