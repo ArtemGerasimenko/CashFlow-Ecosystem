@@ -2008,7 +2008,7 @@ document.addEventListener("click", async function(event) {
       try{
         const response=await fetch('/api/chat/admin/clear',{
           method:'POST',
-          headers:{'Authorization':'Bearer '+password.trim(),'Accept':'application/json'}
+          headers:{'Authorization':'Bearer '+password.trim(),'X-Chat-Admin-Token':password.trim(),'Accept':'application/json'}
         });
         const data=await response.json().catch(()=>({}));
         if(!response.ok||!data.success)throw new Error(data.message||'Не удалось очистить переписку.');

@@ -77,16 +77,19 @@ async function cleanupOldChatMessages() {
 }
 
 function isValidChatAdminToken(req) {
-  const configured = process.env.CHAT_ADMIN_TOKEN || "";
-  const supplied = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  // Accept both standard Authorization and a dedicated header. Some hosting
+  // proxies or middleware can normalize Authorization differently.
+  const configured = String(process.env.CHAT_ADMIN_TOKEN || process.env.CHAT_ADMIN_PASSWORD || "").trim();
+  const authorization = String((req.get && req.get("authorization")) || req.headers?.authorization || "");
+  const dedicated = String((req.get && req.get("x-chat-admin-token")) || req.headers?.["x-chat-admin-token"] || "");
+  const supplied = (dedicated || authorization.replace(/^Bearer\\s+/i, "")).trim();
   if (configured.length < 9 || !supplied) return false;
   const crypto = require("crypto");
-  const expectedBuffer = Buffer.from(configured);
-  const suppliedBuffer = Buffer.from(supplied);
+  const expectedBuffer = Buffer.from(configured, "utf8");
+  const suppliedBuffer = Buffer.from(supplied, "utf8");
   return expectedBuffer.length === suppliedBuffer.length &&
     crypto.timingSafeEqual(expectedBuffer, suppliedBuffer);
 }
-
 function cleanChatText(value, maxLength) {
   if (typeof value !== "string") return "";
   return value.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, maxLength);
