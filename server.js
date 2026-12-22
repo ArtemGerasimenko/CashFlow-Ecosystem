@@ -95,7 +95,7 @@ function isValidChatAdminToken(req) {
 // Safe diagnostic: reports configuration status only, never the secret itself.
 app.get("/api/chat/admin/status", (req, res) => {
   const configured = String(process.env.CHAT_ADMIN_TOKEN || process.env.CHAT_ADMIN_PASSWORD || "").trim();
-  res.json({ success: true, adminPinConfigured: Boolean(configured), serverVersion: "chat-admin-v32" });
+  res.json({ success: true, adminPinConfigured: Boolean(configured), serverVersion: "chat-admin-v36" });
 });
 function cleanChatText(value, maxLength) {
   if (typeof value !== "string") return "";
@@ -188,6 +188,36 @@ app.post("/api/chat/admin/clear", async (req, res) => {
   } catch (error) {
     console.error("Chat admin cleanup error:", error.message);
     res.status(503).json({ success: false, message: "Не удалось очистить переписку." });
+  }
+});
+
+
+// Delete one selected chat message. Uses the same administrator token as full cleanup.
+app.post("/api/chat/admin/messages/:id/delete", async (req, res) => {
+  const adminIp = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  const recentAttempts = (chatAdminAttempts.get(adminIp) || []).filter(t => now - t < 15 * 60 * 1000);
+  if (recentAttempts.length >= 5) {
+    return res.status(429).json({ success: false, message: "Слишком много попыток. Попробуйте через 15 минут." });
+  }
+  recentAttempts.push(now);
+  chatAdminAttempts.set(adminIp, recentAttempts);
+  if (!isValidChatAdminToken(req)) {
+    return res.status(403).json({ success: false, message: "Неверный пароль администратора." });
+  }
+  const messageId = String(req.params.id || "");
+  if (!/^\d+$/.test(messageId)) {
+    return res.status(400).json({ success: false, message: "Некорректный ID сообщения." });
+  }
+  chatAdminAttempts.delete(adminIp);
+  try {
+    await ensureChatSchema();
+    const result = await chatPool.query("DELETE FROM public_site_chat WHERE id = $1", [messageId]);
+    if (!result.rowCount) return res.status(404).json({ success: false, message: "Сообщение уже удалено или не найдено." });
+    res.json({ success: true, deleted: result.rowCount });
+  } catch (error) {
+    console.error("Chat admin message delete error:", error.message);
+    res.status(503).json({ success: false, message: "Не удалось удалить сообщение." });
   }
 });
 
