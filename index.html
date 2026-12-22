@@ -2270,41 +2270,29 @@ document.addEventListener("click", async function(event) {
 </style>
 
 
-<style id="cashflow-chat-mobile-dock-v47">
-.cashflow-chat-minimize{display:none;border:1px solid rgba(126,190,235,.35);background:rgba(5,25,48,.55);color:#eaf6ff;border-radius:8px;width:30px;height:30px;flex:0 0 30px;font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
-.cashflow-chat-launcher{display:none}
-@media(max-width:768px){
-  .cashflow-chatbox{position:fixed!important;left:12px!important;right:auto!important;bottom:12px!important;top:auto!important;width:min(440px,calc(100vw - 24px))!important;height:min(70dvh,560px)!important;max-height:calc(100dvh - 24px)!important;min-height:300px!important;margin:0!important;z-index:10020!important;resize:vertical!important;box-shadow:0 14px 48px rgba(0,0,0,.62),0 0 22px rgba(0,145,255,.2)!important}
-  .cashflow-chatbox.mobile-collapsed{display:none!important}
-  .cashflow-chat-minimize{display:inline-flex!important;order:3}
-  .cashflow-chat-head>div:first-child{order:1}
-  .cashflow-chat-head-actions{order:2}
-  .cashflow-chat-launcher{display:inline-flex;position:fixed;left:14px;bottom:14px;z-index:10021;align-items:center;justify-content:center;gap:8px;min-width:92px;height:46px;padding:0 16px;border:1px solid rgba(91,190,255,.65);border-radius:24px;background:linear-gradient(135deg,#087eb8,#0750a2);color:#fff;font-size:14px;font-weight:750;box-shadow:0 7px 24px rgba(0,0,0,.45),0 0 16px rgba(0,151,255,.25);cursor:pointer}
-  .cashflow-chat-launcher[hidden]{display:none!important}
-}
+<style id="cashflow-chat-universal-dock-v48">
+.cashflow-chat-minimize{display:inline-flex!important;border:1px solid rgba(126,190,235,.35);background:rgba(5,25,48,.55);color:#eaf6ff;border-radius:8px;width:30px;height:30px;flex:0 0 30px;font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
+.cashflow-chat-launcher{display:inline-flex;position:fixed;right:18px;bottom:18px;left:auto;top:auto;z-index:10021;align-items:center;justify-content:center;gap:8px;min-width:52px;height:52px;padding:0 17px;border:1px solid rgba(91,190,255,.65);border-radius:28px;background:linear-gradient(135deg,#087eb8,#0750a2);color:#fff;font-size:14px;font-weight:750;box-shadow:0 7px 24px rgba(0,0,0,.45),0 0 16px rgba(0,151,255,.25);cursor:pointer}
+.cashflow-chat-launcher[hidden]{display:none!important}
+.cashflow-chatbox{position:fixed!important;right:18px!important;bottom:82px!important;left:auto!important;top:auto!important;width:min(390px,calc(100vw - 32px))!important;height:min(540px,calc(100dvh - 112px))!important;min-width:0!important;min-height:320px!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 100px)!important;margin:0!important;z-index:10020!important;resize:both!important;box-shadow:0 14px 48px rgba(0,0,0,.62),0 0 22px rgba(0,145,255,.2)!important}
+.cashflow-chatbox.mobile-collapsed{display:none!important}
+@media(max-width:768px){.cashflow-chatbox{right:12px!important;bottom:72px!important;width:min(420px,calc(100vw - 24px))!important;height:min(70dvh,560px)!important;max-height:calc(100dvh - 90px)!important;min-height:300px!important;resize:vertical!important}.cashflow-chat-launcher{right:14px;bottom:14px;min-width:52px;height:50px;padding:0 16px}.cashflow-chat-head>div:first-child{order:1}.cashflow-chat-head-actions{order:2}.cashflow-chat-minimize{order:3}}
 </style>
-<script id="cashflow-chat-mobile-dock-script-v47">
+<script id="cashflow-chat-universal-dock-script-v48">
 (function(){
-  const box=document.querySelector('.cashflow-chatbox');
-  const launcher=document.getElementById('chatLauncher');
-  const minimize=document.getElementById('chatMinimizeBtn');
-  if(!box||!launcher||!minimize)return;
-  const mobile=()=>window.matchMedia('(max-width: 768px)').matches;
-  function setCollapsed(collapsed){
-    box.classList.toggle('mobile-collapsed',collapsed&&mobile());
-    launcher.hidden=!(collapsed&&mobile());
-    if(!collapsed&&mobile()){
-      box.style.left='12px';box.style.right='auto';box.style.top='auto';box.style.bottom='12px';
-    }
-  }
-  setCollapsed(mobile());
-  launcher.addEventListener('click',()=>setCollapsed(false));
-  minimize.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setCollapsed(true)});
-  window.addEventListener('resize',()=>{
-    if(!mobile()){box.classList.remove('mobile-collapsed');launcher.hidden=true;}
-    else if(!box.classList.contains('mobile-collapsed'))setCollapsed(false);
-    else setCollapsed(true);
-  });
+ const box=document.querySelector('.cashflow-chatbox');
+ const launcher=document.getElementById('chatLauncher');
+ const minimize=document.getElementById('chatMinimizeBtn');
+ if(!box||!launcher||!minimize)return;
+ function setCollapsed(collapsed){
+  box.classList.toggle('mobile-collapsed',collapsed);
+  launcher.hidden=!collapsed;
+  if(!collapsed){const mobile=window.matchMedia('(max-width:768px)').matches;box.style.setProperty('right',mobile?'12px':'18px','important');box.style.setProperty('left','auto','important');box.style.setProperty('top','auto','important');box.style.setProperty('bottom',mobile?'72px':'82px','important');}
+ }
+ setCollapsed(true);
+ launcher.addEventListener('click',()=>setCollapsed(false));
+ minimize.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setCollapsed(true)});
+ window.addEventListener('resize',()=>{if(!box.classList.contains('mobile-collapsed'))setCollapsed(false)});
 })();
 </script>
 
