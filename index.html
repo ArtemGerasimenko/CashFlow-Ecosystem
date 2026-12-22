@@ -1892,14 +1892,26 @@ document.addEventListener("click", async function(event) {
   let messages=[];
   let loading=false;
   let sending=false;
-  let lastMessageId=null;
+  let pollTimer=null;
   try{nameInput.value=localStorage.getItem(STORAGE_KEY_NAME)||'Гость'}catch{nameInput.value='Гость'}
 
   function formatTime(ts){
     return new Date(Number(ts)).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   }
+  function mergeMessages(incoming){
+    const byId=new Map(messages.map(message=>[String(message.id),message]));
+    for(const message of incoming){
+      if(message&&message.id!=null&&typeof message.author==='string'&&typeof message.text==='string'&&Number.isFinite(Number(message.time))){
+        byId.set(String(message.id),{id:String(message.id),author:message.author,text:message.text,time:Number(message.time)});
+      }
+    }
+    messages=Array.from(byId.values())
+      .sort((a,b)=>Number(a.time)-Number(b.time)||String(a.id).localeCompare(String(b.id),undefined,{numeric:true}))
+      .slice(-200);
+  }
   function renderMessages(){
     const currentName=(nameInput.value||'Гость').trim()||'Гость';
+    const wasNearBottom=messagesEl.scrollHeight-messagesEl.scrollTop-messagesEl.clientHeight<80;
     messagesEl.replaceChildren();
     if(!messages.length){
       const empty=document.createElement('div');
@@ -1911,30 +1923,33 @@ document.addEventListener("click", async function(event) {
     for(const m of messages){
       const item=document.createElement('div');
       item.className='cashflow-chat-msg'+(m.author===currentName?' mine':'');
+      item.dataset.messageId=String(m.id);
       const meta=document.createElement('div');meta.className='cashflow-chat-meta';
       const author=document.createElement('span');author.className='cashflow-chat-author';author.textContent=m.author;
       const time=document.createElement('span');time.textContent=formatTime(m.time);
       const content=document.createElement('div');content.className='cashflow-chat-text';content.textContent=m.text;
       meta.append(author,time);item.append(meta,content);messagesEl.appendChild(item);
     }
-    messagesEl.scrollTop=messagesEl.scrollHeight;
+    if(wasNearBottom)messagesEl.scrollTop=messagesEl.scrollHeight;
   }
   async function loadMessages(showError){
-    if(loading)return;
+    if(loading)return false;
     loading=true;
     try{
-      const response=await fetch('/api/chat/messages',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+      const response=await fetch('/api/chat/messages?_='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','Cache-Control':'no-cache'}});
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.success||!Array.isArray(data.messages))throw new Error(data.message||'Не удалось загрузить сообщения');
-      const previousLast=lastMessageId;
-      messages=data.messages.filter(m=>m&&typeof m.id==='string'&&typeof m.author==='string'&&typeof m.text==='string'&&Number.isFinite(Number(m.time)));
-      lastMessageId=messages.length?messages[messages.length-1].id:null;
-      renderMessages();
-      if(previousLast!==lastMessageId)messagesEl.scrollTop=messagesEl.scrollHeight;
+      const beforeCount=messages.length;
+      const beforeLast=messages.length?String(messages[messages.length-1].id):'';
+      mergeMessages(data.messages);
+      const afterLast=messages.length?String(messages[messages.length-1].id):'';
+      if(beforeCount!==messages.length||beforeLast!==afterLast)renderMessages();
       messagesEl.dataset.chatState='online';
+      return true;
     }catch(error){
       messagesEl.dataset.chatState='offline';
       if(showError)alert(error.message||'Чат временно недоступен. Попробуйте позже.');
+      return false;
     }finally{loading=false;}
   }
   nameInput.addEventListener('input',()=>{
@@ -1954,14 +1969,20 @@ document.addEventListener("click", async function(event) {
     try{
       const response=await fetch('/api/chat/messages',{
         method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        cache:'no-store',
+        headers:{'Content-Type':'application/json','Accept':'application/json','Cache-Control':'no-cache'},
         body:JSON.stringify({author,text})
       });
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.success)throw new Error(data.message||'Не удалось отправить сообщение');
+      if(!response.ok||!data.success||!data.message)throw new Error(data.message||'Не удалось отправить сообщение');
+      // Render the exact message returned by PostgreSQL immediately for the sender.
+      mergeMessages([data.message]);
+      renderMessages();
+      messagesEl.dataset.chatState='online';
       messageInput.value='';
-      await loadMessages(false);
       messageInput.focus();
+      // Then reconcile with the shared server history.
+      await loadMessages(false);
     }catch(error){
       alert(error.message||'Не удалось отправить сообщение. Попробуйте ещё раз.');
     }finally{
@@ -1971,6 +1992,10 @@ document.addEventListener("click", async function(event) {
     }
   });
   refreshBtn.addEventListener('click',()=>loadMessages(true));
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)loadMessages(false);
+  });
+  window.addEventListener('focus',()=>loadMessages(false));
 
   // Перетаскивание чата за верхнюю панель с сохранением позиции в этом браузере.
   const chatBox=document.querySelector('.cashflow-chatbox');
@@ -2020,7 +2045,7 @@ document.addEventListener("click", async function(event) {
 
   renderMessages();
   loadMessages(false);
-  setInterval(()=>loadMessages(false),3000);
+  pollTimer=setInterval(()=>{if(!document.hidden)loadMessages(false)},2000);
 })();
 </script>
 
