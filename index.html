@@ -1998,29 +1998,70 @@ document.addEventListener("click", async function(event) {
 
   const adminButton=document.getElementById('chatAdminBtn');
   if(adminButton){
-    adminButton.addEventListener('click',async()=>{
-      const password=window.prompt('Введите пароль администратора для полной очистки переписки:');
-      if(password===null)return;
-      if(!password.trim()){alert('Введите пароль.');return;}
-      const confirmed=window.confirm('ВНИМАНИЕ! Будут удалены все сообщения у всех посетителей. Продолжить?');
-      if(!confirmed)return;
-      adminButton.disabled=true;
-      try{
-        const response=await fetch('/api/chat/admin/clear',{
-          method:'POST',
-          headers:{'Authorization':'Bearer '+password.trim(),'X-Chat-Admin-Token':password.trim(),'Accept':'application/json'}
-        });
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok||!data.success)throw new Error(data.message||'Не удалось очистить переписку.');
-        messages=[];
-        lastMessageId=null;
-        renderMessages();
-        alert('Переписка полностью очищена. Удалено сообщений: '+Number(data.deleted||0)+'.');
-      }catch(error){
-        alert(error.message||'Ошибка очистки переписки.');
-      }finally{
-        adminButton.disabled=false;
-      }
+    adminButton.addEventListener('click',()=>{
+      if(document.getElementById('chatAdminPasswordDialog')) return;
+      const overlay=document.createElement('div');
+      overlay.id='chatAdminPasswordDialog';
+      overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;';
+      const panel=document.createElement('form');
+      panel.style.cssText='width:min(360px,100%);background:#17191f;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;box-sizing:border-box;box-shadow:0 18px 60px rgba(0,0,0,.4);font:inherit;';
+      panel.innerHTML=`
+        <div style="font-size:18px;font-weight:700;margin-bottom:8px">Подтверждение администратора</div>
+        <div style="font-size:13px;opacity:.75;margin-bottom:16px">Введите пароль для полной очистки переписки.</div>
+        <label for="chatAdminPasswordField" style="display:block;font-size:13px;margin-bottom:7px">Пароль администратора</label>
+        <input id="chatAdminPasswordField" type="password" autocomplete="current-password" required
+          style="width:100%;height:44px;box-sizing:border-box;border-radius:9px;border:1px solid #555;background:#0f1116;color:#fff;padding:0 12px;font:inherit;margin-bottom:16px">
+        <div style="display:flex;gap:9px;justify-content:flex-end">
+          <button type="button" data-admin-cancel style="border:1px solid #555;background:transparent;color:#fff;border-radius:9px;padding:10px 14px;cursor:pointer">Отмена</button>
+          <button type="submit" data-admin-submit style="border:0;background:#d33;color:#fff;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer">Продолжить</button>
+        </div>
+        <div data-admin-error style="display:none;color:#ff8585;font-size:12px;margin-top:12px"></div>`;
+      overlay.appendChild(panel);
+      document.body.appendChild(overlay);
+      const passwordField=panel.querySelector('#chatAdminPasswordField');
+      const cancelButton=panel.querySelector('[data-admin-cancel]');
+      const submitButton=panel.querySelector('[data-admin-submit]');
+      const errorBox=panel.querySelector('[data-admin-error]');
+      const closeDialog=()=>overlay.remove();
+      cancelButton.addEventListener('click',closeDialog);
+      overlay.addEventListener('click',event=>{if(event.target===overlay)closeDialog();});
+      passwordField.focus();
+      panel.addEventListener('submit',async event=>{
+        event.preventDefault();
+        const password=passwordField.value.trim();
+        if(!password){passwordField.focus();return;}
+        if(!window.confirm('ВНИМАНИЕ! Будут удалены все сообщения у всех посетителей. Продолжить?'))return;
+        submitButton.disabled=true;
+        submitButton.textContent='Проверка…';
+        errorBox.style.display='none';
+        try{
+          const response=await fetch('/api/chat/admin/clear',{
+            method:'POST',
+            cache:'no-store',
+            headers:{
+              'Content-Type':'application/json',
+              'Authorization':'Bearer '+password,
+              'X-Chat-Admin-Token':password,
+              'Accept':'application/json'
+            },
+            body:JSON.stringify({token:password})
+          });
+          const data=await response.json().catch(()=>({}));
+          if(!response.ok||!data.success)throw new Error(data.message||'Не удалось очистить переписку.');
+          messages=[];
+          lastMessageId=null;
+          renderMessages();
+          closeDialog();
+          alert('Переписка полностью очищена. Удалено сообщений: '+Number(data.deleted||0)+'.');
+        }catch(error){
+          errorBox.textContent=error.message||'Ошибка очистки переписки.';
+          errorBox.style.display='block';
+          passwordField.select();
+        }finally{
+          submitButton.disabled=false;
+          submitButton.textContent='Продолжить';
+        }
+      });
     });
   }
 

@@ -77,19 +77,26 @@ async function cleanupOldChatMessages() {
 }
 
 function isValidChatAdminToken(req) {
-  // Accept both standard Authorization and a dedicated header. Some hosting
-  // proxies or middleware can normalize Authorization differently.
+  // Read the PIN from JSON first (more reliable across reverse proxies),
+  // then fall back to the supported request headers.
   const configured = String(process.env.CHAT_ADMIN_TOKEN || process.env.CHAT_ADMIN_PASSWORD || "").trim();
   const authorization = String((req.get && req.get("authorization")) || req.headers?.authorization || "");
   const dedicated = String((req.get && req.get("x-chat-admin-token")) || req.headers?.["x-chat-admin-token"] || "");
-  const supplied = (dedicated || authorization.replace(/^Bearer\\s+/i, "")).trim();
-  if (configured.length < 9 || !supplied) return false;
+  const bodyToken = req.body && typeof req.body.token === "string" ? req.body.token : "";
+  const supplied = String(bodyToken || dedicated || authorization.replace(/^Bearer\\s+/i, "")).trim();
+  if (!configured || !supplied) return false;
   const crypto = require("crypto");
   const expectedBuffer = Buffer.from(configured, "utf8");
   const suppliedBuffer = Buffer.from(supplied, "utf8");
   return expectedBuffer.length === suppliedBuffer.length &&
     crypto.timingSafeEqual(expectedBuffer, suppliedBuffer);
 }
+
+// Safe diagnostic: reports configuration status only, never the secret itself.
+app.get("/api/chat/admin/status", (req, res) => {
+  const configured = String(process.env.CHAT_ADMIN_TOKEN || process.env.CHAT_ADMIN_PASSWORD || "").trim();
+  res.json({ success: true, adminPinConfigured: Boolean(configured), serverVersion: "chat-admin-v32" });
+});
 function cleanChatText(value, maxLength) {
   if (typeof value !== "string") return "";
   return value.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, maxLength);
