@@ -1,4 +1,4 @@
-const CACHE_NAME = "cashflow-ecosystem-v18";
+const CACHE_NAME = "cashflow-ecosystem-v23";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -17,9 +17,9 @@ const APP_FILES = [
   "./assets/contact-personal.png",
   "./assets/cashflow-monitor-logo.png",
   "./assets/ecr-donate-logo.png",
-  "./assets/litecoin-donate-logo.svg",
-  "./assets/usdt-donate-logo.svg",
-  "./assets/usdc-donate-logo.svg"
+  "./assets/litecoin-donate-logo.png",
+  "./assets/usdt-donate-logo.png",
+  "./assets/usdc-donate-logo.png"
 ];
 
 self.addEventListener("install", event => {
@@ -34,7 +34,8 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+        keys.filter(key => key.startsWith("cashflow-ecosystem-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -47,8 +48,10 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
         return response;
       }).catch(() => caches.match(request).then(hit => hit || caches.match("./index.html")))
     );

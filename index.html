@@ -756,6 +756,111 @@ table { max-width:100%; }
   box-sizing: border-box !important;
 }
 </style>
+
+
+<style id="cashflow-telegram-cards-polish">
+/* Единая геометрия логотипов, текста и кнопок Telegram-карточек */
+.telegram-contact .telegram-card{
+  box-sizing:border-box;
+  grid-template-columns:96px minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px 14px;
+  min-width:0;
+  min-height:126px;
+  padding:13px 16px;
+  overflow:hidden;
+}
+.telegram-contact .telegram-icon{
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:96px;
+  height:96px;
+  min-height:0;
+  align-self:center;
+  padding:0;
+  border:0;
+  border-radius:14px;
+  overflow:hidden;
+  background:rgba(2,12,27,.62);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--telegram-accent) 42%,transparent);
+}
+.telegram-contact .telegram-icon img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:cover;
+  object-position:center;
+  border:0;
+  border-radius:inherit;
+}
+.telegram-contact .telegram-content{
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+  min-width:0;
+  padding:2px 0;
+  overflow-wrap:anywhere;
+}
+.telegram-contact .telegram-content h3{
+  margin:0;
+  font-size:clamp(.82rem,1.15vw,1.02rem);
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.telegram-contact .telegram-content p{
+  margin:5px 0 0;
+  line-height:1.35;
+}
+.telegram-contact .telegram-content strong{
+  margin-top:4px;
+  line-height:1.25;
+}
+.telegram-contact .telegram-action{
+  grid-column:2;
+  grid-row:2;
+  justify-self:stretch;
+  width:100%;
+  min-width:0;
+  min-height:38px;
+  box-sizing:border-box;
+  padding:8px 12px;
+  white-space:normal;
+  text-align:center;
+  line-height:1.25;
+}
+@media(max-width:600px){
+  .telegram-contact .telegram-card{
+    grid-template-columns:72px minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto;
+    min-height:112px;
+    padding:10px 11px;
+    gap:7px 10px;
+  }
+  .telegram-contact .telegram-icon{
+    width:72px;
+    height:72px;
+    border-radius:11px;
+  }
+  .telegram-contact .telegram-content h3{font-size:clamp(.72rem,3.2vw,.9rem)}
+  .telegram-contact .telegram-content p{font-size:.68rem}
+  .telegram-contact .telegram-content strong{font-size:.78rem}
+  .telegram-contact .telegram-action{
+    min-height:34px;
+    padding:6px 8px;
+    font-size:.62rem;
+  }
+}
+@media(max-width:360px){
+  .telegram-contact .telegram-card{grid-template-columns:60px minmax(0,1fr);gap:6px 8px;padding:9px}
+  .telegram-contact .telegram-icon{width:60px;height:60px}
+  .telegram-contact .telegram-content h3{font-size:.7rem}
+  .telegram-contact .telegram-action{font-size:.58rem}
+}
+</style>
+
 </head>
 <body>
 <main>
@@ -765,6 +870,20 @@ table { max-width:100%; }
 <p class="hero-note">Симуляторы потоков, калькуляторы, цифровые валюты, кошельки, валидаторы и полезные сервисы — всё в одной экосистеме.</p>
 <p class="hero-author">Автор проекта — Артём Герасименко</p>
 </header>
+<aside class="cashflow-chatbox" aria-label="Мини-чат CashFlow">
+  <div class="cashflow-chat-head" title="Перетащите чат за эту панель">
+    <div><span class="cashflow-chat-status"></span><strong>ЧАТ CASHFLOW</strong><small>Локальный чат в этом браузере</small></div>
+    <button id="clearBtn" class="cashflow-chat-clear" type="button" title="Очистить сообщения">Очистить</button>
+  </div>
+  <label class="cashflow-chat-name-label" for="username">Ваше имя</label>
+  <input id="username" class="cashflow-chat-name" type="text" maxlength="32" autocomplete="nickname" placeholder="Введите имя" />
+  <div id="messages" class="cashflow-chat-messages" aria-live="polite" aria-label="Сообщения чата"></div>
+  <form id="chatForm" class="cashflow-chat-composer">
+    <input id="messageInput" type="text" maxlength="500" autocomplete="off" placeholder="Напишите сообщение..." required />
+    <button class="cashflow-chat-send" type="submit" aria-label="Отправить сообщение">➤</button>
+  </form>
+  <p class="cashflow-chat-note">Сообщения сохраняются только на этом устройстве. Другие посетители их не видят.</p>
+</aside>
 <section aria-label="Список симуляторов" class="cards">
 <a class="card fast" href="fast-flow-super-fast-flow.html">
 <div aria-hidden="true" class="art">🚀</div>
@@ -855,7 +974,7 @@ table { max-width:100%; }
 </div>
 <div class="ecr-grid">
 <a class="ecr-card monitor-development" href="https://cashflow-ecosystem-monitor-production.up.railway.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
-<div class="ecr-logo monitor-logo"><img src="assets/cashflow-monitor-logo.png" alt="Логотип CashFlow Ecosystem Monitor" loading="lazy" decoding="async"></div>
+<div class="ecr-logo monitor-logo"><img src="assets/cashflow-monitor-logo.webp" alt="Логотип CashFlow Ecosystem Monitor" loading="lazy" decoding="async"></div>
 <h3>МОНИТОРИНГ</h3>
 <p>CashFlow Ecosystem Monitor — мониторинг курсов, рынка и истории котировок</p>
 <span class="ecr-link">ОТКРЫТЬ МОНИТОРИНГ ↗</span>
@@ -868,7 +987,7 @@ table { max-width:100%; }
   <div class="donation-heading"><h2>❤️ ПОДДЕРЖАТЬ CASHFLOW ECOSYSTEM</h2><p>Добровольная поддержка помогает развивать проект, поддерживать инфраструктуру и создавать новые инструменты.</p></div>
   <div class="donation-grid">
     <details class="donation-item">
-      <summary><span class="donation-coin"><img src="./assets/litecoin-donate-logo.png" alt="Litecoin (LTC)"></span><span class="donation-meta"><strong>Litecoin (LTC)</strong><small>Сеть Litecoin</small></span></summary>
+      <summary><span class="donation-coin"><img src="./assets/litecoin-donate-logo.webp" alt="Litecoin (LTC)"></span><span class="donation-meta"><strong>Litecoin (LTC)</strong><small>Сеть Litecoin</small></span></summary>
       <div class="donation-networks donation-networks-single">
         <div class="donation-network donation-address-card">
           <strong>Litecoin Network</strong>
@@ -884,7 +1003,7 @@ table { max-width:100%; }
       </div>
     </details>
     <details class="donation-item">
-      <summary><span class="donation-coin"><img src="./assets/ecr-donate-logo.png" alt="eCurrency ECR"></span><span class="donation-meta"><strong>eCurrency (ECR)</strong><small>Сеть QRC-20</small></span></summary>
+      <summary><span class="donation-coin"><img src="./assets/ecr-donate-logo.webp" alt="eCurrency ECR"></span><span class="donation-meta"><strong>eCurrency (ECR)</strong><small>Сеть QRC-20</small></span></summary>
       <div class="donation-networks donation-networks-single">
         <div class="donation-network donation-address-card">
           <strong>QRC-20</strong>
@@ -899,7 +1018,7 @@ table { max-width:100%; }
       </div>
     </details>
     <details class="donation-item">
-      <summary><span class="donation-coin"><img src="./assets/usdt-donate-logo.png" alt="Tether USDT"></span><span class="donation-meta"><strong>USD Tether (USDT)</strong><small>8 доступных сетей</small></span></summary>
+      <summary><span class="donation-coin"><img src="./assets/usdt-donate-logo.webp" alt="Tether USDT"></span><span class="donation-meta"><strong>USD Tether (USDT)</strong><small>8 доступных сетей</small></span></summary>
 <div class="donation-networks">
         <details class="donation-network-toggle">
           <summary>Tron (TRC20)<span class="network-chevron" aria-hidden="true">⌄</span></summary>
@@ -993,7 +1112,7 @@ table { max-width:100%; }
       </div>
     </details>
     <details class="donation-item">
-      <summary><span class="donation-coin"><img src="./assets/usdc-donate-logo.png" alt="USD Coin USDC"></span><span class="donation-meta"><strong>USD Coin (USDC)</strong><small>6 доступных сетей</small></span></summary>
+      <summary><span class="donation-coin"><img src="./assets/usdc-donate-logo.webp" alt="USD Coin USDC"></span><span class="donation-meta"><strong>USD Coin (USDC)</strong><small>6 доступных сетей</small></span></summary>
       <div class="donation-networks">
         <div class="donation-network-picker-host">
         <details class="donation-network-toggle">
@@ -1095,7 +1214,7 @@ table { max-width:100%; }
 <span class="telegram-action">ОТКРЫТЬ КАНАЛ <span aria-hidden="true">↗</span></span>
 </a>
 <a class="telegram-card telegram-personal" href="https://t.me/ArtLiveChatMercury" rel="noopener noreferrer" target="_blank">
-<div aria-hidden="true" class="telegram-icon"><img alt="Логотип личной связи" src="./assets/contact-personal.png" width="640" height="640" loading="lazy" decoding="async"/></div>
+<div aria-hidden="true" class="telegram-icon"><img alt="Логотип личной связи" src="./assets/contact-personal.webp" width="640" height="640" loading="lazy" decoding="async"/></div>
 <div class="telegram-content">
 <h3>ЛИЧНАЯ СВЯЗЬ</h3>
 <strong>@ArtLiveChatMercury</strong>
@@ -1519,5 +1638,318 @@ document.addEventListener("click", async function(event) {
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('is-open'))close();});
 })();
 </script>
+
+
+<style id="cashflow-snow-style">
+.snow{
+  position:fixed;
+  inset:0;
+  height:100vh;
+  height:100dvh;
+  pointer-events:none;
+  background-color:transparent;
+  background-image:
+    url('https://s3-eu-west-1.amazonaws.com/static-ressources/s1.png'),
+    url('https://s3-eu-west-1.amazonaws.com/static-ressources/s2.png'),
+    url('https://s3-eu-west-1.amazonaws.com/static-ressources/s3.png');
+  background-repeat:repeat;
+  z-index:9998;
+  animation:cashflow-snow 10s linear infinite;
+}
+@keyframes cashflow-snow{
+  0%{background-position:0 0,0 0,0 0}
+  50%{background-position:500px 500px,100px 200px,-100px 150px}
+  100%{background-position:500px 1000px,200px 400px,-100px 300px}
+}
+@media(prefers-reduced-motion:reduce){
+  .snow{display:none!important;animation:none!important}
+}
+</style>
+
+<div class="snow" aria-hidden="true"></div>
+
+<style id="cashflow-gift-game-style">
+#cashflow-gift-score{
+  position:fixed;right:14px;top:14px;z-index:10001;
+  display:flex;flex-direction:column;gap:5px;min-width:148px;
+  padding:10px 13px;border:1px solid rgba(255,195,77,.7);
+  border-radius:15px;background:rgba(5,20,43,.92);color:#fff;
+  font:800 12px/1.25 Inter,system-ui,sans-serif;
+  box-shadow:0 5px 22px #0007,0 0 18px #ffc34d26;
+  backdrop-filter:blur(9px);pointer-events:none;
+}
+#cashflow-gift-score .gift-score-title{font-size:11px;color:#b9d4f4;letter-spacing:.04em}
+#cashflow-gift-score .gift-score-row{display:flex;justify-content:space-between;gap:12px}
+#cashflow-gift-score strong{color:#ffd36a;font-variant-numeric:tabular-nums}
+.cashflow-falling-gift{
+  position:fixed;top:-90px;z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  padding:0;border:0;background:transparent;color:#fff;cursor:pointer;
+  line-height:1;pointer-events:auto;touch-action:manipulation;
+  filter:drop-shadow(0 5px 9px #0009);
+  animation:cashflow-gift-fall var(--gift-duration,8s) linear forwards;
+  -webkit-tap-highlight-color:transparent;
+}
+.cashflow-falling-gift .gift-emoji{font-size:var(--gift-size,42px);line-height:1}
+.cashflow-falling-gift .gift-value{
+  margin-top:-2px;padding:3px 6px;border:1px solid #ffffff70;border-radius:8px;
+  background:rgba(4,17,36,.9);font:900 10px/1.1 Inter,system-ui,sans-serif;
+  white-space:nowrap;color:#fff;text-shadow:0 1px 3px #000;
+}
+.cashflow-falling-gift.gift-rare{filter:drop-shadow(0 0 10px #ffd45f) drop-shadow(0 5px 8px #0008)}
+.cashflow-falling-gift.gift-epic{filter:drop-shadow(0 0 13px #d98bff) drop-shadow(0 5px 8px #0008)}
+.cashflow-falling-gift:hover{scale:1.13}
+.cashflow-falling-gift:focus-visible{outline:2px solid #ffd36a;outline-offset:4px;border-radius:12px}
+@keyframes cashflow-gift-fall{
+  0%{top:-90px;translate:0 0;rotate:-12deg}
+  25%{translate:20px 0;rotate:10deg}
+  50%{translate:-15px 0;rotate:-8deg}
+  75%{translate:16px 0;rotate:12deg}
+  100%{top:calc(100vh + 100px);translate:-8px 0;rotate:18deg}
+}
+.cashflow-gift-collect{
+  position:fixed;z-index:10002;pointer-events:none;
+  padding:7px 10px;border:1px solid #ffd45f;border-radius:12px;
+  background:rgba(5,20,43,.94);color:#ffe28a;
+  font:950 17px/1.15 Inter,system-ui,sans-serif;text-align:center;
+  text-shadow:0 2px 8px #000,0 0 12px #ffb000;
+  box-shadow:0 0 20px #ffc34d55;
+  animation:cashflow-gift-pop 1.15s ease-out forwards;
+}
+@keyframes cashflow-gift-pop{
+  0%{opacity:0;transform:translate(-50%,-20%) scale(.55)}
+  18%{opacity:1;transform:translate(-50%,-65%) scale(1.18)}
+  100%{opacity:0;transform:translate(-50%,-155%) scale(.9)}
+}
+@media(max-width:600px){
+  #cashflow-gift-score{top:10px;right:10px;min-width:132px;padding:8px 10px;font-size:11px}
+  .cashflow-falling-gift .gift-value{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cashflow-falling-gift{animation:none!important;top:22%;right:18px}
+  .cashflow-gift-collect{animation:none!important}
+}
+</style>
+<script id="cashflow-gift-game-script">
+(function initCashFlowGiftGame(){
+  if (window.__cashflowGiftGameStarted) return;
+  window.__cashflowGiftGameStarted = true;
+
+  let ecr = 0, erub = 0, activeGifts = 0, spawnTimer = null;
+  const maxGifts = 3;
+  const gifts = [
+    {currency:'ECR',amount:0.01,weight:22,size:34,emoji:'🎁',className:''},
+    {currency:'ECR',amount:0.05,weight:19,size:38,emoji:'🎁',className:''},
+    {currency:'ECR',amount:0.1,weight:16,size:42,emoji:'🎁',className:''},
+    {currency:'ECR',amount:0.5,weight:12,size:46,emoji:'🎁',className:''},
+    {currency:'ECR',amount:1,weight:9,size:50,emoji:'🎁',className:'gift-rare'},
+    {currency:'ECR',amount:5,weight:5,size:56,emoji:'🎁',className:'gift-rare'},
+    {currency:'ECR',amount:10,weight:2, size:62,emoji:'🎁',className:'gift-epic'},
+    {currency:'ECR',amount:50,weight:1,size:68,emoji:'🎁',className:'gift-epic'},
+    {currency:'ERUB',amount:1,weight:18,size:34,emoji:'🎁',className:''},
+    {currency:'ERUB',amount:5,weight:16,size:38,emoji:'🎁',className:''},
+    {currency:'ERUB',amount:10,weight:13,size:42,emoji:'🎁',className:''},
+    {currency:'ERUB',amount:50,weight:9,size:48,emoji:'🎁',className:''},
+    {currency:'ERUB',amount:100,weight:5,size:54,emoji:'🎁',className:'gift-rare'},
+    {currency:'ERUB',amount:500,weight:2,size:60,emoji:'🎁',className:'gift-epic'},
+    {currency:'ERUB',amount:1000,weight:1,size:68,emoji:'🎁',className:'gift-epic'}
+  ];
+
+  const scoreBox = document.createElement('div');
+  scoreBox.id = 'cashflow-gift-score';
+  scoreBox.setAttribute('aria-live','polite');
+  scoreBox.innerHTML =
+    '<div class="gift-score-title">🎄 ПРАЗДНИЧНЫЙ СБОР</div>'+
+    '<div class="gift-score-row"><span>🪙 ECR</span><strong data-score="ecr">0.00</strong></div>'+
+    '<div class="gift-score-row"><span>💠 ERUB</span><strong data-score="erub">0.00</strong></div>';
+  document.body.appendChild(scoreBox);
+  const ecrValue = scoreBox.querySelector('[data-score="ecr"]');
+  const erubValue = scoreBox.querySelector('[data-score="erub"]');
+
+  function chooseGift(){
+    const total = gifts.reduce((sum,g)=>sum+g.weight,0);
+    let pick = Math.random()*total;
+    for (const gift of gifts){ pick -= gift.weight; if (pick <= 0) return gift; }
+    return gifts[0];
+  }
+  function formatAmount(n){
+    return Number.isInteger(n) ? n.toLocaleString('ru-RU') : n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function spawnGift(){
+    if (document.hidden || activeGifts >= maxGifts) return;
+    const reward = chooseGift();
+    const gift = document.createElement('button');
+    gift.type = 'button';
+    // Награда определяется заранее, но не раскрывается до поимки.
+    // Внешний вид подарков одинаковый и не подсказывает размер выигрыша.
+    gift.className = 'cashflow-falling-gift';
+    gift.style.setProperty('--gift-size','46px');
+    gift.innerHTML = '<span class="gift-emoji" aria-hidden="true">'+reward.emoji+'</span>';
+    gift.setAttribute('aria-label','Поймать таинственный подарок');
+    const duration = 6.5 + Math.random()*5;
+    gift.style.left = (4 + Math.random()*82) + 'vw';
+    gift.style.setProperty('--gift-duration',duration+'s');
+    activeGifts++;
+    let caught = false;
+
+    function removeGift(){
+      if (gift.isConnected) gift.remove();
+      activeGifts = Math.max(0,activeGifts-1);
+    }
+    gift.addEventListener('click',function(event){
+      if (caught) return;
+      caught = true;
+      if (reward.currency === 'ECR') ecr += reward.amount;
+      else erub += reward.amount;
+      ecrValue.textContent = formatAmount(Number(ecr.toFixed(8)));
+      erubValue.textContent = formatAmount(Number(erub.toFixed(8)));
+      const pop = document.createElement('span');
+      pop.className = 'cashflow-gift-collect';
+      pop.textContent = '+'+formatAmount(reward.amount)+' '+reward.currency+' ✨';
+      pop.style.left = event.clientX+'px';
+      pop.style.top = event.clientY+'px';
+      document.body.appendChild(pop);
+      window.setTimeout(()=>pop.remove(),1200);
+      removeGift();
+    });
+    gift.addEventListener('animationend',removeGift,{once:true});
+    document.body.appendChild(gift);
+    window.setTimeout(removeGift,(duration+1)*1000);
+  }
+  function scheduleNext(){
+    window.clearTimeout(spawnTimer);
+    if (document.hidden) return;
+    spawnTimer = window.setTimeout(function(){
+      spawnGift();
+      scheduleNext();
+    },2500+Math.random()*4500);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if (document.hidden){
+      window.clearTimeout(spawnTimer);
+      document.querySelectorAll('.cashflow-falling-gift').forEach(el=>el.remove());
+      activeGifts=0;
+    } else scheduleNext();
+  });
+  window.setTimeout(spawnGift,1800);
+  scheduleNext();
+})();
+</script>
+
+
+<style id="cashflow-chatbox-styles">
+.cashflow-chatbox{position:fixed;z-index:9990;top:clamp(110px,16vh,165px);right:clamp(16px,2vw,34px);width:310px;max-height:calc(100vh - 190px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #168edb;border-radius:18px;background:linear-gradient(155deg,#0b2b52f5,#04152cf5 75%);box-shadow:0 12px 40px #0008,0 0 18px #078dff38;color:#eef7ff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cashflow-chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;border-bottom:1px solid #2387c755;background:linear-gradient(100deg,#0c3b6b,#092044);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.cashflow-chatbox.is-dragging .cashflow-chat-head{cursor:grabbing}.cashflow-chat-head button{cursor:pointer;touch-action:manipulation}
+.cashflow-chat-head>div{display:grid;grid-template-columns:9px 1fr;column-gap:8px;align-items:center;min-width:0}
+.cashflow-chat-head strong{font-size:.82rem;letter-spacing:.07em;color:#fff}
+.cashflow-chat-head small{grid-column:2;color:#9ebcdb;font-size:.66rem;line-height:1.3}
+.cashflow-chat-status{width:8px;height:8px;border-radius:50%;background:#32e6a1;box-shadow:0 0 9px #32e6a1}
+.cashflow-chat-clear{border:1px solid #3978a8;border-radius:8px;padding:5px 8px;background:#0b2444;color:#c5dafa;font:600 .68rem inherit;cursor:pointer}
+.cashflow-chat-name-label{padding:10px 12px 4px;color:#a9c5e9;font-size:.7rem}
+.cashflow-chat-name,.cashflow-chat-composer input{min-width:0;border:1px solid #245987;border-radius:9px;background:#04152b;color:#f4f8ff;outline:none;font:inherit}
+.cashflow-chat-name{margin:0 12px 8px;padding:8px 10px;font-size:.78rem}
+.cashflow-chat-name:focus,.cashflow-chat-composer input:focus{border-color:#13ddff;box-shadow:0 0 0 2px #13ddff22}
+.cashflow-chat-messages{display:flex;flex-direction:column;gap:8px;min-height:145px;max-height: min(42vh,330px);overflow-y:auto;padding:10px 12px;border-top:1px solid #1c548455;border-bottom:1px solid #1c548455;scrollbar-width:thin;scrollbar-color:#2875aa #06152b}
+.cashflow-chat-msg{max-width:92%;align-self:flex-start;padding:7px 9px;border:1px solid #1d5683;border-radius:10px 10px 10px 3px;background:#0a2b4d;color:#eaf5ff;overflow-wrap:anywhere}
+.cashflow-chat-msg.mine{align-self:flex-end;border-color:#087cb2;border-radius:10px 10px 3px 10px;background:#073d5a}
+.cashflow-chat-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:3px;color:#8eb8d9;font-size:.62rem}
+.cashflow-chat-author{font-weight:800;color:#55dfff}
+.cashflow-chat-text{font-size:.76rem;line-height:1.4;white-space:pre-wrap}
+.cashflow-chat-empty{margin:auto;color:#89a9c8;font-size:.75rem;text-align:center}
+.cashflow-chat-composer{display:flex;gap:7px;padding:10px 12px 6px}
+.cashflow-chat-composer input{flex:1;padding:9px 10px;font-size:.76rem}
+.cashflow-chat-send{width:37px;flex:0 0 37px;border:0;border-radius:9px;background:linear-gradient(135deg,#13c9ed,#087dff);color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 3px 12px #008cff55}
+.cashflow-chat-send:hover{filter:brightness(1.12)}
+.cashflow-chat-note{margin:0;padding:0 12px 10px;color:#7899ba;font-size:.61rem;line-height:1.35}
+@media(max-width:1499px){.cashflow-chatbox{position:relative;top:auto;right:auto;width:min(100%,520px);max-height:none;margin:0 auto 22px}.cashflow-chat-messages{max-height:260px;min-height:110px}}
+@media(max-width:600px){.cashflow-chatbox{width:calc(100% - 24px);margin:0 auto 14px;border-radius:14px}.cashflow-chat-head{padding:10px 12px}.cashflow-chat-messages{min-height:95px;max-height:190px}.cashflow-chat-note{font-size:.58rem}}
+</style>
+<script id="cashflow-chatbox-script">
+(function(){
+  const STORAGE_KEY_NAME='chatbox_username_v1';
+  const STORAGE_KEY_MSGS='chatbox_messages_v1';
+  const nameInput=document.getElementById('username');
+  const messagesEl=document.getElementById('messages');
+  const chatForm=document.getElementById('chatForm');
+  const messageInput=document.getElementById('messageInput');
+  const clearBtn=document.getElementById('clearBtn');
+  if(!nameInput||!messagesEl||!chatForm||!messageInput||!clearBtn)return;
+  function loadMessages(){try{const raw=localStorage.getItem(STORAGE_KEY_MSGS);const parsed=raw?JSON.parse(raw):[];return Array.isArray(parsed)?parsed.filter(m=>m&&typeof m.text==='string'&&typeof m.author==='string'&&Number.isFinite(m.time)).slice(-200):[]}catch{return[]}}
+  let messages=loadMessages();
+  nameInput.value=localStorage.getItem(STORAGE_KEY_NAME)||'Гость';
+  function saveMessages(){try{localStorage.setItem(STORAGE_KEY_MSGS,JSON.stringify(messages))}catch{}}
+  function formatTime(ts){return new Date(ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+  function renderMessages(){
+    const currentName=(nameInput.value||'Гость').trim()||'Гость';
+    messagesEl.replaceChildren();
+    if(!messages.length){const empty=document.createElement('div');empty.className='cashflow-chat-empty';empty.textContent='Пока нет сообщений. Напишите первым!';messagesEl.appendChild(empty);return}
+    for(const m of messages){
+      const item=document.createElement('div');item.className='cashflow-chat-msg'+(m.author===currentName?' mine':'');
+      const meta=document.createElement('div');meta.className='cashflow-chat-meta';
+      const author=document.createElement('span');author.className='cashflow-chat-author';author.textContent=m.author;
+      const time=document.createElement('span');time.textContent=formatTime(m.time);
+      const content=document.createElement('div');content.className='cashflow-chat-text';content.textContent=m.text;
+      meta.append(author,time);item.append(meta,content);messagesEl.appendChild(item);
+    }
+    messagesEl.scrollTop=messagesEl.scrollHeight;
+  }
+  nameInput.addEventListener('input',()=>{try{localStorage.setItem(STORAGE_KEY_NAME,nameInput.value)}catch{}renderMessages()});
+  chatForm.addEventListener('submit',e=>{
+    e.preventDefault();const text=messageInput.value.trim();if(!text)return;
+    const author=(nameInput.value||'Гость').trim()||'Гость';
+    messages.push({author,text,time:Date.now()});if(messages.length>200)messages=messages.slice(-200);
+    saveMessages();renderMessages();messageInput.value='';messageInput.focus();
+  });
+  clearBtn.addEventListener('click',()=>{if(!messages.length)return;if(!window.confirm('Очистить все сообщения этого чата на данном устройстве?'))return;messages=[];saveMessages();renderMessages()});
+  window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY_MSGS){messages=loadMessages();renderMessages()}});
+  // Перетаскивание чата за верхнюю панель с сохранением позиции в этом браузере.
+  const chatBox=document.querySelector('.cashflow-chatbox');
+  const dragHandle=chatBox&&chatBox.querySelector('.cashflow-chat-head');
+  const STORAGE_KEY_POSITION='cashflow_chat_position_v1';
+  if(chatBox&&dragHandle){
+    const clamp=(value,min,max)=>Math.min(Math.max(value,min),Math.max(min,max));
+    function applyPosition(left,top){
+      const rect=chatBox.getBoundingClientRect();
+      const x=clamp(left,8,window.innerWidth-rect.width-8);
+      const y=clamp(top,8,window.innerHeight-rect.height-8);
+      chatBox.style.left=x+'px';chatBox.style.top=y+'px';chatBox.style.right='auto';
+    }
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY_POSITION)||'null');
+      if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){
+        chatBox.style.position='fixed';applyPosition(saved.left,saved.top);
+      }
+    }catch{}
+    let drag=null;
+    dragHandle.addEventListener('pointerdown',e=>{
+      if(e.button!==0||e.target.closest('button,input,textarea,a,select'))return;
+      const rect=chatBox.getBoundingClientRect();
+      drag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,left:rect.left,top:rect.top};
+      chatBox.style.position='fixed';chatBox.style.left=rect.left+'px';chatBox.style.top=rect.top+'px';chatBox.style.right='auto';
+      dragHandle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    dragHandle.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.pointerId)return;
+      applyPosition(drag.left+e.clientX-drag.startX,drag.top+e.clientY-drag.startY);
+      chatBox.classList.add('is-dragging');
+    });
+    function finishDrag(e){
+      if(!drag||e.pointerId!==drag.pointerId)return;
+      const rect=chatBox.getBoundingClientRect();
+      try{localStorage.setItem(STORAGE_KEY_POSITION,JSON.stringify({left:rect.left,top:rect.top}))}catch{}
+      drag=null;chatBox.classList.remove('is-dragging');
+    }
+    dragHandle.addEventListener('pointerup',finishDrag);
+    dragHandle.addEventListener('pointercancel',finishDrag);
+    dragHandle.addEventListener('lostpointercapture',()=>{drag=null;chatBox.classList.remove('is-dragging')});
+    window.addEventListener('resize',()=>{
+      if(chatBox.style.left){const rect=chatBox.getBoundingClientRect();applyPosition(rect.left,rect.top)}
+    });
+  }
+  renderMessages();
+})();
+</script>
+
 </body>
 </html>
