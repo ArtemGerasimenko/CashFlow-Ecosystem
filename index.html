@@ -1646,6 +1646,7 @@ document.addEventListener("click", async function(event) {
   inset:0;
   height:100vh;
   height:100dvh;
+  width:100vw;
   pointer-events:none;
   background-color:transparent;
   background-image:
@@ -1660,9 +1661,6 @@ document.addEventListener("click", async function(event) {
   0%{background-position:0 0,0 0,0 0}
   50%{background-position:500px 500px,100px 200px,-100px 150px}
   100%{background-position:500px 1000px,200px 400px,-100px 300px}
-}
-@media(prefers-reduced-motion:reduce){
-  .snow{display:none!important;animation:none!important}
 }
 </style>
 
@@ -1705,7 +1703,7 @@ document.addEventListener("click", async function(event) {
   25%{translate:20px 0;rotate:10deg}
   50%{translate:-15px 0;rotate:-8deg}
   75%{translate:16px 0;rotate:12deg}
-  100%{top:calc(100vh + 100px);translate:-8px 0;rotate:18deg}
+  100%{top:calc(100dvh + 100px);translate:-8px 0;rotate:18deg}
 }
 .cashflow-gift-collect{
   position:fixed;z-index:10002;pointer-events:none;
@@ -1722,12 +1720,15 @@ document.addEventListener("click", async function(event) {
   100%{opacity:0;transform:translate(-50%,-155%) scale(.9)}
 }
 @media(max-width:600px){
-  #cashflow-gift-score{top:10px;right:10px;min-width:132px;padding:8px 10px;font-size:11px}
+  #cashflow-gift-score{
+    top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
+    min-width:126px;padding:8px 10px;font-size:11px;
+  }
   .cashflow-falling-gift .gift-value{font-size:9px}
+  .cashflow-falling-gift{max-width:64px}
 }
-@media(prefers-reduced-motion:reduce){
-  .cashflow-falling-gift{animation:none!important;top:22%;right:18px}
-  .cashflow-gift-collect{animation:none!important}
+@media(min-width:601px) and (max-width:1024px){
+  #cashflow-gift-score{top:12px;right:12px}
 }
 </style>
 <script id="cashflow-gift-game-script">
