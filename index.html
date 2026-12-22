@@ -1649,13 +1649,20 @@ document.addEventListener("click", async function(event) {
   width:100vw;
   pointer-events:none;
   background-color:transparent;
+  /* Remote snow textures plus CSS particle fallback for mobile browsers. */
   background-image:
     url('https://s3-eu-west-1.amazonaws.com/static-ressources/s1.png'),
     url('https://s3-eu-west-1.amazonaws.com/static-ressources/s2.png'),
-    url('https://s3-eu-west-1.amazonaws.com/static-ressources/s3.png');
+    url('https://s3-eu-west-1.amazonaws.com/static-ressources/s3.png'),
+    radial-gradient(2px 2px at 20px 30px,#ffffffd9 98%,transparent),
+    radial-gradient(2px 2px at 80px 110px,#ffffffb8 98%,transparent),
+    radial-gradient(1.5px 1.5px at 150px 70px,#ffffffc9 98%,transparent);
+  background-size:auto,auto,auto,180px 180px,230px 230px,270px 270px;
   background-repeat:repeat;
   z-index:9998;
   animation:cashflow-snow 10s linear infinite;
+  will-change:background-position;
+  transform:translateZ(0);
 }
 @keyframes cashflow-snow{
   0%{background-position:0 0,0 0,0 0}
@@ -1684,6 +1691,7 @@ document.addEventListener("click", async function(event) {
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   padding:0;border:0;background:transparent;color:#fff;cursor:pointer;
   line-height:1;pointer-events:auto;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   filter:drop-shadow(0 5px 9px #0009);
   animation:cashflow-gift-fall var(--gift-duration,8s) linear forwards;
   -webkit-tap-highlight-color:transparent;
@@ -1722,10 +1730,16 @@ document.addEventListener("click", async function(event) {
 @media(max-width:600px){
   #cashflow-gift-score{
     top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
-    min-width:126px;padding:8px 10px;font-size:11px;
+    min-width:118px;padding:7px 9px;font-size:10px;gap:4px;
   }
+  #cashflow-gift-score .gift-score-title{font-size:9px}
   .cashflow-falling-gift .gift-value{font-size:9px}
-  .cashflow-falling-gift{max-width:64px}
+  .cashflow-falling-gift{max-width:64px;min-width:44px;min-height:44px}
+  .snow{animation-duration:8s;background-size:auto,auto,auto,140px 140px,190px 190px,220px 220px}
+}
+@media (hover:none) and (pointer:coarse){
+  .cashflow-falling-gift{cursor:pointer;touch-action:pan-y manipulation}
+  .cashflow-falling-gift:active{scale:1.18}
 }
 @media(min-width:601px) and (max-width:1024px){
   #cashflow-gift-score{top:12px;right:12px}
@@ -1788,7 +1802,7 @@ document.addEventListener("click", async function(event) {
     gift.innerHTML = '<span class="gift-emoji" aria-hidden="true">'+reward.emoji+'</span>';
     gift.setAttribute('aria-label','Поймать таинственный подарок');
     const duration = 6.5 + Math.random()*5;
-    gift.style.left = (4 + Math.random()*82) + 'vw';
+    gift.style.left = (Math.max(8, Math.random() * Math.max(1, window.innerWidth - 76))) + 'px';
     gift.style.setProperty('--gift-duration',duration+'s');
     activeGifts++;
     let caught = false;
@@ -1823,7 +1837,7 @@ document.addEventListener("click", async function(event) {
     spawnTimer = window.setTimeout(function(){
       spawnGift();
       scheduleNext();
-    },2500+Math.random()*4500);
+    },1800+Math.random()*3800);
   }
   document.addEventListener('visibilitychange',function(){
     if (document.hidden){
