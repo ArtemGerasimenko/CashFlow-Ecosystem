@@ -1665,9 +1665,9 @@ document.addEventListener("click", async function(event) {
   transform:translateZ(0);
 }
 @keyframes cashflow-snow{
-  0%{background-position:0 0,0 0,0 0}
-  50%{background-position:500px 500px,100px 200px,-100px 150px}
-  100%{background-position:500px 1000px,200px 400px,-100px 300px}
+  0%{background-position:0 0,0 0,0 0,0 0,0 0,0 0}
+  50%{background-position:250px 500px,100px 200px,-100px 150px,40px 90px,-60px 110px,80px 130px}
+  100%{background-position:500px 1000px,200px 400px,-100px 300px,80px 180px,-120px 220px,160px 260px}
 }
 </style>
 
@@ -1965,6 +1965,21 @@ document.addEventListener("click", async function(event) {
   renderMessages();
 })();
 </script>
+
+
+<style id="cashflow-seasonal-motion-override">
+/* Seasonal effects stay active on mobile, including reduced-motion devices. */
+.snow{display:block!important;opacity:1!important;animation:cashflow-snow 10s linear infinite!important;animation-duration:10s!important;animation-iteration-count:infinite!important;will-change:background-position}
+.cashflow-falling-gift{animation-name:cashflow-gift-fall!important;animation-duration:var(--gift-duration,8s)!important;animation-timing-function:linear!important;animation-iteration-count:1!important}
+@media(max-width:768px){
+ .snow{position:fixed!important;inset:0!important;height:100dvh!important;width:100vw!important}
+ .cashflow-falling-gift{touch-action:manipulation!important;min-width:48px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+ .snow{animation:cashflow-snow 10s linear infinite!important;animation-duration:10s!important;animation-iteration-count:infinite!important}
+ .cashflow-falling-gift{animation-duration:var(--gift-duration,8s)!important;animation-iteration-count:1!important}
+}
+</style>
 
 </body>
 </html>
