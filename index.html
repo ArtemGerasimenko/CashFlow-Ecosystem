@@ -872,8 +872,8 @@ table { max-width:100%; }
 </header>
 <aside class="cashflow-chatbox" aria-label="Мини-чат CashFlow">
   <div class="cashflow-chat-head" title="Перетащите чат за эту панель">
-    <div><span class="cashflow-chat-status"></span><strong>ЧАТ CASHFLOW</strong><small>Локальный чат в этом браузере</small></div>
-    <button id="clearBtn" class="cashflow-chat-clear" type="button" title="Очистить сообщения">Очистить</button>
+    <div><span class="cashflow-chat-status"></span><strong>ЧАТ CASHFLOW</strong><small>Общий чат для всех посетителей</small></div>
+    <button id="refreshChatBtn" class="cashflow-chat-clear" type="button" title="Обновить сообщения">Обновить</button>
   </div>
   <label class="cashflow-chat-name-label" for="username">Ваше имя</label>
   <input id="username" class="cashflow-chat-name" type="text" maxlength="32" autocomplete="nickname" placeholder="Введите имя" />
@@ -882,7 +882,7 @@ table { max-width:100%; }
     <input id="messageInput" type="text" maxlength="500" autocomplete="off" placeholder="Напишите сообщение..." required />
     <button class="cashflow-chat-send" type="submit" aria-label="Отправить сообщение">➤</button>
   </form>
-  <p class="cashflow-chat-note">Сообщения сохраняются только на этом устройстве. Другие посетители их не видят.</p>
+  <p class="cashflow-chat-note">Сообщения видны всем посетителям сайта и сохраняются на сервере.</p>
 </aside>
 <section aria-label="Список симуляторов" class="cards">
 <a class="card fast" href="fast-flow-super-fast-flow.html">
@@ -1881,25 +1881,36 @@ document.addEventListener("click", async function(event) {
 </style>
 <script id="cashflow-chatbox-script">
 (function(){
-  const STORAGE_KEY_NAME='chatbox_username_v1';
-  const STORAGE_KEY_MSGS='chatbox_messages_v1';
+  const STORAGE_KEY_NAME='chatbox_username_v2';
   const nameInput=document.getElementById('username');
   const messagesEl=document.getElementById('messages');
   const chatForm=document.getElementById('chatForm');
   const messageInput=document.getElementById('messageInput');
-  const clearBtn=document.getElementById('clearBtn');
-  if(!nameInput||!messagesEl||!chatForm||!messageInput||!clearBtn)return;
-  function loadMessages(){try{const raw=localStorage.getItem(STORAGE_KEY_MSGS);const parsed=raw?JSON.parse(raw):[];return Array.isArray(parsed)?parsed.filter(m=>m&&typeof m.text==='string'&&typeof m.author==='string'&&Number.isFinite(m.time)).slice(-200):[]}catch{return[]}}
-  let messages=loadMessages();
-  nameInput.value=localStorage.getItem(STORAGE_KEY_NAME)||'Гость';
-  function saveMessages(){try{localStorage.setItem(STORAGE_KEY_MSGS,JSON.stringify(messages))}catch{}}
-  function formatTime(ts){return new Date(ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+  const refreshBtn=document.getElementById('refreshChatBtn');
+  if(!nameInput||!messagesEl||!chatForm||!messageInput||!refreshBtn)return;
+
+  let messages=[];
+  let loading=false;
+  let sending=false;
+  let lastMessageId=null;
+  try{nameInput.value=localStorage.getItem(STORAGE_KEY_NAME)||'Гость'}catch{nameInput.value='Гость'}
+
+  function formatTime(ts){
+    return new Date(Number(ts)).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  }
   function renderMessages(){
     const currentName=(nameInput.value||'Гость').trim()||'Гость';
     messagesEl.replaceChildren();
-    if(!messages.length){const empty=document.createElement('div');empty.className='cashflow-chat-empty';empty.textContent='Пока нет сообщений. Напишите первым!';messagesEl.appendChild(empty);return}
+    if(!messages.length){
+      const empty=document.createElement('div');
+      empty.className='cashflow-chat-empty';
+      empty.textContent='Пока нет сообщений. Напишите первым!';
+      messagesEl.appendChild(empty);
+      return;
+    }
     for(const m of messages){
-      const item=document.createElement('div');item.className='cashflow-chat-msg'+(m.author===currentName?' mine':'');
+      const item=document.createElement('div');
+      item.className='cashflow-chat-msg'+(m.author===currentName?' mine':'');
       const meta=document.createElement('div');meta.className='cashflow-chat-meta';
       const author=document.createElement('span');author.className='cashflow-chat-author';author.textContent=m.author;
       const time=document.createElement('span');time.textContent=formatTime(m.time);
@@ -1908,15 +1919,59 @@ document.addEventListener("click", async function(event) {
     }
     messagesEl.scrollTop=messagesEl.scrollHeight;
   }
-  nameInput.addEventListener('input',()=>{try{localStorage.setItem(STORAGE_KEY_NAME,nameInput.value)}catch{}renderMessages()});
-  chatForm.addEventListener('submit',e=>{
-    e.preventDefault();const text=messageInput.value.trim();if(!text)return;
-    const author=(nameInput.value||'Гость').trim()||'Гость';
-    messages.push({author,text,time:Date.now()});if(messages.length>200)messages=messages.slice(-200);
-    saveMessages();renderMessages();messageInput.value='';messageInput.focus();
+  async function loadMessages(showError){
+    if(loading)return;
+    loading=true;
+    try{
+      const response=await fetch('/api/chat/messages',{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.success||!Array.isArray(data.messages))throw new Error(data.message||'Не удалось загрузить сообщения');
+      const previousLast=lastMessageId;
+      messages=data.messages.filter(m=>m&&typeof m.id==='string'&&typeof m.author==='string'&&typeof m.text==='string'&&Number.isFinite(Number(m.time)));
+      lastMessageId=messages.length?messages[messages.length-1].id:null;
+      renderMessages();
+      if(previousLast!==lastMessageId)messagesEl.scrollTop=messagesEl.scrollHeight;
+      messagesEl.dataset.chatState='online';
+    }catch(error){
+      messagesEl.dataset.chatState='offline';
+      if(showError)alert(error.message||'Чат временно недоступен. Попробуйте позже.');
+    }finally{loading=false;}
+  }
+  nameInput.addEventListener('input',()=>{
+    try{localStorage.setItem(STORAGE_KEY_NAME,nameInput.value)}catch{}
+    renderMessages();
   });
-  clearBtn.addEventListener('click',()=>{if(!messages.length)return;if(!window.confirm('Очистить все сообщения этого чата на данном устройстве?'))return;messages=[];saveMessages();renderMessages()});
-  window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY_MSGS){messages=loadMessages();renderMessages()}});
+  chatForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const text=messageInput.value.trim();
+    const author=(nameInput.value||'').trim();
+    if(!text||sending)return;
+    if(author.length<2){alert('Введите имя не менее 2 символов.');nameInput.focus();return;}
+    sending=true;
+    const sendButton=chatForm.querySelector('button[type="submit"]');
+    if(sendButton)sendButton.disabled=true;
+    messageInput.disabled=true;
+    try{
+      const response=await fetch('/api/chat/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({author,text})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.success)throw new Error(data.message||'Не удалось отправить сообщение');
+      messageInput.value='';
+      await loadMessages(false);
+      messageInput.focus();
+    }catch(error){
+      alert(error.message||'Не удалось отправить сообщение. Попробуйте ещё раз.');
+    }finally{
+      sending=false;
+      if(sendButton)sendButton.disabled=false;
+      messageInput.disabled=false;
+    }
+  });
+  refreshBtn.addEventListener('click',()=>loadMessages(true));
+
   // Перетаскивание чата за верхнюю панель с сохранением позиции в этом браузере.
   const chatBox=document.querySelector('.cashflow-chatbox');
   const dragHandle=chatBox&&chatBox.querySelector('.cashflow-chat-head');
@@ -1962,7 +2017,10 @@ document.addEventListener("click", async function(event) {
       if(chatBox.style.left){const rect=chatBox.getBoundingClientRect();applyPosition(rect.left,rect.top)}
     });
   }
+
   renderMessages();
+  loadMessages(false);
+  setInterval(()=>loadMessages(false),3000);
 })();
 </script>
 

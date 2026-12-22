@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const { Pool } = require("pg");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,12 +18,116 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "20kb" }));
 
+
 // The site and API share one origin. Reject browser requests from other origins
 // when ALLOWED_ORIGINS is configured.
 app.use("/api", (req, res, next) => {
   const origin = req.get("origin");
   if (origin && ALLOWED_ORIGINS.length && !ALLOWED_ORIGINS.includes(origin)) {
     return res.status(403).json({ success: false, message: "Источник запроса не разрешён." });
+
+// Shared public chat. DATABASE_URL is provided by Railway PostgreSQL.
+const chatPool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: process.env.PGSSLMODE === "disable" ? false : { rejectUnauthorized: false },
+      max: 5,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000
+    })
+  : null;
+
+let chatSchemaPromise = null;
+async function ensureChatSchema() {
+  if (!chatPool) throw new Error("DATABASE_URL is not configured");
+  if (!chatSchemaPromise) {
+    chatSchemaPromise = chatPool.query(`
+      CREATE TABLE IF NOT EXISTS public_site_chat (
+        id BIGSERIAL PRIMARY KEY,
+        author VARCHAR(32) NOT NULL,
+        body VARCHAR(500) NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS public_site_chat_created_idx
+        ON public_site_chat (id DESC);
+    `).catch(error => {
+      chatSchemaPromise = null;
+      throw error;
+    });
+  }
+  await chatSchemaPromise;
+}
+
+function cleanChatText(value, maxLength) {
+  if (typeof value !== "string") return "";
+  return value.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, maxLength);
+}
+
+const chatRate = new Map();
+function chatRateLimit(req, res, next) {
+  const key = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  const recent = (chatRate.get(key) || []).filter(t => now - t < 60_000);
+  if (recent.length >= 30) {
+    return res.status(429).json({ success: false, message: "Слишком много сообщений. Подождите минуту." });
+  }
+  recent.push(now);
+  chatRate.set(key, recent);
+  next();
+}
+
+app.get("/api/chat/messages", async (_req, res) => {
+  try {
+    await ensureChatSchema();
+    const result = await chatPool.query(`
+      SELECT id::text AS id, author, body AS text,
+             (EXTRACT(EPOCH FROM created_at) * 1000)::bigint AS time
+      FROM (
+        SELECT id, author, body, created_at
+        FROM public_site_chat
+        ORDER BY id DESC
+        LIMIT 200
+      ) recent
+      ORDER BY id ASC
+    `);
+    res.set("Cache-Control", "no-store");
+    res.json({ success: true, messages: result.rows.map(row => ({
+      id: row.id, author: row.author, text: row.text, time: Number(row.time)
+    })) });
+  } catch (error) {
+    console.error("Chat read error:", error.message);
+    res.status(503).json({ success: false, message: "Чат временно недоступен. Попробуйте позже." });
+  }
+});
+
+app.post("/api/chat/messages", chatRateLimit, async (req, res) => {
+  try {
+    await ensureChatSchema();
+    const author = cleanChatText(req.body?.author, 32);
+    const body = cleanChatText(req.body?.text, 500);
+    if (author.length < 2) {
+      return res.status(400).json({ success: false, message: "Введите имя (не менее 2 символов)." });
+    }
+    if (!body) {
+      return res.status(400).json({ success: false, message: "Введите сообщение." });
+    }
+    const result = await chatPool.query(`
+      INSERT INTO public_site_chat (author, body)
+      VALUES ($1, $2)
+      RETURNING id::text AS id, author, body AS text,
+                (EXTRACT(EPOCH FROM created_at) * 1000)::bigint AS time
+    `, [author, body]);
+    const row = result.rows[0];
+    res.status(201).json({ success: true, message: {
+      id: row.id, author: row.author, text: row.text, time: Number(row.time)
+    }});
+  } catch (error) {
+    console.error("Chat send error:", error.message);
+    res.status(503).json({ success: false, message: "Не удалось отправить сообщение. Проверьте подключение чата." });
+  }
+});
+
+
   }
   next();
 });
