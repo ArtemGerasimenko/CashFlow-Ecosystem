@@ -65,6 +65,28 @@ async function ensureChatSchema() {
   await chatSchemaPromise;
 }
 
+// Chat retention: remove messages older than 90 days once per day.
+async function cleanupOldChatMessages() {
+  await ensureChatSchema();
+  const result = await chatPool.query(
+    "DELETE FROM public_site_chat WHERE created_at < NOW() - INTERVAL '90 days'"
+  );
+  const deleted = result.rowCount || 0;
+  if (deleted) console.log(`Chat retention: deleted ${deleted} messages older than 90 days.`);
+  return deleted;
+}
+
+function isValidChatAdminToken(req) {
+  const configured = process.env.CHAT_ADMIN_TOKEN || "";
+  const supplied = String(req.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  if (configured.length < 9 || !supplied) return false;
+  const crypto = require("crypto");
+  const expectedBuffer = Buffer.from(configured);
+  const suppliedBuffer = Buffer.from(supplied);
+  return expectedBuffer.length === suppliedBuffer.length &&
+    crypto.timingSafeEqual(expectedBuffer, suppliedBuffer);
+}
+
 function cleanChatText(value, maxLength) {
   if (typeof value !== "string") return "";
   return value.normalize("NFC").trim().replace(/\s+/g, " ").slice(0, maxLength);
@@ -131,6 +153,31 @@ app.post("/api/chat/messages", chatRateLimit, async (req, res) => {
   } catch (error) {
     console.error("Chat send error:", error.message);
     res.status(503).json({ success: false, message: "Не удалось отправить сообщение. Проверьте подключение чата." });
+  }
+});
+
+// Manual full chat cleanup. Requires a private CHAT_ADMIN_TOKEN configured in Railway.
+const chatAdminAttempts = new Map();
+app.post("/api/chat/admin/clear", async (req, res) => {
+  const adminIp = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  const recentAttempts = (chatAdminAttempts.get(adminIp) || []).filter(t => now - t < 15 * 60 * 1000);
+  if (recentAttempts.length >= 5) {
+    return res.status(429).json({ success: false, message: "Слишком много попыток. Попробуйте через 15 минут." });
+  }
+  recentAttempts.push(now);
+  chatAdminAttempts.set(adminIp, recentAttempts);
+  if (!isValidChatAdminToken(req)) {
+    return res.status(403).json({ success: false, message: "Неверный пароль администратора." });
+  }
+  chatAdminAttempts.delete(adminIp);
+  try {
+    await ensureChatSchema();
+    const result = await chatPool.query("DELETE FROM public_site_chat");
+    res.json({ success: true, deleted: result.rowCount || 0 });
+  } catch (error) {
+    console.error("Chat admin cleanup error:", error.message);
+    res.status(503).json({ success: false, message: "Не удалось очистить переписку." });
   }
 });
 
@@ -276,4 +323,14 @@ app.get("*", (req, res) => {
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`CashFlow Ecosystem listening on ${PORT}`);
+  // Run once after startup, then daily. Failure is logged and retried on next interval.
+  cleanupOldChatMessages().catch(error => {
+    console.error("Initial chat retention cleanup failed:", error.message);
+  });
+  const retentionTimer = setInterval(() => {
+    cleanupOldChatMessages().catch(error => {
+      console.error("Scheduled chat retention cleanup failed:", error.message);
+    });
+  }, 24 * 60 * 60 * 1000);
+  retentionTimer.unref();
 });

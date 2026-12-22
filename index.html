@@ -873,7 +873,10 @@ table { max-width:100%; }
 <aside class="cashflow-chatbox" aria-label="Мини-чат CashFlow">
   <div class="cashflow-chat-head" title="Перетащите чат за эту панель">
     <div><span class="cashflow-chat-status"></span><strong>ЧАТ CASHFLOW</strong><small>Общий чат для всех посетителей</small></div>
-    <button id="refreshChatBtn" class="cashflow-chat-clear" type="button" title="Обновить сообщения">Обновить</button>
+    <div class="cashflow-chat-head-actions">
+      <button id="refreshChatBtn" class="cashflow-chat-clear" type="button" title="Обновить сообщения">Обновить</button>
+      <button id="chatAdminBtn" class="cashflow-chat-clear" type="button" title="Очистка переписки для администратора">Админ</button>
+    </div>
   </div>
   <label class="cashflow-chat-name-label" for="username">Ваше имя</label>
   <input id="username" class="cashflow-chat-name" type="text" maxlength="32" autocomplete="nickname" placeholder="Введите имя" />
@@ -1992,6 +1995,35 @@ document.addEventListener("click", async function(event) {
     }
   });
   refreshBtn.addEventListener('click',()=>loadMessages(true));
+
+  const adminButton=document.getElementById('chatAdminBtn');
+  if(adminButton){
+    adminButton.addEventListener('click',async()=>{
+      const password=window.prompt('Введите пароль администратора для полной очистки переписки:');
+      if(password===null)return;
+      if(!password.trim()){alert('Введите пароль.');return;}
+      const confirmed=window.confirm('ВНИМАНИЕ! Будут удалены все сообщения у всех посетителей. Продолжить?');
+      if(!confirmed)return;
+      adminButton.disabled=true;
+      try{
+        const response=await fetch('/api/chat/admin/clear',{
+          method:'POST',
+          headers:{'Authorization':'Bearer '+password.trim(),'Accept':'application/json'}
+        });
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok||!data.success)throw new Error(data.message||'Не удалось очистить переписку.');
+        messages=[];
+        lastMessageId=null;
+        renderMessages();
+        alert('Переписка полностью очищена. Удалено сообщений: '+Number(data.deleted||0)+'.');
+      }catch(error){
+        alert(error.message||'Ошибка очистки переписки.');
+      }finally{
+        adminButton.disabled=false;
+      }
+    });
+  }
+
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden)loadMessages(false);
   });
