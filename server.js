@@ -22,6 +22,10 @@ app.use(express.json({ limit: "20kb" }));
 // The site and API share one origin. Reject browser requests from other origins
 // when ALLOWED_ORIGINS is configured.
 app.use("/api", (req, res, next) => {
+  // API data, especially shared chat messages, must never be cached by browsers.
+  res.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.set("Pragma", "no-cache");
+  res.set("Expires", "0");
   const origin = req.get("origin");
   if (origin && ALLOWED_ORIGINS.length && !ALLOWED_ORIGINS.includes(origin)) {
     return res.status(403).json({ success: false, message: "Источник запроса не разрешён." });

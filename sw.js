@@ -1,4 +1,4 @@
-const CACHE_NAME = "cashflow-ecosystem-v25";
+const CACHE_NAME = "cashflow-ecosystem-v26";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -37,7 +37,12 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  const requestUrl = new URL(request.url);
+
+  // Never cache API responses: the shared chat must always read fresh data
+  // from Railway PostgreSQL for every visitor.
+  if (request.method !== "GET" || requestUrl.origin !== self.location.origin) return;
+  if (requestUrl.pathname.startsWith("/api/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
