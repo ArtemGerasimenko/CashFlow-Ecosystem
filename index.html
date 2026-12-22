@@ -1978,6 +1978,10 @@ document.addEventListener("click", async function(event) {
 @media(prefers-reduced-motion:reduce){
  .snow{animation:cashflow-snow 10s linear infinite!important;animation-duration:10s!important;animation-iteration-count:infinite!important}
  .cashflow-falling-gift{animation-duration:var(--gift-duration,8s)!important;animation-iteration-count:1!important}
+ .cashflow-gift-collect{animation:cashflow-gift-pop 1.15s ease-out forwards!important;animation-duration:1.15s!important}
+}
+@media(max-width:768px){
+ .cashflow-gift-collect{display:block!important;visibility:visible!important;z-index:10004!important;max-width:calc(100vw - 24px);white-space:nowrap;font-size:17px!important;padding:8px 11px!important;animation:cashflow-gift-pop 1.15s ease-out forwards!important}
 }
 </style>
 
