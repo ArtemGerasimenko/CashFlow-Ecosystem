@@ -473,6 +473,36 @@ h1{font-size:clamp(1.55rem,3.5vw,3.5rem);line-height:1.08;letter-spacing:-.04em}
 
 
 .calculator-card-art img{width:min(150px,85%);height:auto;aspect-ratio:1;object-fit:contain;border-radius:16px;filter:drop-shadow(0 6px 14px #0008)}
+
+/* USDT: compact network selector with expandable address details */
+.donation-network-toggle{border:1px solid rgba(110,150,190,.22);border-radius:11px;background:rgba(3,15,30,.55);overflow:hidden}
+.donation-network-toggle>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;min-height:48px;color:#f2f7ff;font-size:.82rem;font-weight:800;cursor:pointer;list-style:none}
+.donation-network-toggle>summary::-webkit-details-marker{display:none}
+.donation-network-toggle>summary:after{display:none!important}
+.donation-network-toggle .network-chevron{font-size:1.35rem;line-height:1;color:#a9bfd8;transition:transform .18s ease}
+.donation-network-toggle[open]>summary .network-chevron{transform:rotate(180deg)}
+.donation-network-toggle>.donation-address-card{border:0;border-top:1px solid rgba(110,150,190,.18);border-radius:0;background:transparent;margin:0}
+.donation-network-toggle .donation-address-label{margin-top:4px!important}
+
+/* USDT network picker — mobile bottom-sheet style */
+.usdt-network-picker{padding:0 13px 13px}
+.usdt-network-open{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;min-height:50px;border:1px solid rgba(110,150,190,.25);border-radius:11px;background:rgba(3,15,30,.55);color:#f2f7ff;font-size:.84rem;font-weight:800;text-align:left;cursor:pointer}
+.usdt-network-open small{display:block;color:#9eb8d4;font-size:.7rem;font-weight:500;margin-top:3px}
+.usdt-network-result{margin-top:9px}
+.usdt-sheet-backdrop{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center}
+.usdt-sheet-backdrop.is-open{display:flex}
+.usdt-sheet{width:100%;max-width:620px;max-height:min(82vh,760px);overflow:auto;background:#191c22;border-radius:22px 22px 0 0;padding:12px 16px 30px;box-shadow:0 -12px 40px #0008;color:#f5f7fb}
+.usdt-sheet-handle{width:48px;height:5px;border-radius:9px;background:#484b52;margin:0 auto 22px}
+.usdt-sheet h3{margin:0 0 20px;text-align:center;font-size:1.15rem}
+.usdt-sheet-warning{padding:12px;border-radius:12px;background:rgba(112,43,32,.32);color:#ff7359;font-size:.78rem;line-height:1.4;margin-bottom:14px}
+.usdt-sheet-list{display:grid;gap:9px}
+.usdt-sheet-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #30333a;border-radius:12px;background:#1b1e24;color:#f5f7fb;text-align:left;cursor:pointer}
+.usdt-sheet-option strong{font-size:.87rem}
+.usdt-sheet-radio{width:19px;height:19px;border:2px solid #555b65;border-radius:50%;flex:0 0 auto}
+.usdt-sheet-option[aria-checked="true"] .usdt-sheet-radio{border:6px solid #ff5635}
+.usdt-sheet-close{display:block;margin:20px auto 0;width:54px;height:54px;border:0;border-radius:50%;background:#272a31;color:#aeb3bd;font-size:1.6rem;cursor:pointer}
+@media(min-width:700px){.usdt-sheet-backdrop{align-items:center;padding:20px}.usdt-sheet{border-radius:22px;max-height:80vh}}
+
 </style>
 <link href="manifest.webmanifest" rel="manifest"/>
 <link href="assets/icon-192.png" rel="icon" type="image/png" sizes="192x192"/>
@@ -596,6 +626,136 @@ table { max-width:100%; }
 @media(max-width:600px){.fund-platforms{margin-top:12px;padding:10px;border-radius:15px}.fund-grid{grid-template-columns:1fr;gap:8px}.fund-card{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:9px;border-radius:13px}.fund-flag{width:52px;height:52px;font-size:1.8rem}.fund-copy h3{font-size:.88rem}.fund-copy p{font-size:.65rem;margin:3px 0 6px}.fund-link{min-height:32px;font-size:.62rem}}
 </style>
 
+
+<style id="cashflow-donation-styles">
+.donation-section{position:relative;margin:clamp(24px,4vh,40px) 0;padding:clamp(17px,3vw,27px);border:1px solid rgba(226,177,76,.72);border-radius:24px;background:linear-gradient(155deg,#102b4b 0%,#0a1e38 52%,#07162b 100%);box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);color:#f5f8ff;overflow:hidden}
+.donation-section:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#e9bd64,transparent);opacity:.85}
+.donation-heading{text-align:center;margin:0 auto 21px;max-width:620px}
+.donation-heading h2{margin:0;color:#f5c66b;font-size:clamp(1.25rem,3vw,1.75rem);font-weight:900;letter-spacing:.015em;line-height:1.2}
+.donation-heading p{margin:9px 0 0;color:#c5d3e5;font-size:.9rem;line-height:1.55}
+.donation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.donation-item{min-width:0;border:1px solid rgba(119,157,196,.28);border-radius:17px;background:linear-gradient(145deg,rgba(19,48,79,.96),rgba(8,27,50,.98));overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.donation-item:hover{border-color:rgba(239,190,92,.68);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.donation-item[open]{border-color:rgba(239,190,92,.7)}
+.donation-item summary{display:flex;align-items:center;gap:13px;padding:14px 15px;cursor:pointer;list-style:none;min-height:84px;position:relative}
+.donation-item summary::-webkit-details-marker{display:none}
+.donation-item summary:after{content:"+";display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;margin-left:auto;border:1px solid rgba(239,190,92,.4);border-radius:50%;background:rgba(239,190,92,.08);color:#f3c66e;font-size:1.1rem;font-weight:700}
+.donation-item[open] summary:after{content:"−"}
+.donation-coin{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:14px;background:rgba(3,13,27,.56);border:1px solid rgba(151,183,215,.22);overflow:hidden}
+.donation-coin img{display:block;width:100%;height:100%;padding:3px;object-fit:contain}
+.donation-meta{min-width:0;display:block}
+.donation-meta strong{display:block;color:#fff;font-size:1rem;font-weight:800;line-height:1.25}
+.donation-meta small{display:block;margin-top:5px;color:#a9bfd8;font-size:.75rem;line-height:1.35}
+.donation-networks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 13px 13px}
+.donation-network{min-width:0;padding:10px 11px;border:1px solid rgba(110,150,190,.2);border-radius:11px;background:rgba(3,15,30,.55)}
+.donation-network strong{display:block;color:#f2f7ff;font-size:.78rem;line-height:1.3}
+.donation-network span{display:block;margin-top:4px;color:#9eb8d4;font-size:.67rem;line-height:1.35}
+.donation-pending{color:#f1c66d!important;font-weight:700}
+.donation-note{margin:17px 0 0;padding:12px 14px;border:1px solid rgba(215,170,83,.42);border-radius:13px;background:rgba(44,37,23,.32);color:#e8d8b8;font-size:.75rem;line-height:1.5;text-align:center}
+@media(max-width:650px){.donation-section{padding:15px 13px;border-radius:20px}.donation-heading{margin-bottom:17px}.donation-heading p{font-size:.84rem}.donation-grid{grid-template-columns:1fr;gap:9px}.donation-item summary{min-height:74px;padding:11px 12px}.donation-coin{width:46px;height:46px;flex-basis:46px;border-radius:13px}.donation-networks{grid-template-columns:1fr;gap:7px;padding:0 10px 11px}.donation-network{padding:9px 10px}}
+@media(min-width:651px) and (max-width:900px){.donation-grid{grid-template-columns:1fr 1fr}.donation-networks{grid-template-columns:1fr}}
+.donation-networks-single{grid-template-columns:1fr}
+.donation-address-card{padding:13px 14px}
+.donation-address-label{margin-top:13px!important;color:#a9bfd8!important;font-size:.72rem!important}
+.donation-address-row{display:flex;align-items:center;gap:9px;margin-top:7px}
+.donation-address{display:block;min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-word;color:#f5f8ff;font-family:inherit;font-size:.78rem;font-weight:700;line-height:1.45}
+.donation-copy{flex:0 0 auto;border:0;border-radius:9px;padding:9px 12px;background:#ff5635;color:#fff;font-size:.76rem;font-weight:800;cursor:pointer}
+.donation-copy:active{transform:scale(.97)}
+.donation-minimum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid rgba(145,174,205,.18);color:#a9bfd8;font-size:.75rem}
+.donation-minimum strong{color:#f5f8ff;font-size:.85rem}
+.donation-risk-warning{grid-column:1/-1;margin:2px 0 0;padding:12px 13px;border:1px solid rgba(255,91,65,.48);border-radius:12px;background:rgba(95,29,24,.24);color:#e8c2bc;font-size:.73rem;line-height:1.5;text-align:left}.donation-risk-warning strong{display:block;margin:0 0 5px;color:#ff9b83;font-size:.78rem}.donation-risk-warning p{margin:0;color:#d9c4c0}.donation-risk-warning .risk-platforms{display:block;margin-top:5px;color:#f5e7e4;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:650px){.donation-address-row{align-items:stretch;flex-direction:column}.donation-copy{align-self:flex-start}.donation-minimum{font-size:.72rem}}
+</style>
+
+<style id="cashflow-desktop-adaptation-v18">
+
+/* CashFlow Ecosystem — desktop and tablet layout refinement */
+@media (min-width: 1025px) {
+  body { align-items:flex-start; justify-content:center; padding:34px 0 56px; }
+  main { width:min(calc(100% - 72px), 1420px); max-width:1420px; padding:26px 0 44px; }
+  .hero { margin-bottom:34px; padding:18px 20px 26px; }
+  .hero-note { max-width:760px; }
+  .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .card { min-height:158px; grid-template-columns:124px minmax(0,1fr) 48px; border-radius:22px; }
+  .art { min-height:156px; font-size:4.7rem; }
+  .content { padding:18px 20px; }
+  .content h2 { font-size:clamp(1.15rem,1.55vw,1.55rem); }
+  .content p { font-size:.94rem; }
+  .fund-platforms,.ecr-platforms,.erub-section,.telegram-contact,.donation-section { margin-top:26px; }
+  .fund-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .fund-card { grid-template-columns:64px minmax(0,1fr); padding:14px; }
+  .ecr-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  /* Keep the single Monitor card full-width on desktop. */
+  .my-developments .ecr-grid { grid-template-columns:minmax(0,1fr); }
+  .my-developments .monitor-development { width:100%; }
+  .ecr-card { grid-template-columns:104px minmax(0,1fr); column-gap:14px; padding:14px; }
+  .ecr-logo { width:104px; height:104px; }
+  .erub-inner { grid-template-columns:120px minmax(0,1fr); column-gap:20px; padding:18px; }
+  .erub-mark { width:120px; height:120px; }
+  .telegram-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .telegram-heading,.telegram-footer { grid-column:1/-1; }
+  .telegram-card { grid-template-columns:72px minmax(0,1fr) auto; gap:12px; padding:13px; }
+  .donation-section { padding:30px; }
+  .donation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .donation-item summary { min-height:88px; padding:16px 18px; }
+  .donation-networks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .donation-address-row { align-items:center; }
+  .donation-address { overflow-wrap:anywhere; word-break:normal; font-size:.86rem; }
+  .donation-copy { white-space:nowrap; }
+  .donation-note { font-size:.82rem; }
+}
+@media (min-width: 1440px) {
+  main { width:min(calc(100% - 96px), 1500px); }
+  .cards { gap:20px; }
+  .card { min-height:174px; grid-template-columns:142px minmax(0,1fr) 52px; }
+  .art { min-height:172px; font-size:5.1rem; }
+  .donation-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .donation-networks { grid-template-columns:1fr; }
+}
+@media (min-width: 651px) and (max-width: 1024px) {
+  body { align-items:flex-start; padding:22px 0 40px; }
+  main { width:min(calc(100% - 44px),920px); padding:22px 0 36px; }
+  .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+  .card { grid-template-columns:84px minmax(0,1fr) 34px; min-height:124px; border-radius:17px; }
+  .art { min-height:122px; font-size:3.3rem; }
+  .content { padding:12px; }
+  .content h2 { font-size:1.02rem; }
+  .content p { font-size:.78rem; }
+  .fund-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ecr-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .telegram-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .telegram-heading,.telegram-footer { grid-column:1/-1; }
+  .donation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+</style>
+
+<style id="donation-vertical-list-layout">
+/* Support section: keep all four currency cards in one vertical list on every screen size. */
+#support-project .donation-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:stretch}
+#support-project .donation-item{width:100%;min-width:0}
+#support-project .donation-networks{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+/* Litecoin has an additional full-width warning below its address; keep its address card full-width too. */
+#support-project .donation-item:first-child .donation-networks{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:650px){#support-project .donation-grid{gap:9px!important}#support-project .donation-networks{grid-template-columns:1fr}}
+</style>
+
+
+<style id="monitor-development-full-width-fix">
+/* The Monitor card must span the complete My Developments section at every viewport. */
+.my-developments > .ecr-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+.my-developments > .ecr-grid > .monitor-development {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+</style>
 </head>
 <body>
 <main>
@@ -703,6 +863,208 @@ table { max-width:100%; }
 
 </div>
 </section>
+
+<section id="support-project" class="donation-section" aria-label="Поддержать CashFlow Ecosystem">
+  <div class="donation-heading"><h2>❤️ ПОДДЕРЖАТЬ CASHFLOW ECOSYSTEM</h2><p>Добровольная поддержка помогает развивать проект, поддерживать инфраструктуру и создавать новые инструменты.</p></div>
+  <div class="donation-grid">
+    <details class="donation-item">
+      <summary><span class="donation-coin"><img src="./assets/litecoin-donate-logo.png" alt="Litecoin (LTC)"></span><span class="donation-meta"><strong>Litecoin (LTC)</strong><small>Сеть Litecoin</small></span></summary>
+      <div class="donation-networks donation-networks-single">
+        <div class="donation-network donation-address-card">
+          <strong>Litecoin Network</strong>
+          <span>Перевод LTC в основной сети Litecoin.</span>
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">LUfhaq3qnZzj3MjNWFkmi8kmnFNGDhb9r7</code>
+            <button type="button" class="donation-copy" data-copy="LUfhaq3qnZzj3MjNWFkmi8kmnFNGDhb9r7" aria-label="Скопировать адрес Litecoin">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.001 LTC</strong></div>
+        </div>
+<div class="donation-risk-warning" role="note" aria-label="Предупреждение о рискованных источниках средств"><strong>⚠️ Внимание! Не рекомендуется пополнять средствами с этих платформ</strong><p>Получение средств со следующих платформ может привести к заморозке средств и блокировке аккаунта:</p><span class="risk-platforms">Garantex, Grinex, Bitpapa, Suex, Chatex, Cryptex, AWEX, Netex24</span></div>
+      </div>
+    </details>
+    <details class="donation-item">
+      <summary><span class="donation-coin"><img src="./assets/ecr-donate-logo.png" alt="eCurrency ECR"></span><span class="donation-meta"><strong>eCurrency (ECR)</strong><small>Сеть QRC-20</small></span></summary>
+      <div class="donation-networks donation-networks-single">
+        <div class="donation-network donation-address-card">
+          <strong>QRC-20</strong>
+          <span>Перевод токена eCurrency (ECR) по сети QRC-20.</span>
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">ECcmcYS9Jhuevb7diDeLhbwDJ5LV5wDEuJQ</code>
+            <button type="button" class="donation-copy" data-copy="ECcmcYS9Jhuevb7diDeLhbwDJ5LV5wDEuJQ" aria-label="Скопировать адрес eCurrency">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.001 ECR</strong></div>
+        </div>
+      </div>
+    </details>
+    <details class="donation-item">
+      <summary><span class="donation-coin"><img src="./assets/usdt-donate-logo.png" alt="Tether USDT"></span><span class="donation-meta"><strong>USD Tether (USDT)</strong><small>8 доступных сетей</small></span></summary>
+<div class="donation-networks">
+        <details class="donation-network-toggle">
+          <summary>Tron (TRC20)<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">TBgmbW6faiNpLeenLRRKXiwtj17pVmek51</code>
+            <button type="button" class="donation-copy" data-copy="TBgmbW6faiNpLeenLRRKXiwtj17pVmek51" aria-label="Скопировать адрес USDT Tron (TRC20)">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>Ethereum (ERC20)<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+            <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDT Ethereum (ERC20)">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>BNB Smart Chain (BEP20)<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+            <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDT BNB Smart Chain (BEP20)">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>Arbitrum One<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+            <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDT Arbitrum One">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>Avalanche C-Chain<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+            <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDT Avalanche C-Chain">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>PLASMA<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+            <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDT PLASMA">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>Solana<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">AGdfNyeB2NCe6QPGEQQumiHcBwPNpecZwqeDBapD8QvR</code>
+            <button type="button" class="donation-copy" data-copy="AGdfNyeB2NCe6QPGEQQumiHcBwPNpecZwqeDBapD8QvR" aria-label="Скопировать адрес USDT Solana">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDT</strong></div>
+        </div>
+        </details>
+        <details class="donation-network-toggle">
+          <summary>TON<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+          <span class="donation-address-label">Адрес для пожертвований</span>
+          <div class="donation-address-row">
+            <code class="donation-address">UQAgQChvWRxjGHy2RRdFLU5Afk07ZYHCnWI-ujv4Q4NwF6_P</code>
+            <button type="button" class="donation-copy" data-copy="UQAgQChvWRxjGHy2RRdFLU5Afk07ZYHCnWI-ujv4Q4NwF6_P" aria-label="Скопировать адрес USDT TON">Копировать</button>
+          </div>
+          <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDT</strong></div>
+        </div>
+        </details>
+        <div class="donation-risk-warning" role="note" aria-label="Предупреждение о рискованных источниках средств"><strong>⚠️ Внимание! Не рекомендуется пополнять средствами с этих платформ</strong><p>Получение средств со следующих платформ может привести к заморозке средств и блокировке аккаунта:</p><span class="risk-platforms">Garantex, Grinex, Bitpapa, Suex, Chatex, Cryptex, AWEX, Netex24</span></div>
+      </div>
+    </details>
+    <details class="donation-item">
+      <summary><span class="donation-coin"><img src="./assets/usdc-donate-logo.png" alt="USD Coin USDC"></span><span class="donation-meta"><strong>USD Coin (USDC)</strong><small>6 доступных сетей</small></span></summary>
+      <div class="donation-networks">
+        <div class="donation-network-picker-host">
+        <details class="donation-network-toggle">
+          <summary>Ethereum (ERC20)<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+            <span class="donation-address-label">Адрес для пожертвований</span>
+            <div class="donation-address-row">
+              <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+              <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDC Ethereum (ERC20)">Копировать</button>
+            </div>
+            <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>1 USDC</strong></div>
+          </div>
+        </details>        <details class="donation-network-toggle">
+          <summary>BNB Smart Chain (BEP20)<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+            <span class="donation-address-label">Адрес для пожертвований</span>
+            <div class="donation-address-row">
+              <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+              <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDC BNB Smart Chain (BEP20)">Копировать</button>
+            </div>
+            <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.01 USDC</strong></div>
+          </div>
+        </details>        <details class="donation-network-toggle">
+          <summary>Solana<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+            <span class="donation-address-label">Адрес для пожертвований</span>
+            <div class="donation-address-row">
+              <code class="donation-address">AGdfNyeB2NCe6QPGEQQumiHcBwPNpecZwqeDBapD8QvR</code>
+              <button type="button" class="donation-copy" data-copy="AGdfNyeB2NCe6QPGEQQumiHcBwPNpecZwqeDBapD8QvR" aria-label="Скопировать адрес USDC Solana">Копировать</button>
+            </div>
+            <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDC</strong></div>
+          </div>
+        </details>        <details class="donation-network-toggle">
+          <summary>Arbitrum One<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+            <span class="donation-address-label">Адрес для пожертвований</span>
+            <div class="donation-address-row">
+              <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+              <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDC Arbitrum One">Копировать</button>
+            </div>
+            <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDC</strong></div>
+          </div>
+        </details>        <details class="donation-network-toggle">
+          <summary>BASE<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+            <span class="donation-address-label">Адрес для пожертвований</span>
+            <div class="donation-address-row">
+              <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+              <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDC BASE">Копировать</button>
+            </div>
+            <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.2 USDC</strong></div>
+          </div>
+        </details>        <details class="donation-network-toggle">
+          <summary>Optimism<span class="network-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="donation-network donation-address-card">
+            <span class="donation-address-label">Адрес для пожертвований</span>
+            <div class="donation-address-row">
+              <code class="donation-address">0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d</code>
+              <button type="button" class="donation-copy" data-copy="0x12D46360cd4f5AA170c0C61Ec07E4c0b2931Fd6d" aria-label="Скопировать адрес USDC Optimism">Копировать</button>
+            </div>
+            <div class="donation-minimum"><span>Минимальный лимит депозита</span><strong>0.1 USDC</strong></div>
+          </div>
+        </details>
+        </div>
+        <div class="donation-risk-warning" role="note" aria-label="Предупреждение о рискованных источниках средств"><strong>⚠️ Внимание! Не рекомендуется пополнять средствами с этих платформ</strong><p>Получение средств со следующих платформ может привести к заморозке средств и блокировке аккаунта:</p><span class="risk-platforms">Garantex, Grinex, Bitpapa, Suex, Chatex, Cryptex, AWEX, Netex24</span></div>
+      </div>
+    </details>
+  </div>
+  <p class="donation-note">⚠️ Перед отправкой обязательно проверяйте выбранную криптовалюту и сеть. Отправка на адрес в другой сети может привести к безвозвратной потере средств. Приём переводов будет активирован после добавления и проверки адресов кошельков.</p>
+</section>
+
 <section aria-label="Связь со мной в Telegram" class="telegram-contact">
 <div class="telegram-heading">
 <h2>📲 СВЯЗЬ СО МНОЙ</h2>
@@ -1041,6 +1403,120 @@ table { max-width:100%; }
     }
     renderCaptcha();
   });
+})();
+</script>
+<script id="donation-address-copy">
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+  const value = button.getAttribute("data-copy") || "";
+  try {
+    await navigator.clipboard.writeText(value);
+    const original = button.textContent;
+    button.textContent = "Скопировано";
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = value;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    try { document.execCommand("copy"); button.textContent = "Скопировано"; }
+    finally { field.remove(); }
+  }
+});
+</script>
+
+<script id="usdt-network-bottom-sheet">
+(() => {
+  const coin = [...document.querySelectorAll('.donation-item')].find(el => el.querySelector('.donation-meta strong')?.textContent.includes('USDT'));
+  if (!coin) return;
+  const networks = coin.querySelector('.donation-networks');
+  const original = [...networks.querySelectorAll(':scope > details.donation-network-toggle')];
+  if (!original.length) return;
+  const warning = networks.querySelector('.donation-risk-warning');
+  const picker = document.createElement('div');
+  picker.className = 'usdt-network-picker';
+  picker.innerHTML = '<button type="button" class="usdt-network-open"><span><span class="usdt-selected-name">Выберите сеть</span><small>Нажмите, чтобы открыть список сетей</small></span><span aria-hidden="true">⌄</span></button><div class="usdt-network-result" hidden></div>';
+  networks.replaceChildren(picker);
+  const backdrop = document.createElement('div');
+  backdrop.className = 'usdt-sheet-backdrop';
+  backdrop.setAttribute('aria-hidden','true');
+  const sheet = document.createElement('section');
+  sheet.className = 'usdt-sheet';
+  sheet.setAttribute('role','dialog');
+  sheet.setAttribute('aria-modal','true');
+  sheet.setAttribute('aria-label','Выбор сети USDT');
+  sheet.innerHTML = '<div class="usdt-sheet-handle"></div><h3>Выберите USDT для депозита</h3><div class="usdt-sheet-warning"><strong>ⓘ Совет:</strong> Выберите ту же сеть для депозита, что и платформа для вывода средств, иначе вы потеряете этот фонд.</div><div class="usdt-sheet-list"></div><button type="button" class="usdt-sheet-close" aria-label="Закрыть">×</button>';
+  backdrop.appendChild(sheet);
+  document.body.appendChild(backdrop);
+  const list = sheet.querySelector('.usdt-sheet-list');
+  const result = picker.querySelector('.usdt-network-result');
+  const selectedName = picker.querySelector('.usdt-selected-name');
+  original.forEach((detail, i) => {
+    const name = detail.querySelector('summary').childNodes[0].textContent.trim();
+    const option = document.createElement('button');
+    option.type = 'button'; option.className = 'usdt-sheet-option';
+    option.setAttribute('role','radio'); option.setAttribute('aria-checked','false');
+    option.innerHTML = '<strong></strong><span class="usdt-sheet-radio"></span>';
+    option.querySelector('strong').textContent = name;
+    option.addEventListener('click', () => {
+      selectedName.textContent = name;
+      result.replaceChildren(detail.querySelector('.donation-address-card').cloneNode(true), ...(warning ? [warning.cloneNode(true)] : []));
+      result.hidden = false;
+      [...list.children].forEach(el => el.setAttribute('aria-checked','false'));
+      option.setAttribute('aria-checked','true');
+      close();
+    });
+    list.appendChild(option);
+  });
+  function open(){backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+  function close(){backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+  picker.querySelector('.usdt-network-open').addEventListener('click',open);
+  sheet.querySelector('.usdt-sheet-close').addEventListener('click',close);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('is-open'))close()});
+})();
+</script>
+
+
+<script>
+(function initUsdcNetworkPicker(){
+  const coin = [...document.querySelectorAll('.donation-item')].find(el => el.querySelector('.donation-meta strong')?.textContent.includes('USDC'));
+  if (!coin) return;
+  const networks = coin.querySelector('.donation-networks');
+  const original = [...networks.querySelectorAll(':scope > .donation-network-picker-host > details.donation-network-toggle')];
+  if (!original.length) return;
+  const warning = networks.querySelector('.donation-risk-warning');
+  const picker = document.createElement('div');
+  picker.className = 'usdt-network-picker';
+  picker.innerHTML = '<button type="button" class="usdt-network-open"><span><span class="usdt-selected-name">Выберите сеть</span><small>Нажмите, чтобы открыть список сетей</small></span><span aria-hidden="true">⌄</span></button><div class="usdt-network-result" hidden></div>';
+  networks.replaceChildren(picker);
+  const backdrop = document.createElement('div');
+  backdrop.className = 'usdt-sheet-backdrop';
+  backdrop.setAttribute('aria-hidden','true');
+  const sheet = document.createElement('section');
+  sheet.className = 'usdt-sheet';
+  sheet.setAttribute('role','dialog');
+  sheet.setAttribute('aria-modal','true');
+  sheet.setAttribute('aria-label','Выбор сети USDC');
+  sheet.innerHTML = '<div class="usdt-sheet-handle"></div><h3>Выберите USDC для депозита</h3><div class="usdt-sheet-warning"><strong>ⓘ Совет:</strong> Выберите ту же сеть для депозита, что и платформа для вывода средств, иначе вы потеряете этот фонд.</div><div class="usdt-sheet-list"></div><button type="button" class="usdt-sheet-close" aria-label="Закрыть">×</button>';
+  backdrop.appendChild(sheet); document.body.appendChild(backdrop);
+  const list=sheet.querySelector('.usdt-sheet-list'), result=picker.querySelector('.usdt-network-result'), selectedName=picker.querySelector('.usdt-selected-name');
+  original.forEach(detail=>{
+    const name=detail.querySelector('summary').childNodes[0].textContent.trim();
+    const option=document.createElement('button'); option.type='button'; option.className='usdt-sheet-option'; option.setAttribute('role','radio'); option.setAttribute('aria-checked','false');
+    option.innerHTML='<strong></strong><span class="usdt-sheet-radio"></span>'; option.querySelector('strong').textContent=name;
+    option.addEventListener('click',()=>{selectedName.textContent=name; result.replaceChildren(detail.querySelector('.donation-address-card').cloneNode(true), ...(warning ? [warning.cloneNode(true)] : [])); result.hidden=false; [...list.children].forEach(el=>el.setAttribute('aria-checked','false')); option.setAttribute('aria-checked','true'); close();});
+    list.appendChild(option);
+  });
+  function open(){backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  function close(){backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  picker.querySelector('.usdt-network-open').addEventListener('click',open);
+  sheet.querySelector('.usdt-sheet-close').addEventListener('click',close);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('is-open'))close();});
 })();
 </script>
 </body>

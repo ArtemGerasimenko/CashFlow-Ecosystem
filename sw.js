@@ -1,4 +1,4 @@
-const CACHE_NAME = "cashflow-ecosystem-v11";
+const CACHE_NAME = "cashflow-ecosystem-v18";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -15,7 +15,11 @@ const APP_FILES = [
   "./assets/contact-info.png",
   "./assets/contact-besedka.png",
   "./assets/contact-personal.png",
-  "./assets/cashflow-monitor-logo.png"
+  "./assets/cashflow-monitor-logo.png",
+  "./assets/ecr-donate-logo.png",
+  "./assets/litecoin-donate-logo.svg",
+  "./assets/usdt-donate-logo.svg",
+  "./assets/usdc-donate-logo.svg"
 ];
 
 self.addEventListener("install", event => {
