@@ -25,6 +25,9 @@ app.use("/api", (req, res, next) => {
   const origin = req.get("origin");
   if (origin && ALLOWED_ORIGINS.length && !ALLOWED_ORIGINS.includes(origin)) {
     return res.status(403).json({ success: false, message: "Источник запроса не разрешён." });
+  }
+  next();
+});
 
 // Shared public chat. DATABASE_URL is provided by Railway PostgreSQL.
 const chatPool = process.env.DATABASE_URL
@@ -125,11 +128,6 @@ app.post("/api/chat/messages", chatRateLimit, async (req, res) => {
     console.error("Chat send error:", error.message);
     res.status(503).json({ success: false, message: "Не удалось отправить сообщение. Проверьте подключение чата." });
   }
-});
-
-
-  }
-  next();
 });
 
 const attempts = new Map();
