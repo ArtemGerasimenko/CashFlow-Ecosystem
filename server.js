@@ -78,7 +78,7 @@ async function cleanupOldChatMessages() {
 
 function isValidChatAdminToken(req) {
   const configured = process.env.CHAT_ADMIN_TOKEN || "";
-  const supplied = String(req.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const supplied = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (configured.length < 9 || !supplied) return false;
   const crypto = require("crypto");
   const expectedBuffer = Buffer.from(configured);
