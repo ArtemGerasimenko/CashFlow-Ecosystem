@@ -624,6 +624,18 @@ table { max-width:100%; }
 .fund-link{display:flex;align-items:center;justify-content:center;min-height:34px;padding:6px 9px;border:1px solid color-mix(in srgb,var(--brand) 75%,white 8%);border-radius:999px;background:color-mix(in srgb,var(--brand) 18%,#06152b);color:#eaf4ff;font-size:.63rem;font-weight:900;letter-spacing:.02em;text-align:center}
 .fund-card.vip{--brand:#ffc34d}.fund-card.china{--brand:#e74c55}.fund-card.russia{--brand:#70a8ff}.fund-card.europe{--brand:#d6a13c}.fund-card.poland{--brand:#f2a2b5}.fund-card.spain{--brand:#f0a23b}.fund-card.britain{--brand:#9b9bff}.fund-card.kyrgyzstan{--brand:#e45b5b}
 @media(max-width:600px){.fund-platforms{margin-top:12px;padding:10px;border-radius:15px}.fund-grid{grid-template-columns:1fr;gap:8px}.fund-card{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:9px;border-radius:13px}.fund-flag{width:52px;height:52px;font-size:1.8rem}.fund-copy h3{font-size:.88rem}.fund-copy p{font-size:.65rem;margin:3px 0 6px}.fund-link{min-height:32px;font-size:.62rem}}
+
+/* Larger platform cards: 4 columns x 2 rows on desktop */
+.fund-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fund-card{grid-template-columns:1fr;justify-items:center;align-content:start;gap:12px;min-height:238px;padding:18px 14px;text-align:center}
+.fund-flag{width:76px;height:76px;font-size:2.55rem}
+.fund-flag.fund-logo{object-fit:contain;padding:7px;background:#fff}
+.fund-copy{width:100%}
+.fund-copy h3{font-size:clamp(1.05rem,1.35vw,1.3rem)}
+.fund-copy p{min-height:2.5em;margin:7px 0 12px;font-size:.82rem}
+.fund-link{min-height:40px;padding:8px 10px;font-size:.7rem}
+@media(max-width:900px){.fund-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fund-card{min-height:220px}}
+@media(max-width:600px){.fund-platforms{padding:10px}.fund-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fund-card{min-height:205px;padding:13px 9px;gap:9px}.fund-flag{width:62px;height:62px;font-size:2.1rem}.fund-copy h3{font-size:1rem}.fund-copy p{font-size:.68rem;min-height:2.8em}.fund-link{min-height:36px;font-size:.61rem;padding:6px 5px}}
 </style>
 
 
@@ -861,13 +873,51 @@ table { max-width:100%; }
 }
 </style>
 
+
+<style id="stable-flow-only-card-width">
+/* Растягиваем только карточку стабильного потока; остальные секции не затрагиваем. */
+main > section.cards {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+main > section.cards > a.card.stable {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+</style>
+
+<style id="vip-platform-logo">
+.fund-card.vip .fund-flag.fund-logo {
+  display:block; width:58px; height:58px; box-sizing:border-box;
+  padding:5px; object-fit:contain; border-radius:12px;
+}
+@media(max-width:600px) {
+  .fund-card.vip .fund-flag.fund-logo { width:52px; height:52px; }
+}
+</style>
+
+<style id="platform-logos-white-background">
+/* Единый белый фон для логотипов и значков региональных платформ. */
+.fund-card .fund-flag {
+  background:#ffffff !important;
+}
+.fund-card .fund-flag.fund-logo {
+  background:#ffffff !important;
+  padding:5px;
+  object-fit:contain;
+}
+</style>
 </head>
+
 <body>
 <main>
 <header class="hero">
 <div class="ecosystem-kicker">ЕДИНАЯ ЦИФРОВАЯ ЭКОСИСТЕМА</div>
 <h1><span class="ecosystem-name">CashFlow</span> Ecosystem</h1>
-<p class="hero-note">Симуляторы потоков, калькуляторы, цифровые валюты, кошельки, валидаторы и полезные сервисы — всё в одной экосистеме.</p>
+<p class="hero-note">Стабильный поток, калькуляторы, цифровые валюты, кошельки, валидаторы и полезные сервисы — всё в одной экосистеме.</p>
 <p class="hero-author">Автор проекта — Артём Герасименко</p>
 </header>
 <aside class="cashflow-chatbox" aria-label="Мини-чат CashFlow">
@@ -889,31 +939,6 @@ table { max-width:100%; }
 </aside>
 <button id="chatLauncher" class="cashflow-chat-launcher" type="button" aria-label="Открыть чат CashFlow Ecosystem">💬 Чат</button>
 <section aria-label="Список симуляторов" class="cards">
-<a class="card fast" href="fast-flow-super-fast-flow.html">
-<div aria-hidden="true" class="art">🚀</div>
-<div class="content"><h2>Fast Flow / Super Fast Flow</h2><p>Симулятор быстрого и супербыстрого потока</p><div class="tags"><span class="tag">⚡ 30 дней</span><span class="tag">⚡ 15 дней</span></div></div>
-<span aria-hidden="true" class="arrow">›</span>
-</a>
-<a class="card growing" href="growing-flow.html">
-<div aria-hidden="true" class="art">📈</div>
-<div class="content"><h2>Growing Flow</h2><p>Симулятор растущего потока</p><div class="tags"><span class="tag">▥ Длительный рост</span></div></div>
-<span aria-hidden="true" class="arrow">›</span>
-</a>
-<a class="card vip" href="vip-fast-flow.html">
-<div aria-hidden="true" class="art">🌟</div>
-<div class="content"><h2>VIP Fast Flow</h2><p>VIP-симулятор быстрого потока</p><div class="tags"><span class="tag">♛ Премиальный уровень</span></div></div>
-<span aria-hidden="true" class="arrow">›</span>
-</a>
-<a class="card year" href="year-flow.html">
-<div aria-hidden="true" class="art">🗓️</div>
-<div class="content"><h2>Year Flow</h2><p>Симулятор годового потока</p><div class="tags"><span class="tag">▦ 12 месяцев</span></div></div>
-<span aria-hidden="true" class="arrow">›</span>
-</a>
-<a class="card cumulative" href="cumulative-flow.html">
-<div aria-hidden="true" class="art">📊</div>
-<div class="content"><h2>Cumulative Flow</h2><p>Симулятор накопительного потока</p><div class="tags"><span class="tag">▦ Накопление</span></div></div>
-<span aria-hidden="true" class="arrow">›</span>
-</a>
 <a class="card stable" href="stable-flow.html">
 <div aria-hidden="true" class="art">⚖️</div>
 <div class="content"><h2>Стабильный Поток</h2><p>Симулятор стабильного потока · Россия</p><div class="tags"><span class="tag">▦ Фиксированные выплаты · 300 дней</span></div></div>
@@ -923,14 +948,14 @@ table { max-width:100%; }
 <section aria-label="Платформы CASHFLOW FUND" class="fund-platforms">
 <div class="ecr-heading"><h2>ПЛАТФОРМЫ <span>CASHFLOW FUND</span></h2><p>Выберите региональную площадку и перейдите к регистрации</p></div>
 <div class="fund-grid">
-<a class="fund-card vip" href="https://vip.cashflow.fund/ref/tWoDqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">⭐</span><span class="fund-copy"><h3>VIP</h3><p>Платформа VIP</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card china" href="https://duo6duo8.com/ref/NP0Dqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇨🇳</span><span class="fund-copy"><h3>Китай</h3><p>Региональная платформа Китая</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card russia" href="https://potok.cash/ref/dskDqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇷🇺</span><span class="fund-copy"><h3>Россия</h3><p>Региональная платформа России</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card europe" href="https://eur.cashflow.fund/ref/9_gDqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇪🇺</span><span class="fund-copy"><h3>Европа</h3><p>Региональная платформа Европы</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card poland" href="https://pl.cashflow.fund/ref/tPoDqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇵🇱</span><span class="fund-copy"><h3>Польша</h3><p>Региональная платформа Польши</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card spain" href="https://es.cashflow.fund/ref/9F0Dqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇪🇸</span><span class="fund-copy"><h3>Испания</h3><p>Региональная платформа Испании</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card britain" href="https://gb.cashflow.fund/ref/N60Dqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇬🇧</span><span class="fund-copy"><h3>Британия</h3><p>Региональная платформа Британии</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
-<a class="fund-card kyrgyzstan" href="https://kg.cashflow.fund/ref/NPgDqaqq" target="_blank" rel="noopener noreferrer"><span class="fund-flag" aria-hidden="true">🇰🇬</span><span class="fund-copy"><h3>Кыргызстан</h3><p>Региональная платформа Кыргызстана</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card vip" href="https://vip.cashflow.fund/ref/tWoDqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/vipfund-logo.svg" alt="VIP CashFlow Fund logo"><span class="fund-copy"><h3>VIP</h3><p>Платформа VIP</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card china" href="https://duo6duo8.com/ref/NP0Dqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/cnfund-coin.gif" alt="Логотип платформы Китай"><span class="fund-copy"><h3>Китай</h3><p>Региональная платформа Китая</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card russia" href="https://potok.cash/ref/dskDqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/pc-logo.svg" alt="Логотип платформы России"><span class="fund-copy"><h3>Россия</h3><p>Региональная платформа России</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card europe" href="https://eur.cashflow.fund/ref/9_gDqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/cashfund-logo.svg" alt="Логотип платформы Европа"><span class="fund-copy"><h3>Европа</h3><p>Региональная платформа Европы</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card poland" href="https://pl.cashflow.fund/ref/tPoDqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/plfund-logo.svg" alt="Логотип платформы Польша"><span class="fund-copy"><h3>Польша</h3><p>Региональная платформа Польши</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card spain" href="https://es.cashflow.fund/ref/9F0Dqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/esfund-logo.svg" alt="Логотип платформы Испания"><span class="fund-copy"><h3>Испания</h3><p>Региональная платформа Испании</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card britain" href="https://gb.cashflow.fund/ref/N60Dqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/gbfund-logo.svg" alt="Логотип платформы Британия"><span class="fund-copy"><h3>Британия</h3><p>Региональная платформа Британии</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
+<a class="fund-card kyrgyzstan" href="https://kg.cashflow.fund/ref/NPgDqaqq" target="_blank" rel="noopener noreferrer"><img class="fund-flag fund-logo" src="assets/kgfund-logo.svg" alt="Логотип платформы Кыргызстан"><span class="fund-copy"><h3>Кыргызстан</h3><p>Региональная платформа Кыргызстана</p><span class="fund-link">ПЕРЕЙТИ К РЕГИСТРАЦИИ ↗</span></span></a>
 </div></section>
 <section aria-label="Внутренние биржи" class="ecr-platforms ecr-internal-platforms"><div class="ecr-heading"><h2>Внутренние биржи</h2><p>Внутренние площадки для торговли ECR и ERUB</p></div><div class="ecr-grid"><article class="ecr-card blackbit">
 <div class="ecr-logo"><img alt="BLACKBIT — логотип биржи" src="data:image/webp;base64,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" width="640" height="640" loading="lazy" decoding="async"/></div>
@@ -2296,6 +2321,105 @@ document.addEventListener("click", async function(event) {
 })();
 </script>
 
+
+<style id="cashflow-fund-platforms-final-grid">
+@media (min-width: 901px) {
+  .fund-platforms .fund-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 14px !important;
+  }
+  .fund-platforms .fund-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    align-content: start !important;
+    min-height: 225px !important;
+    padding: 16px 12px !important;
+    text-align: center !important;
+  }
+  .fund-platforms .fund-flag { width: 70px !important; height: 70px !important; }
+  .fund-platforms .fund-copy { width: 100% !important; }
+}
+@media (max-width: 900px) {
+  .fund-platforms .fund-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .fund-platforms .fund-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    align-content: start !important;
+    text-align: center !important;
+  }
+  .fund-platforms .fund-copy { width: 100% !important; }
+}
+</style>
+
+<style id="cashflow-internal-exchanges-platform-style">
+/* Внутренние биржи — оформление в едином стиле с платформами CASHFLOW FUND */
+.ecr-internal-platforms{
+  padding:16px;
+  border:1.5px solid #d6a13c;
+  border-radius:20px;
+  background:radial-gradient(ellipse at 50% 0,rgba(255,190,60,.10),transparent 58%),linear-gradient(135deg,#0a2345,#061831 70%,#07152b);
+  box-shadow:0 0 12px #e3a72c44,inset 0 1px 0 #ffffff20;
+}
+.ecr-internal-platforms .ecr-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.ecr-internal-platforms .ecr-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto auto;
+  justify-items:center;
+  align-content:start;
+  gap:10px;
+  min-height:225px;
+  padding:16px 14px;
+  border-radius:15px;
+  text-align:center;
+}
+.ecr-internal-platforms .ecr-logo{
+  grid-column:1;
+  grid-row:1;
+  width:76px;
+  height:76px;
+  padding:7px;
+  border-radius:12px;
+}
+.ecr-internal-platforms .ecr-card h3{
+  grid-column:1;
+  grid-row:2;
+  margin:0;
+  font-size:clamp(1.05rem,1.35vw,1.3rem);
+}
+.ecr-internal-platforms .ecr-card p{
+  grid-column:1;
+  grid-row:3;
+  margin:0;
+  font-size:.82rem;
+}
+.ecr-internal-platforms .ecr-link{
+  grid-column:1;
+  grid-row:4;
+  width:100%;
+  min-height:40px;
+  margin-top:4px;
+  padding:8px 10px;
+  font-size:.7rem;
+}
+@media(max-width:600px){
+  .ecr-internal-platforms{padding:10px;border-radius:15px}
+  .ecr-internal-platforms .ecr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ecr-internal-platforms .ecr-card{min-height:205px;padding:13px 9px;gap:9px}
+  .ecr-internal-platforms .ecr-logo{width:62px;height:62px;padding:5px}
+  .ecr-internal-platforms .ecr-card h3{font-size:1rem}
+  .ecr-internal-platforms .ecr-card p{font-size:.68rem;line-height:1.25}
+  .ecr-internal-platforms .ecr-link{min-height:36px;font-size:.61rem;padding:6px 5px}
+}
+</style>
 </body>
 </html>
 

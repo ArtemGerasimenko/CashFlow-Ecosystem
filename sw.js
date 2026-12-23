@@ -1,13 +1,8 @@
-const CACHE_NAME = "cashflow-ecosystem-v26";
+const CACHE_NAME = "cashflow-ecosystem-v27";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./fast-flow-super-fast-flow.html",
-  "./growing-flow.html",
   "./stable-flow.html",
-  "./vip-fast-flow.html",
-  "./year-flow.html",
-  "./cumulative-flow.html",
   "./manifest.webmanifest",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
