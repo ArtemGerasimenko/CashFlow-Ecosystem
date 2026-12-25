@@ -1,9 +1,14 @@
-const CACHE_NAME = "cashflow-ecosystem-v27";
+const CACHE_NAME = "cashflow-ecosystem-v31";
 const APP_FILES = [
   "./",
   "./index.html",
   "./stable-flow.html",
+  "./fast-flow.html",
+  "./growing-flow.html",
+  "./year-flow.html",
+  "./cumulative-flow.html",
   "./manifest.webmanifest",
+  "./assets/potok-cash-logo.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/contact-live-chat.webp",

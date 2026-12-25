@@ -5,7 +5,11 @@
 ## Структура
 
 - `index.html` — главная страница.
-- `stable-flow.html` — единственный оставшийся симулятор потока (Стабильный поток).
+- `fast-flow.html` — симулятор Быстрого и Супербыстрого потоков (БП / СБП).
+- `growing-flow.html` — симулятор Растущего потока.
+- `stable-flow.html` — симулятор Стабильного потока.
+- `year-flow.html` — симулятор Годового потока.
+- `cumulative-flow.html` — симулятор Накопительного потока.
 - `assets/` — используемые изображения и PWA-иконки.
 - `manifest.webmanifest`, `sw.js` — PWA-манифест и Service Worker.
 - `server.js` — Express-сервер и API проверки входа в Telegram.

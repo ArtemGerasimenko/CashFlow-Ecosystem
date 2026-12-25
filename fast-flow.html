@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#080d16" name="theme-color"/><meta content="Адаптивный калькулятор Быстрого и Супер Быстрого Потоков." name="description"/><title>CashFlow — Быстрый поток / Супер Быстрый Поток · Россия</title>
+<style>
+
+    :root {
+      color-scheme: dark;
+      --bg: #080c14;
+      --panel: #111a28;
+      --surface: #0b1523;
+      --line: #263a52;
+      --text: #edf4ff;
+      --muted: #91a2ba;
+      --blue: #83b8ff;
+      --cyan: #70e0d1;
+      --teal: #168f88;
+      --teal-dark: #176d78;
+      --radius-xl: 26px;
+      --radius-lg: 19px;
+      --radius-md: 14px;
+      --font-ui: Inter, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      width: 100%;
+      min-width: 0;
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% -8%, rgba(48,104,151,.28), transparent 34%),
+        radial-gradient(ellipse at 92% 12%, rgba(36,112,105,.16), transparent 30%),
+        linear-gradient(180deg, #080f1b 0%, #070c15 55%, #0a1220 100%);
+      color: var(--text);
+      font: 15px/1.58 var(--font-ui);
+      letter-spacing: .005em;
+    }
+    button, input, select { font: inherit; }
+    button, a, select { touch-action: manipulation; }
+    a { color: inherit; }
+    main {
+      width: min(100%, 1440px);
+      min-width: 0;
+      margin-inline: auto;
+      padding: 28px clamp(12px, 2.2vw, 30px) 64px;
+    }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 0 14px;
+      padding: 34px 38px;
+      border: 1px solid rgba(117,164,207,.28);
+      border-radius: 28px;
+      background: linear-gradient(112deg, rgba(20,48,75,.98), rgba(14,29,48,.97) 58%, rgba(15,42,47,.96));
+      box-shadow: 0 22px 60px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.06);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: -170px;
+      right: -90px;
+      width: 340px;
+      height: 340px;
+      border: 1px solid #80c9d02b;
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px #80c9d00a, 0 0 0 72px #80c9d008;
+      content: "";
+      pointer-events: none;
+    }
+    .program-label {
+      display: block;
+      margin-bottom: .55em;
+      color: #63d4c0;
+      font-size: .68em;
+      font-weight: 800;
+      letter-spacing: .16em;
+      line-height: 1.35;
+    }
+    .hero h1 {
+      position: relative;
+      max-width: 900px;
+      margin: 8px 0 10px;
+      color: #f3f6ff;
+      font-size: clamp(2rem, 3.3vw, 2.85rem);
+      font-weight: 820;
+      letter-spacing: -.045em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    .hero p {
+      position: relative;
+      max-width: 850px;
+      margin: 0;
+      color: #c1cfe1;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .site-nav {
+      position: sticky;
+      z-index: 50;
+      top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 22px;
+      padding: 7px;
+      overflow-x: auto;
+      border: 1px solid #2a4058;
+      border-radius: 999px;
+      background: rgba(10,19,32,.88);
+      box-shadow: 0 12px 32px #0005;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      scrollbar-width: none;
+    }
+    .site-nav::-webkit-scrollbar { display: none; }
+    .site-nav a {
+      flex: 0 0 auto;
+      padding: 11px 15px;
+      border-radius: 999px;
+      color: #b9c9dc;
+      font-size: .85rem;
+      font-weight: 720;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: background .18s, color .18s, transform .18s;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible {
+      outline: none;
+      background: #1b344b;
+      color: #8fe6d8;
+    }
+    .site-nav a:active { transform: scale(.98); }
+    .site-nav a.site-link {
+      border: 1px solid rgba(112,224,209,.28);
+      background: rgba(22,143,136,.13);
+      color: #8fe2d2;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 18px;
+    }
+    .card {
+      min-width: 0;
+      margin-top: 18px;
+      padding: 24px;
+      border: 1px solid rgba(111,145,180,.22);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(155deg, rgba(19,32,49,.98), rgba(12,21,34,.98));
+      box-shadow: 0 16px 38px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.035);
+    }
+    .layout > .card { margin-top: 0; }
+    .card h2 {
+      margin: 0 0 19px;
+      color: #f1f6ff;
+      font-size: 1.27rem;
+      font-weight: 780;
+      letter-spacing: -.022em;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .field { min-width: 0; margin-bottom: 17px; }
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #dce7f6;
+      font-size: .93rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    input, select {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 49px;
+      padding: 12px 13px;
+      border: 1px solid #30445d;
+      border-radius: 13px;
+      outline: none;
+      background: linear-gradient(180deg, #0a1422, #0c1726);
+      box-shadow: inset 0 1px 3px #0004;
+      color: #f1f6ff;
+      font-size: 1rem;
+      font-weight: 550;
+      letter-spacing: .005em;
+      line-height: 1.4;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    input:hover, select:hover { border-color: #526987; }
+    input:focus, select:focus {
+      border-color: #6bd8ca;
+      box-shadow: 0 0 0 3px #68dfce20;
+    }
+    input::placeholder { color: #74869f; }
+    select option { background: #111a28; color: #edf3ff; }
+    .hint, .muted, .foot {
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.55;
+    }
+    .hint { margin: 7px 0 0; }
+    .metrics {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      gap: 10px;
+    }
+    .metric {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid #2a4058;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #101e30, #0b1523);
+    }
+    .metric span {
+      display: block;
+      color: #aebed2;
+      font-size: .79rem;
+      font-weight: 650;
+      letter-spacing: .025em;
+      line-height: 1.4;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 6px;
+      color: #f1f6ff;
+      font-size: clamp(1.16rem, 1.55vw, 1.48rem);
+      font-weight: 820;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .metric.primary {
+      border-color: #39766f;
+      background: linear-gradient(135deg, #17364a, #102c35);
+    }
+    .metric.primary strong { color: #8ce8d7; }
+    .wide { grid-column: 1 / -1; }
+    .note {
+      margin: 15px 0 0;
+      padding: 13px 14px;
+      border: 1px solid #2a4058;
+      border-radius: 14px;
+      background: rgba(11,21,35,.8);
+      color: #b9c9dc;
+      font-size: .86rem;
+      line-height: 1.58;
+    }
+    .notice {
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      border: 1px solid #8c713f;
+      border-radius: 15px;
+      background: #2b2418;
+      color: #e5d7b9;
+      font-size: .86rem;
+      line-height: 1.58;
+    }
+    .notice strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #e8bd67;
+      font-size: .82rem;
+      font-weight: 850;
+      letter-spacing: .09em;
+    }
+    .notice p { margin: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      margin-top: 13px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #168f88, #176d78 60%, #225a79);
+      box-shadow: 0 8px 20px #0004, inset 0 1px #ffffff2c;
+      color: #fff;
+      cursor: pointer;
+      font-size: .91rem;
+      font-weight: 740;
+      letter-spacing: .005em;
+      line-height: 1.3;
+      transition: filter .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { cursor: not-allowed; opacity: .5; }
+    .btn:focus-visible { outline: 3px solid #a6c8ff; outline-offset: 3px; }
+    .copy-feedback { min-height: 1.35em; margin: 9px 2px 0; color: #8fe2d2; font-size: .82rem; line-height: 1.35; }
+    .btn { box-sizing: border-box; flex: 0 0 auto; }
+    .tablewrap {
+      max-width: 100%;
+      overflow: auto;
+      border: 1px solid #30445d;
+      border-radius: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 690px;
+      border-collapse: collapse;
+      background: #0b1320;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #26394e;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #17263a;
+      color: #b7c9df;
+      font-size: .79rem;
+      font-weight: 750;
+      letter-spacing: .025em;
+      line-height: 1.35;
+    }
+    td {
+      color: #dce6f5;
+      font-size: .9rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #14243a; }
+    .active-row { background: #1b2b40; color: #b9d4ff; font-weight: 750; }
+    .active-row td { color: #b9d4ff; }
+    ol { padding-left: 22px; color: #c8d5e7; }
+    ol li { padding: 3px 0 6px; }
+    .foot { margin-top: 18px; }
+    #calculator, #tariffTable, #usage { scroll-margin-top: 92px; }
+
+    @media (min-width: 761px) and (max-width: 1050px) {
+      main { padding-left: 18px; padding-right: 18px; }
+      .card { padding: 19px; }
+      .layout { gap: 14px; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 78px; }
+      main { padding: 12px 12px 36px; }
+      .hero { min-height: 0; padding: 23px 20px; border-radius: 22px; }
+      .hero h1 { font-size: clamp(1.8rem, 7.2vw, 2.25rem); line-height: 1.14; letter-spacing: -.04em; }
+      .hero p { font-size: .91rem; line-height: 1.58; }
+      .site-nav {
+        top: 5px;
+        width: 100%;
+        justify-content: flex-start;
+        margin: 0 0 14px;
+        padding: 6px;
+        gap: 4px;
+        border-radius: 16px;
+      }
+      .site-nav a { padding: 10px 13px; font-size: .82rem; }
+      .layout { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .card { margin-top: 13px; padding: 17px; border-radius: 19px; }
+      .layout > .card { margin-top: 0; }
+      .card h2 { margin-bottom: 16px; font-size: 1.13rem; }
+      input, select { font-size: 16px; }
+      .metrics { gap: 9px; }
+      .metric { padding: 13px; border-radius: 14px; }
+      .metric strong { font-size: 1.16rem; }
+      .metric.primary strong { font-size: 1.36rem; }
+      .notice { font-size: .82rem; line-height: 1.55; }
+      .btn { min-height: 48px; font-size: .9rem; }
+    }
+    @media (max-width: 390px) {
+      body { font-size: 14.5px; }
+      main { padding-left: 9px; padding-right: 9px; }
+      .hero { padding: 19px 16px; }
+      .card { padding: 14px; }
+      .site-nav a { padding: 9px 11px; font-size: .76rem; }
+      .metrics { grid-template-columns: minmax(0,1fr); }
+      .metric.wide { grid-column: 1; }
+      .metric strong { font-size: 1.08rem; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      main { padding-top: 10px; padding-bottom: 20px; }
+      .hero { min-height: 0; padding: 16px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+
+    /* Year Flow visual refresh: light, responsive styling only. Calculation logic is unchanged. */
+    :root {
+      color-scheme: light;
+      --bg: #f3f7fa;
+      --panel: #ffffff;
+      --surface: #f7fafc;
+      --line: #dce7ee;
+      --text: #172b3d;
+      --muted: #64788a;
+      --blue: #397ca8;
+      --cyan: #36b9ad;
+      --teal: #159b8d;
+      --teal-dark: #08786f;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+    }
+    html { background: var(--bg); }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(93,190,197,.13), transparent 32%),
+        radial-gradient(ellipse at 100% 12%, rgba(76,151,190,.10), transparent 30%),
+        linear-gradient(180deg, #f8fbfd 0%, #f1f6f9 100%);
+      color: var(--text);
+    }
+    main { padding-top: 24px; }
+    .hero {
+      min-height: 176px;
+      padding: 32px clamp(22px, 3.2vw, 42px);
+      border: 1px solid #d7e8ed;
+      border-radius: 26px;
+      background: linear-gradient(112deg, #ffffff 0%, #eaf7f7 58%, #e3f3f4 100%);
+      box-shadow: 0 14px 36px rgba(35,77,97,.08), inset 0 1px rgba(255,255,255,.9);
+    }
+    .hero::after {
+      border-color: #39a99d25;
+      box-shadow: 0 0 0 34px #39a99d0d, 0 0 0 72px #39a99d08;
+    }
+    .program-label { color: #078b7e; }
+    .hero h1 { color: #142b3c; }
+    .hero p { color: #526b7d; }
+    .card {
+      border: 1px solid #dce7ed;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(155deg, #ffffff 0%, #fbfdfe 100%);
+      box-shadow: 0 10px 28px rgba(34,70,91,.065), inset 0 1px #ffffff;
+    }
+    .card h2 { color: #193348; }
+    label { color: #304b60; }
+    input, select {
+      border: 1px solid #cbdbe5;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: inset 0 1px 2px rgba(25,55,75,.035);
+      color: #183246;
+    }
+    input:hover, select:hover { border-color: #8eb9c3; }
+    input:focus, select:focus {
+      border-color: #21a99b;
+      box-shadow: 0 0 0 3px rgba(33,169,155,.14);
+    }
+    input::placeholder { color: #91a2af; }
+    select option { background: #ffffff; color: #183246; }
+    .hint, .muted, .foot { color: #6c8090; }
+    .metric {
+      border: 1px solid #dce8ed;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #f9fcfd, #f1f7f9);
+    }
+    .metric span { color: #61788a; }
+    .metric strong { color: #183246; }
+    .metric.primary {
+      border-color: #a9dcd5;
+      background: linear-gradient(135deg, #e9f8f4, #e4f4f4);
+    }
+    .metric.primary strong { color: #087f73; }
+    .note {
+      border-color: #dce7ed;
+      background: #f5f9fb;
+      color: #526b7d;
+    }
+    .notice {
+      border-color: #ead8b5;
+      background: #fff9ed;
+      color: #705a32;
+    }
+    .notice strong { color: #9a7024; }
+    .btn {
+      border: 1px solid #0e8f83;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #16a596, #087c73);
+      box-shadow: 0 7px 16px rgba(8,124,115,.17), inset 0 1px rgba(255,255,255,.24);
+      color: #ffffff;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.04); box-shadow: 0 9px 20px rgba(8,124,115,.22); }
+    .copy-feedback { color: #087f73; }
+    html[data-theme="dark"] .copy-feedback { color: #83dfd0; }
+    .tablewrap { border-color: #d6e3e9; background: #ffffff; }
+    table { background: #ffffff; }
+    th, td { border-bottom-color: #e5edf1; }
+    th { background: #eff5f7; color: #496477; }
+    td { color: #304b60; }
+    tbody tr:hover { background: #f2f9f8; }
+    .active-row { background: #e5f5f2; color: #087f73; }
+    .active-row td { color: #087f73; }
+    ol { color: #405b6e; }
+    .foot { color: #718493; }
+    @media (min-width: 761px) {
+      .layout { gap: 20px; }
+      .card { padding: clamp(20px, 2vw, 28px); }
+    }
+    @media (max-width: 760px) {
+      main { padding: 12px 12px 34px; }
+      .hero { padding: 23px 20px; border-radius: 21px; }
+      .card { padding: 17px; border-radius: 18px; }
+      .layout { gap: 12px; }
+      .metric { min-width: 0; }
+      .metric strong { overflow-wrap: anywhere; }
+      .tablewrap { border-radius: 13px; }
+      table { min-width: 650px; }
+      .btn { min-height: 48px; }
+    }
+    @media (max-width: 390px) {
+      main { padding-left: 9px; padding-right: 9px; }
+      .hero { padding: 19px 16px; }
+      .card { padding: 14px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric.wide { grid-column: 1 / -1; }
+      .metric { padding: 11px; }
+      .metric span { font-size: .73rem; }
+      .metric strong { font-size: 1rem; }
+      .metric.primary strong { font-size: 1.2rem; }
+      table { min-width: 620px; }
+    }
+    /* Tariff table: preserve the original five-column structure on every device. */
+    .tariff-card { margin-top: 18px; }
+    .tariff-card h2 { margin-bottom: 16px; }
+    .tablewrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid #d6e3e9;
+      border-radius: 15px;
+      background: #fff;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    table {
+      width: 100%;
+      min-width: 760px;
+      table-layout: auto;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #e5edf1;
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    th {
+      background: #eff6f7;
+      color: #36566a;
+      font-size: .78rem;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+    td {
+      color: #304b60;
+      font-size: .9rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f4faf9; }
+    .active-row { background: #e8f7f3; font-weight: 750; box-shadow: inset 3px 0 #159b8d; }
+    .active-row td { color: #087f73; }
+    @media (max-width: 760px) {
+      .tariff-card { padding: 16px; }
+      .tablewrap { border-radius: 12px; }
+      table { min-width: 760px; }
+      th, td { padding: 11px 12px; }
+    }
+    @media (max-width: 390px) {
+      .tariff-card { padding: 14px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      /* Keep the selected light theme regardless of the device appearance setting. */
+      :root { color-scheme: light; }
+    }
+  
+
+/* VIP-specific components use the same Year Flow visual tokens */
+.tariff {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 0 17px;
+  padding: 15px;
+  border: 1px solid #a9dcd5;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #e9f8f4, #e4f4f4);
+}
+.tariff span { color: #61788a; font-size: .84rem; }
+.tariff strong {
+  color: #087f73;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.notice {
+  margin: 17px 0;
+  padding: 15px 17px;
+  border: 1px solid #ead8b5;
+  border-radius: 15px;
+  background: #fff9ed;
+  color: #705a32;
+  font-size: .9rem;
+  line-height: 1.58;
+}
+.notice strong { color: #9a7024; }
+.notice p { margin: 8px 0 0; }
+.foot { color: #718493; }
+
+/* The tariff table follows Year Flow's light table treatment */
+.usage-guide { margin-top: 18px; }
+.usage-guide h2 { margin-bottom: 14px; }
+.usage-steps { margin: 0; padding-left: 1.35rem; display: grid; gap: 10px; line-height: 1.55; }
+.usage-steps li { padding-left: 3px; }
+.usage-steps strong { font-weight: 750; }
+.usage-note { margin-top: 14px; line-height: 1.55; }
+.tariff-reference { margin-top: 18px; }
+.tariff-reference h2 { margin-bottom: 16px; }
+.tariff-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #d6e3e9;
+  border-radius: 15px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.vip-tariff-table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+  background: #fff;
+}
+.vip-tariff-table th, .vip-tariff-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #e5edf1;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.vip-tariff-table th {
+  background: #eff5f7;
+  color: #496477;
+  font-size: .82rem;
+  font-weight: 750;
+}
+.vip-tariff-table td {
+  color: #304b60;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+/* Match Year Flow: align the second column from its left edge on every screen. */
+.vip-tariff-table th:last-child,
+.vip-tariff-table td:last-child { text-align: left; }
+.vip-tariff-table tbody tr:last-child td { border-bottom: 0; }
+.vip-tariff-table tbody tr:hover { background: #f2f9f8; }
+.vip-tariff-table tbody tr.selected-nominal {
+  background: #e5f5f2;
+  font-weight: 750;
+  box-shadow: inset 3px 0 #159b8d;
+}
+.vip-tariff-table tbody tr.selected-nominal td { color: #087f73; }
+.tariff-warning {
+  margin-top: 16px;
+  padding: 17px 19px;
+  border: 1px solid #ead8b5;
+  border-radius: 15px;
+  background: #fff9ed;
+  color: #705a32;
+  text-align: center;
+}
+.tariff-warning strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #9a7024;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+.tariff-warning p { margin: 0; line-height: 1.55; }
+@media (max-width: 760px) {
+  .tariff-reference { padding: 16px; }
+  .tariff-table-wrap { border-radius: 13px; }
+  .vip-tariff-table th, .vip-tariff-table td { padding: 11px 12px; }
+  .notice { padding: 14px; }
+}
+@media (max-width: 390px) {
+  .tariff-reference { padding: 14px; }
+  .tariff strong { font-size: 1.35rem; }
+  .vip-tariff-table { min-width: 320px; }
+  .vip-tariff-table th, .vip-tariff-table td { padding: 10px 11px; font-size: .86rem; }
+  .tariff-warning { padding: 14px 12px; }
+}
+
+
+/* Theme switch */
+.hero { padding-right: 190px; }
+.theme-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #cbdde4;
+  border-radius: 999px;
+  background: rgba(255,255,255,.82);
+  color: #24485b;
+  box-shadow: 0 4px 14px rgba(34,70,91,.08);
+  font: 700 .82rem/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.theme-toggle:hover { transform: translateY(-1px); background: #fff; }
+.theme-icon { font-size: 1.08rem; line-height: 1; }
+.theme-toggle:focus-visible { outline: 3px solid #39b8aa; outline-offset: 3px; }
+
+html[data-theme="dark"] { color-scheme: dark; background: #0a111b; }
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(39,105,132,.18), transparent 32%),
+    radial-gradient(ellipse at 100% 12%, rgba(23,125,111,.12), transparent 30%),
+    linear-gradient(180deg, #0b1420 0%, #09111b 100%);
+  color: #e6eef6;
+}
+html[data-theme="dark"] .hero {
+  border-color: #294354;
+  background: linear-gradient(112deg, #142a3b 0%, #132c35 58%, #173a3a 100%);
+  box-shadow: 0 16px 40px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .program-label { color: #75d8c8; }
+html[data-theme="dark"] .hero h1 { color: #f0f6fb; }
+html[data-theme="dark"] .hero p { color: #b8cbd8; }
+html[data-theme="dark"] .card {
+  border-color: #293d50;
+  background: linear-gradient(155deg, #142131 0%, #101b29 100%);
+  box-shadow: 0 14px 34px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.025);
+}
+html[data-theme="dark"] .card h2 { color: #e9f2f8; }
+html[data-theme="dark"] label { color: #cbd9e5; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select {
+  border-color: #3a5064;
+  background: #0c1724;
+  color: #edf5fa;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] input:hover,
+html[data-theme="dark"] select:hover { border-color: #648b9b; }
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus {
+  border-color: #56c9b8;
+  box-shadow: 0 0 0 3px rgba(86,201,184,.16);
+}
+html[data-theme="dark"] input::placeholder { color: #8297a8; }
+html[data-theme="dark"] select option { background: #142131; color: #edf5fa; }
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .foot { color: #9aafbf; }
+html[data-theme="dark"] .metric {
+  border-color: #30485b;
+  background: linear-gradient(145deg, #17293a, #112131);
+}
+html[data-theme="dark"] .metric span { color: #afc2d0; }
+html[data-theme="dark"] .metric strong { color: #eff6fa; }
+html[data-theme="dark"] .metric.primary {
+  border-color: #287d75;
+  background: linear-gradient(135deg, #173c46, #12343a);
+}
+html[data-theme="dark"] .metric.primary strong { color: #8be3d3; }
+html[data-theme="dark"] .note {
+  border-color: #304658;
+  background: #142333;
+  color: #bfd0dc;
+}
+html[data-theme="dark"] .notice {
+  border-color: #75613d;
+  background: #30291e;
+  color: #e4d5b5;
+}
+html[data-theme="dark"] .notice strong { color: #f0c875; }
+html[data-theme="dark"] .btn {
+  border-color: #258f83;
+  background: linear-gradient(135deg, #168f88, #176d78 60%, #225a79);
+  box-shadow: 0 8px 20px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.12);
+}
+html[data-theme="dark"] .copy-feedback { color: #83dfd0; }
+html[data-theme="dark"] .tablewrap,
+html[data-theme="dark"] .tariff-table-wrap { border-color: #344b5e; }
+html[data-theme="dark"] table,
+html[data-theme="dark"] .vip-tariff-table { background: #101d2b; }
+html[data-theme="dark"] th,
+html[data-theme="dark"] .vip-tariff-table th {
+  border-color: #30465a;
+  background: #1b3042;
+  color: #bed0de;
+}
+html[data-theme="dark"] td,
+html[data-theme="dark"] .vip-tariff-table td {
+  border-color: #263c4f;
+  color: #d7e3ec;
+}
+html[data-theme="dark"] tbody tr:hover { background: #1b3042; }
+html[data-theme="dark"] .active-row { background: #1c3a4b; color: #b9e4dc; }
+html[data-theme="dark"] .active-row td { color: #b9e4dc; }
+html[data-theme="dark"] .vip-tariff-table tbody tr.selected-nominal {
+  background: #173d3d;
+  box-shadow: inset 3px 0 #4bc4b2;
+}
+html[data-theme="dark"] .vip-tariff-table tbody tr.selected-nominal td { color: #8de1d2; }
+/* Usage guide colors match the Year Flow section in dark mode */
+html[data-theme="dark"] .usage-guide .usage-steps { color: #b9cbd8; }
+html[data-theme="dark"] .usage-guide .usage-steps strong { color: #e9f2f8; }
+html[data-theme="dark"] .usage-guide .usage-note {
+  border: 1px solid #304658;
+  border-radius: 14px;
+  background: #142333;
+  color: #bfd0dc;
+  padding: 13px 14px;
+}
+html[data-theme="dark"] .usage-guide .usage-note strong { color: #e9f2f8; }
+html[data-theme="dark"] .tariff {
+  border-color: #286a67;
+  background: linear-gradient(135deg, #173b3b, #16313a);
+}
+html[data-theme="dark"] .tariff span { color: #b1c9d0; }
+html[data-theme="dark"] .tariff strong { color: #8be3d3; }
+html[data-theme="dark"] .tariff-warning {
+  border-color: #795d3b;
+  background: #30271d;
+  color: #e6d4b3;
+}
+html[data-theme="dark"] .tariff-warning strong { color: #f0c875; }
+html[data-theme="dark"] .theme-toggle {
+  border-color: #40586a;
+  background: #172838;
+  color: #e6f1f6;
+  box-shadow: 0 4px 14px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .theme-toggle:hover { background: #20384a; }
+@media (max-width: 760px) {
+  .hero { padding-right: 20px; padding-top: 70px; }
+  .theme-toggle { top: 14px; right: 14px; min-height: 38px; padding: 8px 12px; }
+}
+@media (max-width: 390px) {
+  .hero { padding-top: 66px; }
+  .theme-toggle { font-size: .76rem; }
+}
+
+
+/* VIP hero typography aligned with Year Flow */
+.hero .program-label {
+  color: #078b7e;
+  font-size: .68em;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1.35;
+}
+.hero h1 {
+  color: #142b3c;
+  font-size: clamp(2rem, 3.3vw, 2.85rem);
+  font-weight: 820;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.hero p {
+  color: #526b7d;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+html[data-theme="dark"] .hero .program-label { color: #75d8c8; }
+html[data-theme="dark"] .hero h1 { color: #f0f6fb; }
+html[data-theme="dark"] .hero p { color: #b8cbd8; }
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(1.8rem, 7.2vw, 2.25rem);
+    line-height: 1.14;
+    letter-spacing: -.04em;
+  }
+  .hero p { font-size: .91rem; line-height: 1.58; }
+}
+
+
+/* Unified typography: matched to Year Flow master */
+:root { --font-ui: Inter, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif; }
+html, body { font-family: var(--font-ui); }
+body { font-size: 14.5px; color: var(--text); }
+h1, .hero h1 { font-size: clamp(2rem, 3.3vw, 2.85rem); line-height: 1.14; letter-spacing: -.04em; color: var(--text); }
+.hero p, .subtitle, .description { font-size: .91rem; line-height: 1.58; color: var(--muted); }
+h2, .card h2, .section-title { font-size: 1.13rem; line-height: 1.3; color: var(--text); }
+label, .field-label, .metric span, .hint, .muted, small { color: var(--muted); }
+.metric strong { font-size: 1.16rem; color: var(--text); }
+.metric.primary strong { font-size: 1.36rem; }
+.notice, .info, .warning, .copy-feedback { font-size: .82rem; line-height: 1.55; }
+button, .btn { font-family: inherit; font-size: .9rem; }
+input, select, textarea { font-family: inherit; font-size: 16px; color: var(--text); }
+table { font-size: .86rem; color: var(--text); }
+@media (max-width: 600px) { body { font-size: 14.5px; } .metric strong { font-size: 1.08rem; } .metric span { font-size: .73rem; } .metric.primary strong { font-size: 1.2rem; } .site-nav a, .theme-toggle { font-size: .76rem; } }
+
+
+
+</style>
+<style id="cashflow-unified-instructions-typography">
+.usage-guide h2 { font-size:18px !important; }
+.usage-guide .usage-steps, .usage-guide .usage-steps li,
+.usage-guide .usage-steps li strong { font-size:15px !important; line-height:1.55 !important; }
+.usage-guide .usage-note { font-size:14px !important; line-height:1.55 !important; }
+</style>
+<style id="cashflow-unified-instruction-spacing">
+.usage-guide h2 { margin-bottom: 20px !important; }
+.usage-guide .usage-steps { display: grid !important; gap: 18px !important; margin-top: 0 !important; margin-bottom: 0 !important; line-height: 1.55 !important; }
+.usage-guide .usage-steps li { margin: 0 !important; padding: 0 !important; line-height: 1.55 !important; }
+.usage-guide .usage-note { margin-top: 20px !important; }
+</style>
+<style id="year-flow-exact-vip-table-highlight-colors">
+/* Selected VIP tariff row uses the exact Year Flow palette */
+.vip-tariff-table tbody tr.selected-nominal {
+  background: #e8f7f3 !important;
+  color: inherit !important;
+  font-weight: 750 !important;
+  box-shadow: inset 3px 0 #159b8d !important;
+}
+.vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] .vip-tariff-table tbody tr.selected-nominal {
+  background: #1c3a4b !important;
+  box-shadow: inset 3px 0 #4bc4b2 !important;
+}
+html[data-theme="dark"] .vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #b9e4dc !important;
+}
+</style>
+<style id="vip-usage-bold-light-color-match-year-flow">
+/* Светлая тема: жирный текст инструкции совпадает с Year Flow */
+html:not([data-theme="dark"]) .usage-guide .usage-steps strong,
+html:not([data-theme="dark"]) .usage-guide .usage-note strong {
+  color: #203b50 !important;
+  font-weight: 750 !important;
+}
+</style><style id="ff-sff-reference-specific">
+/* Additional controls unique to the FF/SFF simulator, styled within the VIP design system. */
+.hero-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;position:relative;z-index:1}
+.brand-mark{font-size:.72rem;font-weight:850;letter-spacing:.16em;color:#8fe2d2}
+.brand-mark i{font-style:normal;color:#c1cfe1;font-weight:650}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px;border:1px solid rgba(112,224,209,.32);border-radius:999px;background:rgba(8,20,32,.55);color:#dce9f2;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.ratebox{margin:0 0 16px;padding:14px 16px;border:1px solid #30445d;border-radius:15px;background:linear-gradient(145deg,#101e30,#0b1523);color:var(--text)}
+.ratebox strong{display:block;margin-top:4px;color:#8ce8d7;font-size:1.2rem;font-weight:820;font-variant-numeric:tabular-nums}
+.tariff{margin:0 0 13px;padding:16px;border:1px solid #39766f;border-radius:16px;background:linear-gradient(135deg,#17364a,#102c35)}
+.tariff span{display:block;color:#b8cbd8;font-size:.82rem;font-weight:650}
+.tariff strong{display:block;margin-top:3px;color:#8ce8d7;font-size:2rem;font-weight:820;font-variant-numeric:tabular-nums}
+.wallet-type-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 16px;padding:6px;border:1px solid #30445d;border-radius:16px;background:#0b1523}
+.wallet-type-option{min-width:0;min-height:44px;padding:10px;border:1px solid #30445d;border-radius:12px;background:#111a28;color:#dce7f6;font:inherit;font-weight:720;cursor:pointer}
+.wallet-type-option.active{border-color:#39766f;background:linear-gradient(135deg,#168f88,#176d78);color:#fff;box-shadow:0 5px 14px #0003}
+.cascade-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cascade-actions .btn{flex:1 1 180px;width:auto}
+@media(max-width:760px){.hero-tools{align-items:flex-start}.theme-toggle{min-height:40px;padding:8px 11px}.brand-mark{font-size:.65rem}.cascade-actions{display:grid;grid-template-columns:1fr}.cascade-actions .btn{width:100%}}
+/* Light theme: preserve the exact reference palette while keeping FF/SFF-only fields readable. */
+html:not([data-theme="dark"]) .theme-toggle{border-color:#cbd8e5;background:#fff;color:#29445a}
+html:not([data-theme="dark"]) .platform-select,html:not([data-theme="dark"]) .platform{border-color:#cbd8e5;background:linear-gradient(180deg,#fff,#f7f9fc);color:#17283b}
+html:not([data-theme="dark"]) .ratebox{border-color:#dce4ee;background:linear-gradient(145deg,#fff,#f7f9fc);color:#20364a}
+html:not([data-theme="dark"]) .ratebox strong{color:#168f88}
+html:not([data-theme="dark"]) .tariff{border-color:#b8dcd5;background:linear-gradient(135deg,#edf8f5,#e5f2f1)}
+html:not([data-theme="dark"]) .tariff span{color:#496b70}
+html:not([data-theme="dark"]) .tariff strong{color:#167c76}
+html:not([data-theme="dark"]) .wallet-type-switch{border-color:#dce4ee;background:#f2f6fa}
+html:not([data-theme="dark"]) .wallet-type-option{border-color:#dce4ee;background:#fff;color:#29445a}
+html:not([data-theme="dark"]) .wallet-type-option.active{border-color:#168f88;background:linear-gradient(135deg,#168f88,#176d78);color:#fff}
+
+/* Header structure aligned with Year Flow: theme control in the upper-right,
+   program label directly above the title, with no extra brand row. */
+.hero { position: relative; padding-right: 190px; padding-top: 32px; }
+.hero .theme-toggle { position: absolute; top: 20px; right: 22px; }
+.hero .program-label { display:block; margin-bottom:.55em; font-size:.68em; font-weight:800; letter-spacing:.16em; line-height:1.35; }
+@media (max-width:760px) {
+  .hero { padding-right:20px; padding-top:70px; }
+  .hero .theme-toggle { top:14px; right:14px; min-height:38px; padding:8px 12px; }
+}
+@media (max-width:390px) { .hero { padding-top:66px; } .hero .theme-toggle { font-size:.76rem; } }
+</style>
+<style id="cashflow-shared-design-standard">
+
+/* CASHFLOW SHARED DESIGN STANDARD v1 — visual-only layer; calculations and behavior remain page-specific */
+:root{
+  color-scheme:light;
+  --cf-bg:#f3f7fa; --cf-panel:#ffffff; --cf-surface:#f3f7fa; --cf-line:#d6e3e9;
+  --cf-text:#20384b; --cf-muted:#718493; --cf-label:#405b6e;
+  --cf-teal:#087f73; --cf-teal-2:#168f88; --cf-blue:#397ca8;
+  --cf-radius-xl:26px; --cf-radius-lg:19px; --cf-radius-md:14px;
+  --font-ui:Inter,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;
+}
+html,body{font-family:var(--font-ui)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-size:15px!important;line-height:1.58!important;letter-spacing:.005em!important;background:var(--cf-bg)!important;color:var(--cf-text)!important}
+main{width:min(100%,1280px)!important;max-width:1280px!important;margin-inline:auto!important;padding:24px clamp(12px,2.2vw,30px) 54px!important}
+.hero{border:1px solid var(--cf-line)!important;border-radius:var(--cf-radius-xl)!important;background:linear-gradient(112deg,#f7fbfd 0%,#edf5f7 58%,#e9f5f2 100%)!important;box-shadow:0 18px 48px rgba(39,75,96,.10)!important;padding:clamp(22px,3vw,34px)!important}
+.hero h1,h1,.hero h1{font-family:var(--font-ui)!important;font-size:clamp(2rem,3.3vw,2.85rem)!important;line-height:1.14!important;letter-spacing:-.04em!important;font-weight:820!important;color:#172d40!important}
+.hero p,.subtitle,.description{font-size:.95rem!important;line-height:1.6!important;color:#607789!important}
+.eyebrow,.program-label{color:var(--cf-teal)!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.15em!important;line-height:1.35!important}
+.layout{gap:16px!important}
+.card{border:1px solid var(--cf-line)!important;border-radius:var(--cf-radius-xl)!important;background:linear-gradient(155deg,#fff 0%,#f8fbfd 100%)!important;box-shadow:0 12px 34px rgba(39,75,96,.08)!important;padding:22px!important}
+.card h2,.section-title,h2{font-size:1.18rem!important;line-height:1.3!important;font-weight:780!important;color:var(--cf-text)!important;letter-spacing:-.018em!important}
+label,.field-label{font-size:.93rem!important;line-height:1.4!important;font-weight:700!important;color:var(--cf-label)!important}
+.hint,.muted,.foot,.description small{font-size:.84rem!important;line-height:1.55!important;color:var(--cf-muted)!important}
+input,select,textarea{font-family:var(--font-ui)!important;font-size:16px!important;line-height:1.4!important;min-height:48px!important;border:1px solid #cbd9e0!important;border-radius:13px!important;background:#fff!important;color:#263e50!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#168f88!important;box-shadow:0 0 0 3px rgba(22,143,136,.14)!important}
+input::placeholder,textarea::placeholder{color:#8a9aa5!important}
+.metric,.ratebox,.result-card,.stat-card{border:1px solid var(--cf-line)!important;border-radius:16px!important;background:#f3f7fa!important}
+.metric span,.tariff span,.metric-label{font-size:.82rem!important;line-height:1.4!important;font-weight:650!important;color:var(--cf-muted)!important}
+.metric strong,.result-value{font-size:1.2rem!important;font-weight:800!important;line-height:1.25!important;color:var(--cf-text)!important;font-variant-numeric:tabular-nums}
+.metric.primary,.primary-metric{border-color:#a8d8d0!important;background:#e5f5f1!important}
+.metric.primary strong,.primary-metric .result-value,.ratebox strong,.tariff strong{color:var(--cf-teal)!important}
+.note,.usage-note,.usage-card .usage-note,.notice,.info,.warning{border-radius:14px!important;font-size:.86rem!important;line-height:1.55!important}
+.btn,button.btn,.copy-btn,.copy-button{min-height:48px!important;border:1px solid #168f88!important;border-radius:14px!important;background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79)!important;color:#fff!important;font-family:var(--font-ui)!important;font-size:.9rem!important;font-weight:780!important;letter-spacing:.005em!important;box-shadow:0 8px 20px rgba(22,100,112,.16)!important;transition:filter .16s ease,transform .16s ease,box-shadow .16s ease!important}
+.btn:hover:not(:disabled),button.btn:hover:not(:disabled),.copy-btn:hover:not(:disabled),.copy-button:hover:not(:disabled){filter:brightness(1.06)!important;transform:translateY(-1px)}
+.btn:active:not(:disabled),button.btn:active:not(:disabled),.copy-btn:active:not(:disabled),.copy-button:active:not(:disabled){transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,.copy-btn:focus-visible,.copy-button:focus-visible{outline:3px solid rgba(22,143,136,.25)!important;outline-offset:2px!important}
+.copy-feedback{min-height:1.35em!important;font-size:.82rem!important;line-height:1.4!important;color:#087f73!important}
+.tablewrap,.table-wrap,.tariff-table-wrap,.tiers-wrap{border:1px solid var(--cf-line)!important;border-radius:15px!important;overflow:auto!important;background:#fff!important;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse!important;background:#fff!important;color:#304b60!important;font-size:.88rem!important}
+th,td{padding:11px 13px!important;border-bottom:1px solid #e5edf1!important;text-align:left!important}
+th{background:#eff5f7!important;color:#496477!important;font-size:.8rem!important;font-weight:750!important;line-height:1.35!important}
+td{color:#304b60!important;font-size:.88rem!important;line-height:1.45!important;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#f2f8f8!important}
+.active-row,.selected-nominal{background:#e5f5f1!important;color:#087f73!important;font-weight:750!important}
+.active-row td,.selected-nominal td{color:#087f73!important}
+.usage-card ol,.usage-guide .usage-steps{font-size:.91rem!important;line-height:1.58!important;color:#405b6e!important}
+.usage-card ol strong,.usage-guide .usage-steps strong,.usage-note strong{color:#087f73!important;font-weight:780!important}
+.theme-toggle{font-family:var(--font-ui)!important;font-size:.82rem!important;font-weight:720!important;border-radius:999px!important}
+/* Shared dark theme */
+html[data-theme="dark"]{color-scheme:dark!important;background:#0a111b!important}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 12% -8%,rgba(48,104,151,.25),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(36,112,105,.14),transparent 30%),linear-gradient(180deg,#080f1b 0%,#070c15 55%,#0a1220 100%)!important;color:#edf4ff!important}
+html[data-theme="dark"] .hero{border-color:rgba(117,164,207,.28)!important;background:linear-gradient(112deg,#142b43,#111a2b 70%,#173338)!important;box-shadow:0 20px 55px rgba(0,0,0,.28)!important}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] h1,html[data-theme="dark"] .card h2,html[data-theme="dark"] h2{color:#edf4ff!important}
+html[data-theme="dark"] .hero p{color:#b8cbd8!important}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .program-label{color:#75d8c8!important}
+html[data-theme="dark"] .card{border-color:#293d50!important;background:linear-gradient(155deg,#142131 0%,#101b29 100%)!important;box-shadow:0 14px 34px rgba(0,0,0,.24)!important}
+html[data-theme="dark"] label,html[data-theme="dark"] .field-label{color:#cbd9e5!important}
+html[data-theme="dark"] .hint,html[data-theme="dark"] .muted,html[data-theme="dark"] .foot{color:#9aafbf!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{border-color:#3a5064!important;background:#0c1724!important;color:#edf5fa!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8297a8!important}
+html[data-theme="dark"] .metric,html[data-theme="dark"] .ratebox,html[data-theme="dark"] .result-card,html[data-theme="dark"] .stat-card{border-color:#30485b!important;background:linear-gradient(145deg,#17293a,#112131)!important}
+html[data-theme="dark"] .metric span,html[data-theme="dark"] .tariff span,html[data-theme="dark"] .metric-label{color:#afc2d0!important}
+html[data-theme="dark"] .metric strong,html[data-theme="dark"] .result-value{color:#eff6fa!important}
+html[data-theme="dark"] .metric.primary,html[data-theme="dark"] .primary-metric{border-color:#287d75!important;background:linear-gradient(135deg,#173c46,#12343a)!important}
+html[data-theme="dark"] .metric.primary strong,html[data-theme="dark"] .primary-metric .result-value,html[data-theme="dark"] .ratebox strong,html[data-theme="dark"] .tariff strong{color:#8be3d3!important}
+html[data-theme="dark"] .note,html[data-theme="dark"] .usage-note,html[data-theme="dark"] .usage-card .usage-note{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme="dark"] .usage-card ol,html[data-theme="dark"] .usage-guide .usage-steps{color:#b9cbd8!important}
+html[data-theme="dark"] .usage-card ol strong,html[data-theme="dark"] .usage-guide .usage-steps strong,html[data-theme="dark"] .usage-note strong{color:#e9f2f8!important}
+html[data-theme="dark"] .tablewrap,html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .tariff-table-wrap,html[data-theme="dark"] .tiers-wrap{border-color:#344b5e!important;background:#101d2b!important}
+html[data-theme="dark"] table{background:#101d2b!important;color:#d7e3ec!important}
+html[data-theme="dark"] th{border-color:#30465a!important;background:#1b3042!important;color:#bed0de!important}
+html[data-theme="dark"] td{border-color:#263c4f!important;color:#d7e3ec!important}
+html[data-theme="dark"] tbody tr:hover{background:#1b3042!important}
+html[data-theme="dark"] .active-row,html[data-theme="dark"] .selected-nominal{background:#1c3a4b!important;color:#b9e4dc!important}
+html[data-theme="dark"] .active-row td,html[data-theme="dark"] .selected-nominal td{color:#b9e4dc!important}
+html[data-theme="dark"] .btn,html[data-theme="dark"] button.btn,html[data-theme="dark"] .copy-btn,html[data-theme="dark"] .copy-button{border-color:#258f83!important;background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79)!important;color:#fff!important}
+html[data-theme="dark"] .copy-feedback{color:#83dfd0!important}
+@media(max-width:760px){body{font-size:14.5px!important}main{padding:14px 12px 34px!important}.hero{padding:21px 19px!important;border-radius:21px!important}.hero h1,h1,.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important}.card{padding:17px!important;border-radius:19px!important}.card h2,h2{font-size:1.12rem!important}.metric{padding:13px!important}.metric strong{font-size:1.12rem!important}button.btn,.btn,.copy-btn,.copy-button{min-height:46px!important;font-size:.88rem!important}th,td{padding:10px 11px!important}}
+@media(max-width:390px){main{padding-left:10px!important;padding-right:10px!important}.hero{padding:17px!important}.card{padding:14px!important}.metric strong{font-size:1.05rem!important}}
+
+</style>
+<style id="ff-sff-tariff-table-unified">
+/* FF/SFF tariff table — same presentation and spacing as the other CashFlow pages */
+#tariffTable.tariff-reference { margin-top: 18px !important; }
+#tariffTable.tariff-reference h2 { margin-bottom: 16px !important; }
+#tariffTable .tariff-table-wrap { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; border:1px solid #d6e3e9; border-radius:15px; background:#fff; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+#tariffTable .vip-tariff-table { width:100%; min-width:360px; border-collapse:collapse; background:#fff; }
+#tariffTable .vip-tariff-table th, #tariffTable .vip-tariff-table td { padding:13px 14px; border-bottom:1px solid #e5edf1; text-align:left; vertical-align:middle; white-space:nowrap; }
+#tariffTable .vip-tariff-table th { background:#eff5f7; color:#496477; font-size:.82rem; font-weight:750; }
+#tariffTable .vip-tariff-table td { color:#304b60; font-size:.92rem; font-variant-numeric:tabular-nums; }
+#tariffTable .vip-tariff-table th:last-child, #tariffTable .vip-tariff-table td:last-child { text-align:right; }
+#tariffTable .vip-tariff-table tbody tr:last-child td { border-bottom:0; }
+#tariffTable .vip-tariff-table tbody tr:hover { background:#f2f9f8; }
+#tariffTable .vip-tariff-table tbody tr.active-row { background:#e5f5f2 !important; font-weight:750; box-shadow:inset 3px 0 #159b8d; }
+#tariffTable .vip-tariff-table tbody tr.active-row td { color:#087f73 !important; }
+html[data-theme="dark"] #tariffTable .tariff-table-wrap { border-color:#344b5e; background:#101d2b; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table, html[data-theme="dark"] #tariffTable .vip-tariff-table td { background:#101d2b; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table th { background:#1b3042; color:#bed0de; border-color:#30465a; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table td { color:#d7e3ec; border-color:#263c4f; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr:hover { background:#1b3042; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.active-row { background:#1c3a4b !important; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.active-row td { color:#b9e4dc !important; }
+@media(max-width:760px) { #tariffTable.tariff-reference{padding:16px!important} #tariffTable .tariff-table-wrap{border-radius:13px} #tariffTable .vip-tariff-table th,#tariffTable .vip-tariff-table td{padding:11px 12px} }
+@media(max-width:390px) { #tariffTable.tariff-reference{padding:14px!important} #tariffTable .vip-tariff-table{min-width:320px} #tariffTable .vip-tariff-table th,#tariffTable .vip-tariff-table td{padding:10px 11px;font-size:.86rem} }
+</style>
+<style id="ff-sff-unified-table-highlights">
+/* Единое выделение выбранной тарифной строки — как на остальных страницах CashFlow */
+#tariffTable .vip-tariff-table tbody tr.selected-nominal {
+  background: #e5f5f2 !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+  box-shadow: inset 3px 0 #159b8d !important;
+}
+#tariffTable .vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+}
+#tariffTable .vip-tariff-table tbody tr:not(.selected-nominal) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#tariffTable .vip-tariff-table tbody tr:not(.selected-nominal) td {
+  color: #304b60 !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal {
+  background: #173d3d !important;
+  box-shadow: inset 3px 0 #4bc4b2 !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal td {
+  color: #8de1d2 !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr:not(.selected-nominal) td {
+  color: #d7e3ec !important;
+}
+</style>
+<style id="cashflow-ecr-rate-lock">
+/* Курс ERUB задаётся логикой калькулятора; поле доступно только для чтения */
+#rate[readonly] { cursor: default; }
+#rate[readonly]:focus { outline-offset: 2px; }
+</style>
+<style id="cashflow-unified-all-table-row-highlight">
+/* Единый стиль выделения активной/выбранной строки во всех таблицах CashFlow */
+table tbody tr.active-row,
+table tbody tr.selected-nominal,
+table tbody tr.highlight-row,
+table tbody tr.is-selected {
+  background: #e8f7f3 !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+  box-shadow: inset 3px 0 #159b8d !important;
+}
+table tbody tr.active-row td,
+table tbody tr.selected-nominal td,
+table tbody tr.highlight-row td,
+table tbody tr.is-selected td {
+  background: transparent !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] table tbody tr.active-row,
+html[data-theme="dark"] table tbody tr.selected-nominal,
+html[data-theme="dark"] table tbody tr.highlight-row,
+html[data-theme="dark"] table tbody tr.is-selected {
+  background: #1c3a4b !important;
+  color: #b9e4dc !important;
+  box-shadow: inset 3px 0 #4bc4b2 !important;
+}
+html[data-theme="dark"] table tbody tr.active-row td,
+html[data-theme="dark"] table tbody tr.selected-nominal td,
+html[data-theme="dark"] table tbody tr.highlight-row td,
+html[data-theme="dark"] table tbody tr.is-selected td {
+  background: transparent !important;
+  color: #b9e4dc !important;
+}
+</style>
+<style id="cashflow-ff-sff-final-visual-unification">
+/* Final shared visual layer: light/dark themes, typography, header and tariff table.
+   CSS only — calculator logic and tariff data are not changed. */
+:root {
+  color-scheme: light;
+  --cf-bg: #f3f7fa;
+  --cf-text: #20384b;
+  --cf-muted: #718493;
+  --cf-label: #405b6e;
+  --cf-line: #d6e3e9;
+  --cf-teal: #087f73;
+  --cf-teal-bright: #168f88;
+  --cf-card: #ffffff;
+  --cf-soft: #f3f7fa;
+  --cf-table-head: #eff6f7;
+  --cf-table-text: #304b60;
+  --cf-font: Inter, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html, body {
+  font-family: var(--cf-font) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html { background: var(--cf-bg); }
+body {
+  min-width: 0;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  letter-spacing: .005em !important;
+  color: var(--cf-text) !important;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(93,190,197,.13), transparent 32%),
+    radial-gradient(ellipse at 100% 12%, rgba(76,151,190,.10), transparent 30%),
+    linear-gradient(180deg, #f8fbfd 0%, #f1f6f9 100%) !important;
+}
+main {
+  width: min(100%, 1280px) !important;
+  max-width: 1280px !important;
+  margin-inline: auto !important;
+  padding: 24px clamp(12px, 2.2vw, 30px) 54px !important;
+}
+
+/* Header — same hierarchy, spacing and visual weight across FF/SFF pages. */
+.hero {
+  position: relative !important;
+  isolation: isolate;
+  min-height: 176px;
+  margin-bottom: 18px !important;
+  padding: 32px 190px 32px clamp(22px, 3.2vw, 42px) !important;
+  overflow: hidden;
+  border: 1px solid #d7e8ed !important;
+  border-radius: 26px !important;
+  background: linear-gradient(112deg, #ffffff 0%, #eaf7f7 58%, #e3f3f4 100%) !important;
+  box-shadow: 0 14px 36px rgba(35,77,97,.08), inset 0 1px rgba(255,255,255,.9) !important;
+}
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  top: -170px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border: 1px solid #39a99d25;
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px #39a99d0d, 0 0 0 72px #39a99d08;
+  content: "";
+  pointer-events: none;
+}
+.hero h1 {
+  display: block;
+  max-width: 900px;
+  margin: 0 !important;
+  color: #142b3c !important;
+  font-size: clamp(2rem, 3.3vw, 2.85rem) !important;
+  font-weight: 820 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.12 !important;
+  text-wrap: balance;
+}
+.hero .program-label {
+  display: block !important;
+  margin: 0 0 .55em !important;
+  color: #078b7e !important;
+  font-size: .68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .16em !important;
+  line-height: 1.35 !important;
+}
+.hero p {
+  max-width: 850px;
+  margin: 12px 0 0 !important;
+  color: #526b7d !important;
+  font-size: .95rem !important;
+  line-height: 1.6 !important;
+}
+.theme-toggle {
+  position: absolute !important;
+  z-index: 3;
+  top: 20px !important;
+  right: 22px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px !important;
+  padding: 9px 14px !important;
+  border: 1px solid #cbdde4 !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.88) !important;
+  color: #24485b !important;
+  box-shadow: 0 4px 14px rgba(34,70,91,.08) !important;
+  font: 700 .82rem/1.2 var(--cf-font) !important;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: #fff !important; transform: translateY(-1px); }
+.theme-toggle:focus-visible { outline: 3px solid #39b8aa !important; outline-offset: 3px; }
+.theme-icon { font-size: 1.08rem; line-height: 1; }
+
+/* Shared typography scale. */
+body { font-size: 14.5px !important; }
+h1 { font-family: var(--cf-font) !important; }
+.card h2, h2, .section-title {
+  color: #193348 !important;
+  font-size: 1.18rem !important;
+  font-weight: 780 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.018em !important;
+}
+label, .field-label {
+  color: #304b60 !important;
+  font-size: .93rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+.hint, .muted, .foot, small {
+  color: #6c8090 !important;
+  font-size: .84rem !important;
+  line-height: 1.55 !important;
+}
+input, select, textarea, .platform-select, .platform {
+  font-family: var(--cf-font) !important;
+}
+.metric span, .tariff span, .metric-label {
+  font-size: .8rem !important;
+  line-height: 1.4 !important;
+}
+.metric strong, .result-value {
+  font-size: clamp(1.12rem, 1.55vw, 1.42rem) !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+}
+.metric.primary strong { font-size: clamp(1.2rem, 1.7vw, 1.48rem) !important; }
+.btn, button.btn, .copy-btn, .copy-button {
+  font-family: var(--cf-font) !important;
+  font-size: .9rem !important;
+  font-weight: 780 !important;
+}
+
+/* Two-column tariff table: clear headings, readable values, compact mobile layout. */
+#tariffTable .tariff-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  border: 1px solid #d6e3e9 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  -webkit-overflow-scrolling: touch;
+}
+#tariffTable .vip-tariff-table {
+  width: 100% !important;
+  min-width: 360px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  table-layout: fixed !important;
+  background: #fff !important;
+  font-size: 14px !important;
+}
+#tariffTable .vip-tariff-table th,
+#tariffTable .vip-tariff-table td {
+  padding: 13px 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e5edf1 !important;
+  text-align: left !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+#tariffTable .vip-tariff-table th {
+  background: #eff6f7 !important;
+  color: #36566a !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#tariffTable .vip-tariff-table td {
+  background: #fff !important;
+  color: #304b60 !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  font-variant-numeric: tabular-nums;
+}
+#tariffTable .vip-tariff-table th:first-child,
+#tariffTable .vip-tariff-table td:first-child { width: 58%; }
+#tariffTable .vip-tariff-table th:last-child,
+#tariffTable .vip-tariff-table td:last-child { width: 42%; text-align: left !important; }
+#tariffTable .vip-tariff-table tbody tr:last-child td { border-bottom: 0 !important; }
+#tariffTable .vip-tariff-table tbody tr:hover td { background: #f4faf9 !important; }
+#tariffTable .vip-tariff-table tbody tr.active-row,
+#tariffTable .vip-tariff-table tbody tr.selected-nominal {
+  background: #e8f7f3 !important;
+  box-shadow: inset 3px 0 #159b8d !important;
+}
+#tariffTable .vip-tariff-table tbody tr.active-row td,
+#tariffTable .vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+}
+
+/* Dark theme — matched to the same CashFlow palette, not browser auto-dark mode. */
+html[data-theme="dark"] {
+  color-scheme: dark !important;
+  background: #0a111b !important;
+}
+html[data-theme="dark"] body {
+  color: #edf4ff !important;
+  background:
+    radial-gradient(ellipse at 12% -8%, rgba(48,104,151,.28), transparent 34%),
+    radial-gradient(ellipse at 92% 12%, rgba(36,112,105,.16), transparent 30%),
+    linear-gradient(180deg, #080f1b 0%, #070c15 55%, #0a1220 100%) !important;
+}
+html[data-theme="dark"] .hero {
+  border-color: #263a52 !important;
+  background: linear-gradient(112deg, #111a28 0%, #0b1523 58%, #10212b 100%) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] h2 { color: #edf4ff !important; }
+html[data-theme="dark"] .hero .program-label { color: #75d8c8 !important; }
+html[data-theme="dark"] .hero p { color: #b8cbd8 !important; }
+html[data-theme="dark"] .theme-toggle {
+  border-color: #40586a !important;
+  background: #172838 !important;
+  color: #e6f1f6 !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.22) !important;
+}
+html[data-theme="dark"] .theme-toggle:hover { background: #20384a !important; }
+html[data-theme="dark"] .card {
+  border-color: #263a52 !important;
+  background: linear-gradient(155deg, #111a28 0%, #0b1523 100%) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18) !important;
+}
+html[data-theme="dark"] label,
+html[data-theme="dark"] .field-label { color: #dbe5f6 !important; }
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] small { color: #91a2ba !important; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .platform-select,
+html[data-theme="dark"] .platform {
+  border-color: #263a52 !important;
+  background: #0b1523 !important;
+  color: #edf4ff !important;
+}
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .ratebox,
+html[data-theme="dark"] .result-card,
+html[data-theme="dark"] .stat-card {
+  border-color: #263a52 !important;
+  background: #0b1523 !important;
+}
+html[data-theme="dark"] .metric span,
+html[data-theme="dark"] .tariff span,
+html[data-theme="dark"] .metric-label { color: #91a2ba !important; }
+html[data-theme="dark"] .metric strong,
+html[data-theme="dark"] .result-value { color: #edf4ff !important; }
+html[data-theme="dark"] .metric.primary {
+  border-color: #2a554a !important;
+  background: linear-gradient(120deg, #16352f, #12251f) !important;
+}
+html[data-theme="dark"] .metric.primary strong,
+html[data-theme="dark"] .ratebox strong,
+html[data-theme="dark"] .tariff strong { color: #8be3d3 !important; }
+html[data-theme="dark"] .notice {
+  border-color: #75613d !important;
+  background: #30291e !important;
+  color: #e4d5b5 !important;
+}
+html[data-theme="dark"] .notice strong { color: #f0c875 !important; }
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .usage-note {
+  border-color: #304658 !important;
+  background: #142333 !important;
+  color: #bfd0dc !important;
+}
+html[data-theme="dark"] .usage-steps { color: #b9cbd8 !important; }
+html[data-theme="dark"] .usage-steps strong { color: #e9f2f8 !important; }
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] button.btn,
+html[data-theme="dark"] .copy-btn,
+html[data-theme="dark"] .copy-button {
+  border-color: #258f83 !important;
+  background: linear-gradient(135deg, #168f88, #176d78 60%, #225a79) !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] .copy-feedback { color: #83dfd0 !important; }
+html[data-theme="dark"] #tariffTable .tariff-table-wrap {
+  border-color: #344b5e !important;
+  background: #101d2b !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table,
+html[data-theme="dark"] #tariffTable .vip-tariff-table td { background: #101d2b !important; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table th {
+  border-color: #30465a !important;
+  background: #1b3042 !important;
+  color: #bed0de !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table td {
+  border-color: #263c4f !important;
+  color: #d7e3ec !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr:hover td { background: #1b3042 !important; }
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.active-row,
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal {
+  background: #1c3a4b !important;
+  box-shadow: inset 3px 0 #4bc4b2 !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.active-row td,
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #b9e4dc !important;
+}
+
+@media (max-width: 760px) {
+  main { padding: 12px 12px 34px !important; }
+  .hero {
+    min-height: 0;
+    padding: 70px 20px 23px !important;
+    border-radius: 21px !important;
+  }
+  .hero h1 { font-size: clamp(1.8rem, 7.2vw, 2.25rem) !important; line-height: 1.14 !important; }
+  .hero p { font-size: .91rem !important; line-height: 1.58 !important; }
+  .theme-toggle { top: 14px !important; right: 14px !important; min-height: 38px !important; padding: 8px 12px !important; }
+  .card { padding: 17px !important; border-radius: 18px !important; }
+  .card h2, h2 { font-size: 1.12rem !important; }
+  #tariffTable.tariff-reference { padding: 16px !important; }
+  #tariffTable .tariff-table-wrap { border-radius: 13px !important; }
+  #tariffTable .vip-tariff-table th,
+  #tariffTable .vip-tariff-table td { padding: 11px 12px !important; }
+}
+@media (max-width: 390px) {
+  body { font-size: 14px !important; }
+  main { padding-left: 9px !important; padding-right: 9px !important; }
+  .hero { padding: 66px 16px 19px !important; }
+  .theme-toggle { font-size: .76rem !important; }
+  .card { padding: 14px !important; }
+  .metric span { font-size: .73rem !important; }
+  .metric strong { font-size: 1.02rem !important; }
+  .metric.primary strong { font-size: 1.18rem !important; }
+  #tariffTable.tariff-reference { padding: 14px !important; }
+  #tariffTable .vip-tariff-table { min-width: 320px !important; }
+  #tariffTable .vip-tariff-table th,
+  #tariffTable .vip-tariff-table td { padding: 10px 11px !important; font-size: .86rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
+<style id="cashflow-shared-header-standard">
+/* One header system for every CashFlow simulator page */
+.hero{position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:190px!important;margin:0 0 16px!important;padding:clamp(28px,3vw,38px)!important;border-radius:26px!important}
+.hero .theme-toggle{position:absolute!important;z-index:3!important;top:18px!important;right:20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:40px!important;padding:8px 13px!important;border:1px solid #cbd9e0!important;border-radius:999px!important;background:rgba(255,255,255,.92)!important;color:#29485c!important;font:700 .82rem/1.2 var(--font-ui)!important;box-shadow:0 4px 14px rgba(34,70,91,.08)!important}
+.hero .program-label{display:block!important;margin:22px 0 8px!important;font-size:.7rem!important;font-weight:850!important;letter-spacing:.15em!important;line-height:1.35!important;text-transform:uppercase!important}
+.hero .program-label .program-code{display:inline!important;margin-top:0!important;font:inherit!important;letter-spacing:inherit!important;line-height:inherit!important}
+.hero h1{max-width:1000px!important;margin:0 0 10px!important;font-size:clamp(2rem,3.3vw,2.85rem)!important;line-height:1.14!important;letter-spacing:-.04em!important;font-weight:820!important;text-wrap:balance!important;overflow-wrap:anywhere!important}
+.hero p{max-width:900px!important;margin:0!important;font-size:.95rem!important;line-height:1.6!important}
+html[data-theme="dark"] .hero .theme-toggle{border-color:#40586a!important;background:#172838!important;color:#e6f1f6!important;box-shadow:0 4px 14px rgba(0,0,0,.22)!important}
+@media(max-width:760px){.hero{min-height:0!important;padding:68px 20px 22px!important;border-radius:21px!important}.hero .theme-toggle{top:13px!important;right:14px!important;min-height:38px!important;padding:7px 11px!important;font-size:.76rem!important}.hero .program-label{margin-top:0!important;margin-bottom:8px!important;font-size:.66rem!important}.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important;line-height:1.14!important}.hero p{font-size:.9rem!important;line-height:1.55!important}}
+@media(max-width:390px){.hero{padding:64px 16px 19px!important}.hero .theme-toggle{right:12px!important;top:12px!important}}
+</style>
+<style id="ff-sff-minimum-deposit-warning-from-growing-flow">
+/* Тот же стиль всплывающего предупреждения, что и в Growing Flow. */
+.min-warning{margin:8px 2px 0;color:#d62828;font-size:.86rem;font-weight:800;line-height:1.45}
+.min-warning[hidden]{display:none!important}
+html[data-theme="dark"] .min-warning{color:#ff7777}
+/* Валюта площадки только для просмотра: без текстового курсора */
+#currency {
+  caret-color: transparent !important;
+  cursor: default !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#currency:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+</style>
+<style id="cashflow-ecosystem-optimization">
+/* Общий технический слой адаптации CashFlow Ecosystem — без изменения расчётов и оформления карточек. */
+:root { -webkit-tap-highlight-color: transparent; }
+html { width:100%; max-width:100%; min-width:0; scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { width:100%; max-width:100%; min-width:0; overflow-x:hidden; }
+*, *::before, *::after { box-sizing:border-box; }
+main, header, footer, section, article, nav, aside, .card, .hero, .layout, .grid { min-width:0; }
+img, svg, video, canvas, iframe { max-width:100%; }
+input, select, textarea, button { max-width:100%; }
+button, a, select, input[type="button"], input[type="submit"] { touch-action:manipulation; }
+button:not(.theme-toggle), input[type="button"], input[type="submit"], input[type="reset"] {
+  min-height:44px;
+  line-height:1.25;
+}
+input, select, textarea { min-width:0; }
+:focus-visible { outline-offset:3px; }
+.tablewrap, .table-wrap, .table-wrapper, .table-responsive, .tiers-wrap, .overflow-wrap {
+  max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+table { max-width:100%; }
+.result, .metric, .field, .content, .card, .hero { overflow-wrap:anywhere; }
+@media (max-width:760px) {
+  html { scroll-padding-top:72px; }
+  main { max-width:100%; }
+  button:not(.theme-toggle), input[type="button"], input[type="submit"], input[type="reset"] { min-height:46px; }
+  input, select, textarea { font-size:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+</style>
+<style id="cashflow-unified-stable-input-style">
+/* Единый стиль полей ввода во всех симуляторах — по образцу Stable Flow. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+select, textarea {
+  box-sizing: border-box !important;
+  width: 100%;
+  min-height: 48px !important;
+  padding: 12px 14px !important;
+  border: 1px solid #cbd9e0 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: #263e50 !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  caret-color: #168f88;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):hover,
+select:hover, textarea:hover { border-color: #8eb9c3 !important; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):focus,
+select:focus, textarea:focus {
+  border-color: #168f88 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(22,143,136,.14) !important;
+  background: #fff !important;
+  caret-color: #087f73;
+}
+input::placeholder, textarea::placeholder { color: #8a9aa5 !important; opacity: 1; }
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+html[data-theme="dark"] select, html[data-theme="dark"] textarea {
+  border-color: #3a5064 !important;
+  background: #0c1724 !important;
+  color: #edf5fa !important;
+  caret-color: #56c9b8;
+}
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):hover,
+html[data-theme="dark"] select:hover, html[data-theme="dark"] textarea:hover { border-color: #648b9b !important; }
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):focus,
+html[data-theme="dark"] select:focus, html[data-theme="dark"] textarea:focus {
+  border-color: #56c9b8 !important;
+  box-shadow: 0 0 0 3px rgba(86,201,184,.16) !important;
+  background: #0c1724 !important;
+  caret-color: #8de1d2;
+}
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #8297a8 !important; }
+/* Поле номинала получает такую же заметную подсветку при вводе/фокусе, как поле курса. */
+input[id*="amount"], input[id*="nominal"], input[name*="amount"], input[name*="nominal"] { caret-color: #168f88; }
+</style>
+<style id="fast-flow-growing-flow-layout-match">
+/* Fast Flow layout aligned to Growing Flow: shared CashFlow cards, fields, metrics and hints. */
+.hero{display:flex!important;flex-direction:column!important;gap:0!important}
+.hero .conditions-block{max-width:900px!important;margin:20px 0 0!important;padding-top:17px!important;border-top:1px solid rgba(22,143,136,.20)!important}
+.hero .conditions-block[hidden]{display:none!important}
+.hero .conditions-block h2{margin:0 0 12px!important;color:#087f73!important;font-size:.86rem!important;font-weight:800!important;line-height:1.4!important;letter-spacing:.02em!important}
+.hero .conditions-copy{display:grid!important;gap:14px!important}
+.hero .conditions-copy p{max-width:850px!important;margin:0!important;color:#526b7d!important;font-size:.96rem!important;line-height:1.6!important}
+.hero .conditions-copy strong{color:#203b50!important;font-weight:800!important}
+#calculator{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:16px!important}
+#calculator>.card{margin:0!important;padding:clamp(18px,2.2vw,26px)!important}
+.card{min-width:0!important;margin:16px 0!important;padding:clamp(18px,2.2vw,26px)!important}
+.card h2{margin:0 0 18px!important}
+.intro{margin:0 0 18px!important;color:#526b7d!important;font-size:.92rem!important;line-height:1.58!important}
+#calculator .field{min-width:0!important;margin:0!important}
+#calculator .field label{display:block!important;margin:0 0 8px!important}
+#calculator>.card>.field{margin-bottom:16px!important}
+.ff-fields-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:16px!important}
+#calculator .hint{display:block!important;margin:9px 0 0!important;padding:11px 13px!important;border:1px solid #d6e3e9!important;border-radius:13px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.84rem!important;line-height:1.5!important}
+#calculator .min-warning{margin:8px 2px 0!important;color:#c62828!important;font-size:.86rem!important;font-weight:800!important;line-height:1.45!important}
+#calculator .min-warning[hidden]{display:none!important}
+.metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.metric{min-width:0!important;padding:17px 18px!important;border:1px solid #d7e4ea!important;border-radius:17px!important;background:linear-gradient(145deg,#f8fbfc,#f1f7f8)!important}
+.metric span{display:block!important;margin-bottom:7px!important;color:#718493!important;font-size:.86rem!important;font-weight:700!important;line-height:1.4!important}
+.metric strong{display:block!important;margin-top:0!important;color:#203b50!important;font-size:clamp(1.1rem,2vw,1.45rem)!important;font-weight:850!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+.metric.primary{border-color:#b9dfd9!important;background:linear-gradient(135deg,#e8f7f4,#edf7fb)!important}
+.metric.primary strong{color:#08786f!important}
+.metric.wide{grid-column:1/-1!important}
+.metric-subtext{display:block!important;margin-top:6px!important;color:#718493!important;font-size:.78rem!important;line-height:1.4!important}
+.metric-subtext.next-threshold{font-weight:600!important}
+.metric-subtext.next-threshold #nextNominalValue{display:inline!important;font-weight:850!important;transition:color .18s ease!important}
+#nextNominalValue.remaining-high{color:#d93636!important}
+#nextNominalValue.remaining-medium{color:#e58a18!important}
+#nextNominalValue.remaining-low{color:#15966a!important}
+html[data-theme="dark"] #nextNominalValue.remaining-high{color:#ff6969!important}
+html[data-theme="dark"] #nextNominalValue.remaining-medium{color:#ffb347!important}
+html[data-theme="dark"] #nextNominalValue.remaining-low{color:#54d69a!important}
+
+.result-status{margin:16px 0 0!important;white-space:normal!important}
+.note{margin:14px 0 0!important;padding:13px 14px!important;border:1px solid #d6e3e9!important;border-radius:14px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.86rem!important;line-height:1.55!important}
+.copy-feedback{min-height:1.35em!important;margin:8px 2px 0!important;color:#087f73!important;font-size:.82rem!important;line-height:1.4!important}
+#tariffTable.tariff-reference{margin:16px 0!important;padding:clamp(18px,2.2vw,26px)!important}
+#tariffTable .tariff-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;border:1px solid #d6e3e9!important;border-radius:16px!important;background:#fff!important;-webkit-overflow-scrolling:touch!important}
+#tariffTable .vip-tariff-table{width:100%!important;min-width:360px!important;border-collapse:collapse!important;background:#fff!important;font-size:.9rem!important}
+#tariffTable .vip-tariff-table th,#tariffTable .vip-tariff-table td{padding:12px 14px!important;border-bottom:1px solid #e5edf1!important;text-align:left!important;white-space:nowrap!important}
+#tariffTable .vip-tariff-table th{background:#eff6f7!important;color:#36566a!important;font-size:.84rem!important;font-weight:800!important}
+#tariffTable .vip-tariff-table td{color:#405b6e!important;font-size:.9rem!important;font-variant-numeric:tabular-nums!important}
+#tariffTable .vip-tariff-table tbody tr.selected-nominal{background:#e5f5f2!important;color:#087f73!important;font-weight:750!important}
+#tariffTable .vip-tariff-table tbody tr.selected-nominal td{background:transparent!important;color:#087f73!important;font-weight:750!important}
+#tariffTable .foot{display:block!important;margin:9px 0 0!important;padding:11px 13px!important;border:1px solid #d6e3e9!important;border-radius:13px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.84rem!important;line-height:1.5!important}
+.usage-guide.usage-card ol{display:grid!important;gap:10px!important;margin:0!important;padding-left:1.35rem!important;color:#405b6e!important;font-size:.91rem!important;line-height:1.58!important}
+.usage-guide.usage-card ol li{margin:0!important;padding-left:3px!important}
+.usage-guide.usage-card ol strong{color:#087f73!important;font-weight:780!important}
+.usage-guide .usage-note{display:block!important;margin-top:16px!important;padding:13px 14px!important;border:1px solid #d6e3e9!important;border-radius:14px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.86rem!important;line-height:1.55!important}
+@media(max-width:760px){
+  #calculator{gap:12px!important;margin-top:12px!important}
+  #calculator>.card,#tariffTable,.usage-guide{padding:18px!important;border-radius:20px!important}
+  .hero .conditions-block{margin-top:16px!important;padding-top:14px!important}
+  .hero .conditions-copy{gap:12px!important}
+  .hero .conditions-copy p{font-size:.92rem!important;line-height:1.58!important}
+  .ff-fields-grid{grid-template-columns:1fr!important;gap:12px!important}
+  .metrics{gap:9px!important}
+  .metric{padding:14px!important}
+  .metric strong{font-size:1.18rem!important}
+}
+@media(max-width:430px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .metric.wide{grid-column:1/-1!important}
+  .metric{padding:12px!important}
+  .metric.result-secondary span{font-size:.76rem!important;line-height:1.32!important}
+  .metric.result-secondary strong{font-size:clamp(.82rem,3.8vw,1.02rem)!important;line-height:1.28!important;overflow-wrap:anywhere!important}
+  .metric.result-secondary .metric-subtext{font-size:.70rem!important;line-height:1.32!important}
+  #tariffTable .vip-tariff-table{min-width:320px!important}
+}
+html[data-theme="dark"] .hero .conditions-block{border-top-color:rgba(104,223,206,.22)!important}
+html[data-theme="dark"] .hero .conditions-block h2{color:#75d8c8!important}
+html[data-theme="dark"] .hero .conditions-copy p{color:#b8cbd8!important}
+html[data-theme="dark"] .hero .conditions-copy strong{color:#edf4ff!important}
+html[data-theme="dark"] .intro{color:#9aafbf!important}
+html[data-theme="dark"] #calculator .hint,html[data-theme="dark"] #tariffTable .foot,html[data-theme="dark"] .note,html[data-theme="dark"] .usage-guide .usage-note{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme="dark"] .metric{border-color:#30475b!important;background:linear-gradient(145deg,#17293a,#122131)!important}
+html[data-theme="dark"] .metric span,html[data-theme="dark"] .metric-subtext{color:#a9bdca!important}
+html[data-theme="dark"] .metric strong{color:#edf4fb!important}
+html[data-theme="dark"] .metric.primary{border-color:#286d68!important;background:linear-gradient(135deg,#163a3b,#173144)!important}
+html[data-theme="dark"] .metric.primary strong{color:#8de1d2!important}
+html[data-theme="dark"] #tariffTable .tariff-table-wrap{border-color:#344b5e!important;background:#101d2b!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table{background:#101d2b!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table th{background:#1b3042!important;color:#c5d8e4!important;border-color:#30465a!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table td{color:#d4e0e9!important;border-color:#2b4053!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal{background:#1c4148!important;color:#b9eee4!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal td{background:transparent!important;color:#b9eee4!important}
+html[data-theme="dark"] .usage-guide.usage-card ol{color:#c5d6e1!important}
+</style></head><body><main>
+<header class="hero">
+<button aria-label="Переключить тему" aria-pressed="false" class="theme-toggle" id="themeToggle" type="button"><span aria-hidden="true" class="theme-icon">☾</span><span class="theme-text">Тёмная тема</span></button>
+<h1><span class="program-label" id="heroProgramLabel">БЫСТРЫЙ ПОТОК · БП</span><span id="heroTitle">Симулятор Быстрого Потока</span></h1>
+<p hidden="" id="heroDescription">Рассчитайте параметры Быстрого и Супер Быстрого Потоков для российской площадки с учётом номинала и актуального курса подтяжки ERUB.</p>
+<div aria-label="УСЛОВИЯ И ОПИСАНИЕ" aria-live="polite" class="conditions-block" id="ffHeroInfo">
+<h2>УСЛОВИЯ И ОПИСАНИЕ</h2>
+
+
+
+<div class="conditions-copy"><p><strong>Быстрый Поток (БП)</strong> - это особенная финансовая программа для тех, кто ориентирован на быстрый результат, позволяющая получить прибыль менее, чем через месяц с начала участия.</p><p>Поток можно создавать в необходимом количестве. В калькуляторе для БП доступен номинал от 25 000 RUB. Внесённая сумма увеличивается за счёт подтяжки криптовалюты ERUB и выплачивается равными частями в течение 30 дней.</p><p>Эти выплаты доступны к выводу ежедневно!</p></div></div>
+<div aria-label="УСЛОВИЯ И ОПИСАНИЕ" aria-live="polite" class="conditions-block" hidden="" id="sffHeroInfo">
+<h2>УСЛОВИЯ И ОПИСАНИЕ</h2>
+
+
+<div class="conditions-copy"><p><strong>Супер Быстрый Поток (СБП)</strong> — это финансовая программа для тех, кто ориентирован на максимально быстрый результат, позволяющая получить прибыль уже через 15 дней.</p><p>Поток можно создавать в необходимом количестве. В калькуляторе для СБП доступен номинал от 50 000 RUB. Внесённая сумма увеличивается за счёт подтяжки криптовалюты ERUB и выплачивается целиком после 15 начислений, вне зависимости от обычного дня вывода.</p></div></div>
+</header>
+<div class="layout" id="calculator">
+<section class="card"><h2>⚙️ ПАРАМЕТРЫ РАСЧЁТА</h2><p class="intro"></p>
+<div class="field" style="margin-top:0">
+<label for="kindPicker">Тип потока</label>
+<button aria-controls="kindDialog" aria-expanded="false" aria-haspopup="dialog" class="kind-picker" id="kindPicker" type="button">
+<span id="kindPickerValue">Быстрый поток · 30 дней</span>
+<svg aria-hidden="true" class="kind-picker-chevron" viewbox="0 0 20 20"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+</button>
+<select aria-hidden="true" hidden="" id="kind" tabindex="-1">
+<option value="FF">Быстрый поток · 30 дней</option>
+<option value="SFF">Супер Быстрый Поток · 15 дней</option>
+</select>
+</div><div class="ff-fields-grid"><div class="field"><label for="amount">Номинал потока</label><div class="number-input-wrap"><input id="amount" type="text" inputmode="numeric" autocomplete="off" data-min="25000" data-max-decimals="0" placeholder="Введите номинал" value="25 000"/><div aria-label="Изменить номинал потока" class="number-stepper"><button aria-label="Увеличить номинал потока" class="number-step-button" data-direction="1" data-target="amount" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="M2 6 7 2 12 6"></path></svg></button><button aria-label="Уменьшить номинал потока" class="number-step-button" data-direction="-1" data-target="amount" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="m2 2 5 4 5-4"></path></svg></button></div></div><p aria-live="polite" class="min-warning" hidden="" id="minWarning" role="alert"></p></div><div class="field"><label for="rate" id="rateInputLabel">Курс подтяжки · RUB за 1 ERUB</label><div class="number-input-wrap"><input id="rate" type="text" inputmode="decimal" autocomplete="off" data-min="1" data-max-decimals="2" placeholder="Введите курс ERUB" value=""/><div aria-label="Изменить курс ERUB" class="number-stepper"><button aria-label="Увеличить курс ERUB" class="number-step-button" data-direction="1" data-target="rate" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="M2 6 7 2 12 6"></path></svg></button><button aria-label="Уменьшить курс ERUB" class="number-step-button" data-direction="-1" data-target="rate" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="m2 2 5 4 5-4"></path></svg></button></div></div></div></div>
+
+</section>
+<section class="card"><h2>📊 РЕЗУЛЬТАТ РАСЧЁТА</h2><div class="metrics">
+<div class="metric"><span>Номинал потока</span><strong id="principal">25 000 RUB</strong><small class="metric-subtext next-threshold" id="nextNominalThreshold">До следующего порога: <span id="nextNominalValue">+25 000 RUB</span></small></div>
+<div class="metric tariff-metric"><span>Применяемый тариф</span><strong id="pct">+3,5%</strong><small class="metric-subtext" id="threshold">Порог тарифа: 25 000 RUB</small></div>
+<div class="metric wide"><span>Сумма подтяжки</span><strong id="profit">875,00 RUB</strong></div>
+<div class="metric primary wide"><span>Итоговая сумма с подтяжкой</span><strong id="total">25 875,00 RUB</strong></div>
+<div class="metric result-secondary payout-metric" id="dailyPayoutMetric"><span id="dailyPayoutLabel">Ежедневная выплата</span><strong id="dailyPayout">862,50 RUB</strong><small class="metric-subtext" id="payoutSubtext">30 равных ежедневных выплат</small></div>
+<div class="metric result-secondary erub-metric"><span id="pullupLabel">Количество ERUB для подтяжки</span><strong id="ecr">—</strong><small class="metric-subtext rate-used-line">Курс подтяжки: <span id="rateUsed">—</span></small></div>
+</div><button class="btn" id="copy" type="button">⧉ Скопировать расчёт</button><p aria-live="polite" class="copy-feedback" id="copyFeedback"></p></section>
+</div>
+<section aria-labelledby="tiersHeading" class="card tariff-reference" id="tariffTable">
+<h2 id="tiersHeading">📈 ТАБЛИЦА ТАРИФОВ · БП</h2>
+<div aria-label="Таблица тарифов; на телефоне можно прокручивать по горизонтали" class="tariff-table-wrap" role="region" tabindex="0">
+<table class="vip-tariff-table">
+<thead><tr><th>Номинал (RUB)</th><th>Тариф (%)</th></tr></thead>
+<tbody id="tiers"></tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="usageTitle" class="card usage-guide usage-card">
+<h2 id="usageTitle">ℹ️ КАК ПОЛЬЗОВАТЬСЯ РАСЧЁТОМ</h2>
+<ol class="usage-steps" id="usageSteps">
+      <li><strong>Выберите тип потока.</strong> Нажмите на поле «Тип потока» и выберите БП или СБП. БП работает 30 дней: начисления и выплаты выполняются ежедневно. СБП работает 15 начислений: вся итоговая сумма выплачивается после завершения периода.</li>
+      <li><strong>Введите номинал потока.</strong> Укажите сумму в RUB в поле «Номинал потока». Минимум для БП — 25 000 RUB. Можно ввести сумму вручную, изменить её стрелками рядом с полем или прокруткой колёсика мыши (по 1 RUB за шаг). Если сумма ниже минимума, появится предупреждение.</li>
+      <li><strong>Посмотрите следующий тарифный порог.</strong> В карточке «Номинал потока» показано, сколько нужно добавить до следующего порога: сумма отображается со знаком «+». Красный цвет — осталось больше двух третей расстояния, оранжевый — средняя треть, зелёный — последняя треть. Сумма и цвет меняются автоматически вместе с номиналом. После максимального порога вместо суммы появится сообщение.</li>
+      <li><strong>Укажите курс ERUB.</strong> Введите актуальную стоимость 1 ERUB в RUB в поле «Курс подтяжки». Значение можно ввести вручную; стрелки рядом с полем меняют курс на 0,01 RUB, колёсико мыши — на 1 RUB за шаг. Без курса количество ERUB для подтяжки не рассчитывается.</li>
+      <li><strong>Проверьте результаты.</strong> Карточки показывают номинал, применяемый тариф и его порог, сумму подтяжки, итоговую сумму, ежедневную выплату и количество ERUB. Для БП итоговая сумма делится на 30 равных ежедневных выплат. Значение ERUB рассчитывается по введённому курсу.</li>
+      <li><strong>Сверьтесь с таблицей тарифов.</strong> В таблице ниже показаны пороги номинала и соответствующие проценты для выбранного типа потока. Строка текущего применяемого тарифа выделяется автоматически. При переключении БП/СБП таблица меняется.</li>
+      <li><strong>Скопируйте расчёт.</strong> Нажмите «Скопировать расчёт» под карточками результатов. Основные параметры и рассчитанные значения будут скопированы, после чего появится сообщение о результате копирования.</li>
+    </ol>
+</section>
+</main>
+<dialog aria-labelledby="kindDialogTitle" class="kind-dialog" id="kindDialog">
+<div class="kind-dialog-shell">
+<div class="kind-dialog-header">
+<div>
+<h2 id="kindDialogTitle">ВЫБЕРИТЕ ТИП ПОТОКА</h2>
+<p>Срок и порядок выплат зависят от выбранного типа потока.</p>
+</div>
+<button aria-label="Закрыть окно" class="kind-dialog-close" id="kindDialogClose" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"></path></svg></button>
+</div>
+<div aria-label="Доступные типы потока" class="kind-options" id="kindOptions" role="group"></div>
+</div>
+</dialog>
+<script>
+const configs={RU:{name:'RUB',rate:'',FF:[[25000,3.5],[50000,3.6],[100000,3.7],[150000,3.8],[200000,3.9],[300000,4],[400000,4.1],[500000,4.2],[600000,4.3],[700000,4.4],[800000,4.5],[900000,4.6],[1000000,4.7],[2500000,4.8],[5000000,4.9],[10000000,5]],SFF:[[50000,2],[100000,2.1],[200000,2.2],[300000,2.3],[400000,2.4],[500000,2.5],[600000,2.6],[700000,2.7],[800000,2.8],[900000,2.9],[1000000,3],[2500000,3.1],[5000000,3.2],[10000000,3.3]]}};
+let market='RU';
+function getMinimumNominal(){
+ const kind=document.querySelector('#kind')?.value||'FF';
+ const tiers=configs[market]?.[kind];
+ return Number(tiers?.[0]?.[0]||0);
+}
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function parseLocalizedDecimal(value, maxDecimals=2){
+ const normalized=String(value??'').trim().replace(/[\s\u00a0\u202f]/g,'').replace(',', '.');
+ if(!normalized || !/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(normalized)) return NaN;
+ const decimals=(normalized.split('.')[1]||'').length;
+ if(decimals>maxDecimals) return NaN;
+ const parsed=Number(normalized);
+ return Number.isFinite(parsed)?parsed:NaN;
+}
+function parseAmountInput(value){
+ const parsed=parseLocalizedDecimal(value,0);
+ return Number.isFinite(parsed)&&parsed>=0?parsed:NaN;
+}
+function parseRateInput(value){
+ const parsed=parseLocalizedDecimal(value,2);
+ return Number.isFinite(parsed)&&parsed>=0?parsed:NaN;
+}
+function render(){
+ const c=configs[market],k=document.querySelector('#kind').value,a=parseAmountInput(document.querySelector('#amount').value),r=parseRateInput(document.querySelector('#rate').value),t=c[k];
+ const minimumDeposit=t[0][0];
+ const amountInput=document.querySelector('#amount');
+ if(amountInput) amountInput.dataset.min=String(minimumDeposit);
+ const minimumWarning=document.querySelector('#minWarning');
+ minimumWarning.textContent=`Номинал ниже минимального значения для выбранного типа потока.`;
+ minimumWarning.hidden=Number.isFinite(a)&&a>=minimumDeposit;
+ document.querySelector('#tiersHeading').textContent=`📈 ТАБЛИЦА ТАРИФОВ · ${k==='FF'?'БП':'СБП'}`;
+ const token=market==='RU'?'ERUB':'ECR';
+ const safeAmount=Number.isFinite(a)&&a>0?a:0;
+ const safeRate=Number.isFinite(r)&&r>0?r:0;
+ const cascadePullupHeader=document.querySelector('#cascadePullupHeader');
+ if(cascadePullupHeader) cascadePullupHeader.textContent=`При подтяжке ${token}`;
+ let chosen=null;
+ for(const x of t) if(a>=x[0]) chosen=x;
+ const pct=chosen?chosen[1]:null,p=pct===null?0:safeAmount*pct/100;
+  document.querySelector('#rateInputLabel').textContent=`Курс подтяжки · ${c.name} за 1 ${token}`;
+ document.querySelector('#pct').textContent=pct===null?'Нет тарифа':`+${fmt(pct,1)}%`;
+ document.querySelector('#threshold').textContent=chosen?`Порог тарифа: ${chosen[0].toLocaleString('ru-RU')} ${c.name}`:'Сумма ниже минимального тарифа';
+ document.querySelector('#principal').textContent=safeAmount>0?`${safeAmount.toLocaleString('ru-RU',{maximumFractionDigits:0})} ${c.name}`:'—';
+ const nextTier=t.find(x=>Number.isFinite(a)&&x[0]>a);
+ const nextNominal=document.querySelector('#nextNominalThreshold');
+ const nextNominalValue=document.querySelector('#nextNominalValue');
+ nextNominalValue.classList.remove('remaining-high','remaining-medium','remaining-low');
+ if(!Number.isFinite(a)){
+   nextNominalValue.textContent='введите номинал';
+ }else if(nextTier){
+   const difference=Math.max(0,nextTier[0]-a);
+   const currentTier=[...t].reverse().find(x=>x[0]<=a);
+   const segmentStart=currentTier?currentTier[0]:0;
+   const segmentLength=nextTier[0]-segmentStart;
+   const remainingRatio=segmentLength>0?difference/segmentLength:1;
+   const level=remainingRatio>2/3?'remaining-high':remainingRatio>1/3?'remaining-medium':'remaining-low';
+   nextNominalValue.classList.add(level);
+   nextNominalValue.textContent=`+${difference.toLocaleString('ru-RU')} ${c.name}`;
+ }else{
+   nextNominalValue.textContent='достигнут максимальный порог тарифа';
+ }
+ document.querySelector('#profit').textContent=pct===null?'—':`${fmt(p)} ${c.name}`;
+ document.querySelector('#total').textContent=pct===null?'—':`${fmt(safeAmount+p)} ${c.name}`;
+ const dailyPayoutMetric=document.querySelector('#dailyPayoutMetric');
+ const dailyPayoutLabel=document.querySelector('#dailyPayoutLabel');
+ const dailyPayout=document.querySelector('#dailyPayout');
+ const payoutSubtext=document.querySelector('#payoutSubtext');
+ dailyPayoutMetric.hidden=false;
+ if(k==='FF'){
+   dailyPayoutLabel.textContent='Ежедневная выплата';
+   dailyPayout.textContent=pct===null?'—':`${fmt((safeAmount+p)/30,2)} ${c.name}`;
+   payoutSubtext.textContent='30 равных ежедневных выплат';
+   dailyPayoutMetric.dataset.payoutMode='daily';
+ }else{
+   dailyPayoutLabel.textContent='Порядок выплаты';
+   dailyPayout.textContent='После завершения 15 начислений';
+   payoutSubtext.textContent='Итоговая сумма выплачивается целиком одним платежом';
+   dailyPayoutMetric.dataset.payoutMode='single';
+ }
+ document.querySelector('#ecr').textContent=safeAmount>0&&safeRate>0?`${fmt(p/safeRate,8)} ${market==='RU'?'ERUB':'ECR'}`:'—';
+ document.querySelector('#rateUsed').textContent=Number.isFinite(r)?`${fmt(r,2)} RUB`:'—';
+ document.querySelector('#pullupLabel').textContent=`Количество ERUB для подтяжки`;
+ document.querySelector('#tiers').innerHTML=t.map(x=>`<tr class="${chosen&&chosen[0]===x[0]?'selected-nominal':''}"><td>${x[0].toLocaleString('ru-RU')} ${c.name}</td><td>+${fmt(x[1],1)}%</td></tr>`).join('');
+}
+document.querySelectorAll('.platform').forEach(b=>b.addEventListener('click',()=>{market=b.dataset.market;document.querySelectorAll('.platform').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#rate').value=configs[market].rate;document.querySelector('#amount').value=Number(configs[market][document.querySelector('#kind').value][0][0]).toLocaleString('ru-RU',{maximumFractionDigits:0});render()}));document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',render));
+document.querySelector('#kind').addEventListener('change',()=>{
+ const kind=document.querySelector('#kind').value;
+ document.querySelector('#amount').value=Number(configs[market][kind][0][0]).toLocaleString('ru-RU',{maximumFractionDigits:0});
+ render();
+});
+
+// Всплывающий выбор типа потока — в том же стиле, что окно выбора номинала в Year Flow.
+(function(){
+  const kindSelect = document.getElementById('kind');
+  const kindPicker = document.getElementById('kindPicker');
+  const kindPickerValue = document.getElementById('kindPickerValue');
+  const kindDialog = document.getElementById('kindDialog');
+  const kindOptions = document.getElementById('kindOptions');
+  const kindDialogClose = document.getElementById('kindDialogClose');
+  if (!kindSelect || !kindPicker || !kindDialog || !kindOptions) return;
+
+  const options = [
+    { value: 'FF', title: 'Быстрый поток', detail: '30 дней · 30 начислений · выплаты ежедневно' },
+    { value: 'SFF', title: 'Супер Быстрый Поток', detail: '15 дней · 15 начислений · выплата целиком' }
+  ];
+
+  function syncPicker() {
+    const selected = options.find(option => option.value === kindSelect.value) || options[0];
+    kindPickerValue.textContent = `${selected.title} · ${selected.value === 'FF' ? '30' : '15'} дней`;
+    kindOptions.querySelectorAll('button[data-kind]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.kind === selected.value));
+    });
+  }
+
+  function renderOptions() {
+    kindOptions.replaceChildren();
+    const current = kindSelect.value;
+    for (const option of options) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'kind-option';
+      button.dataset.kind = option.value;
+      button.setAttribute('aria-pressed', String(option.value === current));
+
+      const main = document.createElement('span');
+      main.className = 'kind-option-main';
+      const title = document.createElement('span');
+      title.className = 'kind-option-value';
+      title.textContent = option.title;
+      const detail = document.createElement('span');
+      detail.className = 'kind-option-detail';
+      detail.textContent = option.detail;
+      main.append(title, detail);
+
+      const check = document.createElement('span');
+      check.className = 'kind-option-check';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = '✓';
+      button.append(main, check);
+      kindOptions.append(button);
+    }
+  }
+
+  kindPicker.addEventListener('click', () => {
+    renderOptions();
+    kindDialog.showModal();
+    kindPicker.setAttribute('aria-expanded', 'true');
+    const selected = kindOptions.querySelector('[aria-pressed="true"]') || kindOptions.querySelector('button');
+    if (selected) selected.focus({ preventScroll: true });
+  });
+
+  kindOptions.addEventListener('click', event => {
+    const optionButton = event.target.closest('button[data-kind]');
+    if (!optionButton) return;
+    const nextKind = optionButton.dataset.kind;
+    if (!options.some(option => option.value === nextKind)) return;
+    kindSelect.value = nextKind;
+    kindSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    syncPicker();
+    kindDialog.close();
+  });
+
+  kindDialogClose.addEventListener('click', () => kindDialog.close());
+  kindDialog.addEventListener('click', event => {
+    if (event.target === kindDialog) kindDialog.close();
+  });
+  kindDialog.addEventListener('close', () => {
+    kindPicker.setAttribute('aria-expanded', 'false');
+    syncPicker();
+    kindPicker.focus({ preventScroll: true });
+  });
+  kindSelect.addEventListener('change', syncPicker);
+  syncPicker();
+})();function buildCopyText() {
+ const kind=document.querySelector('#kind').value;
+ return [
+   `${kind==='FF'?'Быстрый поток':'Супер Быстрый Поток'} — расчёт`,
+   `Тип: ${kind==='FF'?'Быстрый поток · 30 дней':'Супер Быстрый Поток · 15 начислений'}`,
+   `Номинал потока: ${document.querySelector('#principal').textContent}`,
+   `${document.querySelector('#nextNominalThreshold').textContent}`,
+   `Курс ERUB: ${fmt(parseRateInput(document.querySelector('#rate').value),2)} RUB`,
+   `Применяемый тариф: ${document.querySelector('#pct').textContent}`,
+   `Сумма подтяжки: ${document.querySelector('#profit').textContent}`,
+   `Итоговая сумма с подтяжкой: ${document.querySelector('#total').textContent}`,
+   kind==='FF'
+     ? `Ежедневная выплата · 30 дней: ${document.querySelector('#dailyPayout').textContent}`
+     : `Порядок выплаты: после завершения 15 начислений итоговая сумма выплачивается целиком одним платежом`,
+   `Количество ERUB для подтяжки: ${document.querySelector('#ecr').textContent}`
+ ].join('\n');
+}
+
+async function copyCalculation() {
+ const textToCopy=buildCopyText();
+ const feedback=document.querySelector('#copyFeedback');
+ feedback.textContent='';
+ try {
+   if(navigator.clipboard && typeof navigator.clipboard.writeText==='function') {
+     await navigator.clipboard.writeText(textToCopy);
+   } else {
+     throw new Error('Clipboard API unavailable');
+   }
+   feedback.textContent='Расчёт скопирован.';
+ } catch(error) {
+   const temporaryField=document.createElement('textarea');
+   temporaryField.value=textToCopy;
+   temporaryField.setAttribute('readonly','');
+   temporaryField.style.position='fixed';
+   temporaryField.style.opacity='0';
+   temporaryField.style.pointerEvents='none';
+   document.body.append(temporaryField);
+   temporaryField.select();
+   let copied=false;
+   try { copied=document.execCommand('copy'); } catch(fallbackError) { copied=false; }
+   temporaryField.remove();
+   feedback.textContent=copied
+     ? 'Расчёт скопирован.'
+     : 'Не удалось скопировать автоматически. Выделите и скопируйте данные вручную.';
+ }
+}
+document.querySelector('#copy').addEventListener('click',copyCalculation);;render();
+
+/* Dynamic hero heading: program + selected platform */
+(function(){
+  const names = {
+    EU: 'Европа', ES: 'Испания', UK: 'Британия',
+    PL: 'Польша', CN: 'Китай', KG: 'Кыргызстан', RU: 'Россия'
+  };
+  const flags = {EU:'🇪🇺', ES:'🇪🇸', UK:'🇬🇧', PL:'🇵🇱', CN:'🇨🇳', KG:'🇰🇬', RU:'🇷🇺'};
+  const usageSteps = document.getElementById('usageSteps');
+  const usageContent = {
+    FF: [
+      '<strong>Выберите тип потока.</strong> В поле «Тип потока» выберите «Быстрый поток · БП». Период — 30 дней: начисления и выплаты происходят ежедневно.',
+      '<strong>Введите номинал потока.</strong> Укажите сумму в RUB. Минимальный номинал БП — 25 000 RUB. Значение можно вводить вручную, менять стрелками у поля или колёсиком мыши на 1 RUB за шаг. При сумме ниже минимума появится предупреждение.',
+      '<strong>Посмотрите следующий тарифный порог.</strong> В карточке «Номинал потока» отображается сумма, которую нужно добавить до следующего порога, со знаком «+». Красный цвет — осталось больше двух третей расстояния; оранжевый — средняя треть; зелёный — последняя треть. Значение и цвет обновляются автоматически. После максимального порога отображается сообщение о его достижении.',
+      '<strong>Укажите курс ERUB.</strong> Введите актуальную стоимость 1 ERUB в RUB. Курс можно ввести вручную; стрелки рядом с полем изменяют его на 0,01 RUB, а колёсико мыши — на 1 RUB за шаг. Если курс не указан или введён некорректно, количество ERUB для подтяжки не рассчитывается.',
+      '<strong>Проверьте результаты.</strong> В карточках отображаются номинал, применённый тариф и его порог, сумма подтяжки, итоговая сумма, размер одной ежедневной выплаты и количество ERUB для подтяжки. Итоговая сумма делится на 30 равных ежедневных выплат.',
+      '<strong>Сверьтесь с таблицей тарифов.</strong> В таблице приведены пороги номинала и проценты для БП. Строка применённого тарифа выделяется автоматически. При переключении типа потока таблица обновляется.',
+      '<strong>Скопируйте расчёт.</strong> Нажмите «Скопировать расчёт» под карточками результатов. Параметры и рассчитанные значения будут скопированы; результат операции отобразится под кнопкой.'
+    ],
+    SFF: [
+      '<strong>Выберите тип потока.</strong> В поле «Тип потока» выберите «Супер Быстрый Поток · СБП». Период составляет 15 начислений; после его завершения вся итоговая сумма выплачивается одним платежом.',
+      '<strong>Введите номинал потока.</strong> Укажите сумму в RUB. Минимальный номинал СБП — 50 000 RUB. Значение можно вводить вручную, менять стрелками у поля или колёсиком мыши на 1 RUB за шаг. При сумме ниже минимума появится предупреждение.',
+      '<strong>Посмотрите следующий тарифный порог.</strong> В карточке «Номинал потока» отображается сумма, которую нужно добавить до следующего порога, со знаком «+». Красный цвет — осталось больше двух третей расстояния; оранжевый — средняя треть; зелёный — последняя треть. Значение и цвет обновляются автоматически. После максимального порога отображается сообщение о его достижении.',
+      '<strong>Укажите курс ERUB.</strong> Введите актуальную стоимость 1 ERUB в RUB. Курс можно ввести вручную; стрелки рядом с полем изменяют его на 0,01 RUB, а колёсико мыши — на 1 RUB за шаг. Если курс не указан или введён некорректно, количество ERUB для подтяжки не рассчитывается.',
+      '<strong>Проверьте результаты.</strong> Карточки показывают номинал, применённый тариф и его порог, сумму подтяжки, итоговую сумму и количество ERUB для подтяжки. Порядок выплаты: после 15 начислений итоговая сумма выплачивается целиком одним платежом; ежедневных выплат нет.',
+      '<strong>Сверьтесь с таблицей тарифов.</strong> В таблице приведены пороги номинала и проценты для СБП. Строка применённого тарифа выделяется автоматически. При переключении типа потока таблица обновляется.',
+      '<strong>Скопируйте расчёт.</strong> Нажмите «Скопировать расчёт» под карточками результатов. Параметры и рассчитанные значения будут скопированы; результат операции отобразится под кнопкой.'
+    ]
+  };
+  function updateUsageContent(sff) {
+    if (!usageSteps) return;
+    usageSteps.innerHTML = (sff ? usageContent.SFF : usageContent.FF).map(item => '<li>' + item + '</li>').join('');
+  }
+
+  function updateHero(){
+    const market = 'RU';
+    const modeEl = document.querySelector('input[name="mode"]:checked, input[name="flowType"]:checked, input[name="flow"]:checked');
+    const kindSelect = document.getElementById('kind');
+    let sff = !!(kindSelect && /SFF|Super Fast|Супер/i.test(kindSelect.value || ''));
+    if (modeEl) sff = /SFF|Super Fast|Супер/i.test(modeEl.value || modeEl.id || modeEl.closest('label')?.innerText || '');
+    if (!modeEl) {
+      const activeMode = document.querySelector('.mode.active, .flow-type.active, [data-mode].active, [data-flow].active');
+      if (activeMode) sff = /SFF|Super Fast|Супер/i.test(activeMode.dataset.mode || activeMode.dataset.flow || activeMode.textContent || '');
+    }
+    const program = sff ? 'СУПЕР БЫСТРЫЙ ПОТОК ·' : 'БЫСТРЫЙ ПОТОК · БП';
+    const title = sff ? 'Симулятор Супер Быстрого Потока' : 'Симулятор Быстрого Потока';
+    const label = document.getElementById('heroProgramLabel');
+    const titleEl = document.getElementById('heroTitle');
+    const heroDescription = document.getElementById('heroDescription');
+    const ffHeroInfo = document.getElementById('ffHeroInfo');
+    const sffHeroInfo = document.getElementById('sffHeroInfo');
+    if (label) {
+      label.innerHTML = sff ? 'СУПЕР БЫСТРЫЙ ПОТОК · <span class="program-code">СБП</span>' : program;
+      label.setAttribute('aria-label', sff ? 'Супер Быстрый Поток, СБП' : 'Быстрый Поток, БП');
+    }
+    if (titleEl) titleEl.textContent = title;
+    if (heroDescription) heroDescription.hidden = true;
+    if (ffHeroInfo) ffHeroInfo.hidden = sff;
+    if (sffHeroInfo) sffHeroInfo.hidden = !sff;
+    const usageTitle = document.getElementById('usageTitle');
+    if (usageTitle) usageTitle.textContent = 'ℹ️ КАК ПОЛЬЗОВАТЬСЯ РАСЧЁТОМ';
+    updateUsageContent(sff);
+  }
+  document.addEventListener('change', updateHero);
+  const flowKindSelect = document.getElementById('kind');
+  if (flowKindSelect) flowKindSelect.addEventListener('change', updateHero);
+  document.addEventListener('click', function(e){
+    if (e.target.closest('.platform, .mode, .flow-type, [data-mode], [data-flow]')) setTimeout(updateHero, 0);
+  });
+  updateHero();
+})();
+
+
+/* Unified theme switcher: light is the default, choice persists locally. */
+(function(){
+ const root=document.documentElement,btn=document.getElementById('themeToggle');
+ let theme='light';try{theme=localStorage.getItem('cashflow-ff-sff-theme')||'light'}catch(e){}
+ function apply(){root.dataset.theme=theme;const dark=theme==='dark';if(btn){btn.querySelector('.theme-icon').textContent=dark?'☀':'☾';btn.querySelector('.theme-text').textContent=dark?'Светлая тема':'Тёмная тема';btn.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему')}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?'#0b1220':'#f3f6fa'}
+ if(btn)btn.addEventListener('click',()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('cashflow-ff-sff-theme',theme)}catch(e){}apply()});apply();
+})();
+
+/* Российский курс ERUB всегда вводится пользователем вручную. */
+(function(){
+  const rateInput=document.getElementById('rate');
+  const rateInputLabel=document.getElementById('rateInputLabel');
+  if(!rateInput)return;
+  rateInput.readOnly=false;
+  rateInput.removeAttribute('readonly');
+  rateInput.removeAttribute('aria-readonly');
+  rateInput.setAttribute('inputmode','decimal');
+  rateInputLabel.textContent='Курс подтяжки · RUB за 1 ERUB';
+  render();
+})();
+
+</script>
+<style id="stable-flow-input-focus-unified">
+/* Единая тонкая подсветка полей ввода — точно по образцу Stable Flow. */
+#amount, #rate {
+  cursor: text !important;
+  caret-color: #087f73 !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  font-style: normal !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+#amount:hover, #rate:hover { border-color: #68bdb2 !important; }
+#amount:focus, #rate:focus {
+  border-color: #168f88 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(22,143,136,.14) !important;
+  background: #ffffff !important;
+}
+#amount::placeholder, #rate::placeholder { font-style: normal !important; opacity: 1; }
+html[data-theme="dark"] #amount, html[data-theme="dark"] #rate { caret-color: #68dfce !important; }
+html[data-theme="dark"] #amount:hover, html[data-theme="dark"] #rate:hover { border-color: rgba(104,223,206,.62) !important; }
+html[data-theme="dark"] #amount:focus, html[data-theme="dark"] #rate:focus {
+  border-color: #56c9b8 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(86,201,184,.16) !important;
+  background: #0c1724 !important;
+}
+html[data-theme="dark"] #amount::placeholder, html[data-theme="dark"] #rate::placeholder { color: #8297a8 !important; }
+</style>
+<script id="cashflow-number-stepper-no-focus-jump">
+// Не позволяем кнопкам-стрелкам перехватывать фокус и сдвигать поле при нажатии.
+document.addEventListener('pointerdown', event => {
+  if (event.target.closest('.number-step-button')) event.preventDefault();
+}, true);
+</script>
+
+<script id="stable-flow-number-arrow-controls">
+// Стрелки: номинал ±1 RUB, курс ±0,01 RUB. Минимальный курс — 1 RUB.
+document.querySelectorAll('.number-step-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const input = document.getElementById(button.dataset.target);
+    if (!input || input.disabled || input.readOnly) return;
+    const direction = Number(button.dataset.direction) || 1;
+    const isRate = input.id === 'rate';
+    const raw = input.value.trim();
+    const current = isRate ? parseRateInput(raw) : parseAmountInput(raw);
+    const minimum = isRate ? 1 : getMinimumNominal();
+    const step = isRate ? 0.01 : 1;
+    let next;
+    if (!Number.isFinite(current)) {
+      if (direction < 0) return;
+      next = isRate ? 1 : Math.max(minimum, 1);
+    } else {
+      next = Math.max(minimum, current + direction * step);
+    }
+    input.value = isRate ? next.toFixed(2).replace('.', ',') : String(Math.round(next));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    if (input.id === 'amount') {
+      input.value = Math.round(next).toLocaleString('ru-RU', { maximumFractionDigits: 0 });
+    } else {
+      input.value = next.toFixed(2).replace('.', ',');
+    }
+  });
+});
+</script>
+<style id="stable-flow-frameless-number-arrows">
+/* Стрелки вверх/вниз внутри числовых полей — без тёмных браузерных кнопок. */
+.number-input-wrap { position: relative; width: 100%; }
+.number-input-wrap input {
+  display: block;
+  width: 100%;
+  padding-right: 42px !important;
+  -webkit-appearance: textfield !important;
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
+.number-input-wrap input[type="number"]::-webkit-inner-spin-button,
+.number-input-wrap input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  margin: 0 !important;
+}
+.number-stepper {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.number-step-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 13px !important;
+  min-height: 13px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #748a96 !important;
+  cursor: pointer !important;
+  pointer-events: auto;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+.number-step-button svg { display: block; width: 11px; height: 7px; overflow: visible; }
+.number-step-button path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.number-step-button:hover { color: #168f88 !important; }
+html[data-theme="dark"] .number-step-button { color: #9ab3c0 !important; }
+html[data-theme="dark"] .number-step-button:hover { color: #68dfce !important; }
+</style>
+<style id="stable-flow-number-arrows-no-motion">
+/* Стрелки остаются неподвижными при наведении, фокусе и нажатии — как в Stable Flow. */
+.number-step-button,
+.number-step-button:hover,
+.number-step-button:focus,
+.number-step-button:focus-visible,
+.number-step-button:active {
+  transform: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: color .12s ease !important;
+}
+</style>
+<style id="fast-flow-type-popup-styles">
+  .kind-picker {
+    display:flex!important; align-items:center!important; justify-content:space-between!important; gap:12px!important;
+    width:100%!important; min-height:48px!important; padding:12px 14px!important;
+    border:1px solid #cbd9e0!important; border-radius:13px!important;
+    background:#fff!important; color:#263e50!important;
+    font:500 16px/1.4 var(--font-ui)!important; text-align:left!important;
+    box-shadow:none!important; cursor:pointer!important;
+    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease!important;
+  }
+  .kind-picker:hover { border-color:#8eb9c3!important; }
+  .kind-picker:focus, .kind-picker:focus-visible {
+    border-color:#168f88!important; outline:none!important;
+    box-shadow:0 0 0 3px rgba(22,143,136,.14)!important;
+  }
+  .kind-picker-chevron { flex:0 0 20px; width:20px; height:20px; color:#6f8795; }
+  #kind[hidden] { display:none!important; }
+  .kind-dialog {
+    width:min(440px,calc(100vw - 32px)); max-width:none; max-height:min(82vh,560px);
+    margin:auto; padding:0; overflow:hidden; border:1px solid #d6e3e9; border-radius:22px;
+    background:#fff; color:#20384b; box-shadow:0 24px 80px rgba(23,49,66,.24);
+  }
+  .kind-dialog::backdrop { background:rgba(13,28,40,.48); backdrop-filter:blur(3px); }
+  .kind-dialog-shell { display:flex; flex-direction:column; max-height:min(82vh,560px); padding:22px; }
+  .kind-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px; }
+  .kind-dialog-header h2 { margin:0 0 4px; color:#20384b; font-size:1.16rem; line-height:1.3; font-weight:800; }
+  .kind-dialog-header p { margin:0; color:#718493; font-size:.86rem; line-height:1.45; }
+  .kind-dialog-close {
+    display:grid!important; place-items:center!important;
+    flex:0 0 36px; width:36px; min-width:36px; min-height:36px!important; height:36px;
+    padding:0!important; border:1px solid #d6e3e9!important; border-radius:50%!important;
+    background:#f3f7fa!important; color:#405b6e!important; box-shadow:none!important;
+    font-size:0!important; line-height:0!important; text-align:center!important; cursor:pointer;
+  }
+  .kind-dialog-close svg { display:block; width:16px; height:16px; margin:0; flex:none; overflow:visible; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; fill:none; pointer-events:none; }
+  .kind-options { display:grid; gap:9px; overflow-y:auto; overscroll-behavior:contain; padding:2px 3px 2px 1px; }
+  .kind-option {
+    display:flex!important; align-items:center!important; justify-content:space-between!important; gap:14px!important;
+    width:100%!important; min-height:64px!important; padding:12px 14px!important;
+    border:1px solid #d6e3e9!important; border-radius:14px!important;
+    background:#fff!important; color:#263e50!important; text-align:left!important;
+    box-shadow:none!important; cursor:pointer!important;
+    transition:border-color .16s ease,background .16s ease,box-shadow .16s ease!important;
+  }
+  .kind-option:hover { border-color:#8eb9c3!important; background:#f6fafb!important; }
+  .kind-option:focus-visible { outline:none!important; border-color:#168f88!important; box-shadow:0 0 0 3px rgba(22,143,136,.14)!important; }
+  .kind-option-main { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .kind-option-value { color:#20384b; font-size:1rem; line-height:1.3; font-weight:780; }
+  .kind-option-detail { color:#718493; font-size:.82rem; line-height:1.35; }
+  .kind-option-check { flex:0 0 auto; color:#087f73; font-size:1.05rem; font-weight:900; opacity:0; }
+  .kind-option[aria-pressed="true"] { border-color:#168f88!important; background:#eaf7f4!important; box-shadow:inset 0 0 0 1px rgba(22,143,136,.08)!important; }
+  .kind-option[aria-pressed="true"] .kind-option-check { opacity:1; }
+  html[data-theme="dark"] .kind-picker { border-color:#3a5064!important; background:#0c1724!important; color:#edf5fa!important; }
+  html[data-theme="dark"] .kind-picker:hover { border-color:#648b9b!important; }
+  html[data-theme="dark"] .kind-picker:focus, html[data-theme="dark"] .kind-picker:focus-visible { border-color:#56c9b8!important; box-shadow:0 0 0 3px rgba(86,201,184,.16)!important; }
+  html[data-theme="dark"] .kind-picker-chevron { color:#9bb0bf; }
+  html[data-theme="dark"] .kind-dialog { border-color:#344b5e; background:#101d2b; color:#edf4ff; box-shadow:0 24px 80px rgba(0,0,0,.5); }
+  html[data-theme="dark"] .kind-dialog::backdrop { background:rgba(0,0,0,.64); }
+  html[data-theme="dark"] .kind-dialog-header h2 { color:#edf4ff; }
+  html[data-theme="dark"] .kind-dialog-header p { color:#91a7b7; }
+  html[data-theme="dark"] .kind-dialog-close { border-color:#40586a!important; background:#172838!important; color:#dce9f0!important; }
+  html[data-theme="dark"] .kind-option { border-color:#344b5e!important; background:#0c1724!important; color:#edf5fa!important; }
+  html[data-theme="dark"] .kind-option:hover { border-color:#648b9b!important; background:#142536!important; }
+  html[data-theme="dark"] .kind-option-value { color:#edf5fa; }
+  html[data-theme="dark"] .kind-option-detail { color:#91a7b7; }
+  html[data-theme="dark"] .kind-option[aria-pressed="true"] { border-color:#56c9b8!important; background:#163a3d!important; }
+  html[data-theme="dark"] .kind-option-check { color:#8de1d2; }
+  @media(max-width:480px) {
+    .kind-dialog { width:calc(100vw - 24px); max-height:84vh; border-radius:19px; }
+    .kind-dialog-shell { max-height:84vh; padding:18px; }
+    .kind-option { min-height:60px!important; }
+  }
+</style>
+<style id="sff-header-description-styles">
+  .sff-hero-info {
+    max-width: 930px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(112, 224, 209, .28);
+  }
+  .sff-hero-info[hidden] { display: none !important; }
+  .sff-hero-info-title {
+    margin: 0 0 7px;
+    color: #63d4c0;
+    font-size: .72rem;
+    font-weight: 850;
+    letter-spacing: .12em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .sff-hero-info p {
+    display: block;
+    max-width: 930px;
+    margin: 0 0 15px;
+    color: #c1cfe1;
+    font-size: .91rem;
+    line-height: 1.62;
+    white-space: normal;
+  }
+  .sff-hero-info p:last-child { margin-bottom: 0; }
+  .sff-hero-info strong { color: #f3f6ff; font-weight: 800; }
+  html[data-theme="light"] .sff-hero-info { border-top-color: rgba(22, 143, 136, .22); }
+  html[data-theme="light"] .sff-hero-info-title { color: #087f73; }
+  html[data-theme="light"] .sff-hero-info p { color: #526b7d; }
+  html[data-theme="light"] .sff-hero-info strong { color: #172d40; }
+  html[data-theme="dark"] .sff-hero-info p { color: #b8cbd8; }
+  html[data-theme="dark"] .sff-hero-info strong { color: #f0f6fb; }
+  @media (max-width: 760px) {
+    .sff-hero-info { margin-top: 12px; padding-top: 11px; }
+    .sff-hero-info p { margin-bottom: 13px; font-size: .88rem; line-height: 1.56; }
+    .sff-hero-info-title { font-size: .66rem; }
+  }
+</style>
+<style id="hero-description-real-paragraph-spacing">
+/* Гарантированные интервалы между смысловыми абзацами в описаниях БП и СБП.
+   Более общие правила .hero p задают margin:0!important, поэтому переопределяем их специфичным селектором. */
+.hero .sff-hero-info p {
+  display: block !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+}
+.hero .sff-hero-info p:last-child {
+  margin-bottom: 0 !important;
+}
+@media (max-width: 760px) {
+  .hero .sff-hero-info p {
+    margin-bottom: 12px !important;
+  }
+  .hero .sff-hero-info p:last-child {
+    margin-bottom: 0 !important;
+  }
+}
+</style>
+
+<style id="ff-result-payout-polish">
+#dailyPayoutMetric[data-payout-mode="single"] #dailyPayout {
+  font-size: clamp(.82rem, 1.12vw, 1.02rem) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -.015em !important;
+  overflow-wrap: anywhere !important;
+}
+#dailyPayoutMetric .metric-subtext { display:block; }
+@media(max-width:430px){
+  #dailyPayoutMetric[data-payout-mode="single"] #dailyPayout { font-size:clamp(.78rem,3.5vw,.92rem)!important; }
+}
+</style>
+<script id="cashflow-two-decimal-inputs">
+(function(){
+  const fields = [
+    { input: document.getElementById('amount'), min: 0, maxDecimals: 0 },
+    { input: document.getElementById('rate'), min: 0, maxDecimals: 2 }
+  ].filter(item => item.input);
+
+  function sanitize(input, maxDecimals) {
+    const raw = input.value;
+    if (!raw) return;
+
+    const separatorIndex = raw.search(/[.,]/);
+    let nextValue;
+    if (maxDecimals === 0) {
+      // Номинал — только целые рубли: при вставке десятичной записи оставляем целую часть.
+      const integerPart = separatorIndex >= 0 ? raw.slice(0, separatorIndex) : raw;
+      nextValue = integerPart.replace(/[^0-9]/g, '');
+    } else if (separatorIndex < 0) {
+      nextValue = raw.replace(/[^0-9]/g, '');
+    } else {
+      const whole = raw.slice(0, separatorIndex).replace(/[^0-9]/g, '');
+      const separator = raw.charAt(separatorIndex);
+      const fraction = raw.slice(separatorIndex + 1).replace(/[^0-9]/g, '').slice(0, maxDecimals);
+      nextValue = (whole || '0') + separator + fraction;
+    }
+
+    if (nextValue !== raw) {
+      const cursor = input.selectionStart;
+      input.value = nextValue;
+      if (cursor !== null) {
+        const safeCursor = Math.min(cursor, nextValue.length);
+        input.setSelectionRange(safeCursor, safeCursor);
+      }
+    }
+  }
+
+  function formatOnBlur(input, min, maxDecimals) {
+    const parsed = parseLocalizedDecimal(input.value, maxDecimals);
+    if (!Number.isFinite(parsed)) return;
+    const effectiveMin = input.id === 'amount' ? getMinimumNominal() : min;
+    const normalized = Math.max(effectiveMin, parsed);
+    const formattedValue = normalized.toLocaleString('ru-RU', {
+      useGrouping: input.id === 'amount',
+      minimumFractionDigits: maxDecimals,
+      maximumFractionDigits: maxDecimals
+    });
+    input.value = maxDecimals === 0 ? String(Math.round(normalized)) : normalized.toFixed(maxDecimals).replace('.', ',');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.value = formattedValue;
+  }
+
+  fields.forEach(({input,min,maxDecimals}) => {
+    input.type = 'text';
+    input.setAttribute('inputmode', maxDecimals === 0 ? 'numeric' : 'decimal');
+    input.setAttribute('autocomplete','off');
+    input.setAttribute('data-max-decimals', String(maxDecimals));
+    input.addEventListener('input', () => sanitize(input, maxDecimals), true);
+    input.addEventListener('change', () => sanitize(input, maxDecimals), true);
+    input.addEventListener('paste', () => requestAnimationFrame(() => sanitize(input, maxDecimals)));
+    input.addEventListener('keydown', event => {
+      if (maxDecimals === 0 && (event.key === ',' || event.key === '.' || event.code === 'NumpadDecimal')) {
+        event.preventDefault();
+      }
+    });
+    input.addEventListener('blur', () => formatOnBlur(input,min,maxDecimals));
+  });
+
+  // Номинал можно изменять колёсиком мыши на целый рубль, когда поле активно.
+  const amountInput = document.getElementById('amount');
+  if (amountInput) {
+    amountInput.dataset.min = String(getMinimumNominal());
+    const initialAmount = parseAmountInput(amountInput.value);
+    if (Number.isFinite(initialAmount)) {
+      amountInput.value = initialAmount.toLocaleString('ru-RU', { maximumFractionDigits: 0 });
+    }
+
+    amountInput.addEventListener('wheel', event => {
+      if (document.activeElement !== amountInput) return;
+      event.preventDefault();
+      if (event.deltaY === 0) return;
+
+      const current = parseAmountInput(amountInput.value);
+      const direction = event.deltaY < 0 ? 1 : -1;
+      const base = Number.isFinite(current) ? current : 0;
+      const next = Math.max(getMinimumNominal(), Math.round(base + direction));
+
+      amountInput.value = String(next);
+      amountInput.dispatchEvent(new Event('input', { bubbles: true }));
+      amountInput.dispatchEvent(new Event('change', { bubbles: true }));
+      amountInput.value = next.toLocaleString('ru-RU', { maximumFractionDigits: 0 });
+    }, { passive: false });
+  }
+})();
+</script>
+
+
+<script id="cashflow-rate-wheel-control">
+// Первое прокручивание пустого поля устанавливает 1 RUB; далее шаг ±1 RUB.
+(function(){
+  const rateInput = document.getElementById('rate');
+  if (!rateInput) return;
+
+  const MIN_RATE_CENTS = 100;
+  const STEP_CENTS = 100;
+  const formatRate = cents => (cents / 100).toFixed(2).replace('.', ',');
+
+  rateInput.addEventListener('wheel', event => {
+    if (document.activeElement !== rateInput) return;
+    event.preventDefault();
+    if (event.deltaY === 0) return;
+
+    const parsed = parseRateInput(rateInput.value);
+    const direction = event.deltaY < 0 ? 1 : -1;
+    // Не прибавляем шаг к минимуму при первом движении по пустому полю.
+    const nextCents = Number.isFinite(parsed)
+      ? Math.max(MIN_RATE_CENTS, Math.round(parsed * 100) + direction * STEP_CENTS)
+      : MIN_RATE_CENTS;
+
+    rateInput.value = formatRate(nextCents);
+    rateInput.dispatchEvent(new Event('input', { bubbles: true }));
+    rateInput.dispatchEvent(new Event('change', { bubbles: true }));
+    rateInput.value = formatRate(nextCents);
+  }, { passive: false });
+})();
+</script>
+
+
+<style id="fast-flow-result-polish-v2">
+/* Result cards: clearer hierarchy, balanced two-column supporting metrics. */
+#calculator > .card:nth-child(2) .metrics {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+#calculator > .card:nth-child(2) .metric {
+  display:flex!important;
+  min-width:0!important;
+  min-height:100px!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:0!important;
+  padding:16px 18px!important;
+  border-radius:17px!important;
+  box-shadow:0 3px 12px rgba(29,63,83,.045)!important;
+}
+#calculator > .card:nth-child(2) .metric span {
+  margin:0 0 7px!important;
+  font-size:.82rem!important;
+  font-weight:700!important;
+  line-height:1.38!important;
+}
+#calculator > .card:nth-child(2) .metric strong {
+  margin:0!important;
+  font-size:clamp(1.05rem,1.7vw,1.36rem)!important;
+  line-height:1.25!important;
+  letter-spacing:-.02em!important;
+  font-variant-numeric:tabular-nums!important;
+  overflow-wrap:anywhere!important;
+}
+#calculator > .card:nth-child(2) .metric.tariff-metric {
+  border-left:1px solid var(--cf-line)!important;
+}
+#calculator > .card:nth-child(2) .metric.wide { grid-column:1/-1!important; }
+#calculator > .card:nth-child(2) .metric:not(.wide) { grid-column:auto!important; }
+#calculator > .card:nth-child(2) .metric.primary {
+  min-height:112px!important;
+  border:1px solid #a8d8d0!important;
+  background:linear-gradient(135deg,#e7f6f2 0%,#edf6fa 100%)!important;
+}
+#calculator > .card:nth-child(2) .metric.primary span {
+  color:#32796f!important;
+  font-size:.86rem!important;
+}
+#calculator > .card:nth-child(2) .metric.primary strong {
+  color:#08786f!important;
+  font-size:clamp(1.35rem,2.2vw,1.75rem)!important;
+}
+#calculator > .card:nth-child(2) .metric-subtext {
+  display:block!important;
+  margin:6px 0 0!important;
+  color:#718493!important;
+  font-size:.74rem!important;
+  font-weight:550!important;
+  line-height:1.38!important;
+}
+#calculator > .card:nth-child(2) .rate-used-line {
+  padding-top:7px!important;
+  border-top:1px solid rgba(113,132,147,.2)!important;
+}
+#calculator > .card:nth-child(2) #rateUsed {
+  display:inline!important;
+  color:#405b6e!important;
+  font-size:inherit!important;
+  font-weight:750!important;
+  letter-spacing:0!important;
+}
+#calculator > .card:nth-child(2) #dailyPayoutMetric[data-payout-mode="single"] #dailyPayout {
+  font-size:clamp(.98rem,1.35vw,1.18rem)!important;
+  line-height:1.32!important;
+}
+#calculator > .card:nth-child(2) #dailyPayoutMetric[data-payout-mode="single"] .metric-subtext {
+  max-width:none!important;
+  width:100%!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  font-size:clamp(.56rem,.85vw,.72rem)!important;
+  letter-spacing:-.025em!important;
+}
+@media(max-width:760px){
+  #calculator > .card:nth-child(2) .metrics { gap:10px!important; }
+  #calculator > .card:nth-child(2) .metric { min-height:94px!important; padding:14px!important; }
+  #calculator > .card:nth-child(2) .metric.primary { min-height:104px!important; }
+  #calculator > .card:nth-child(2) .metric.primary strong { font-size:1.42rem!important; }
+}
+@media(max-width:430px){
+  #calculator > .card:nth-child(2) .metrics { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:9px!important; }
+  #calculator > .card:nth-child(2) .metric { min-height:88px!important; padding:12px!important; }
+  #calculator > .card:nth-child(2) .metric span { font-size:.74rem!important; line-height:1.32!important; }
+  #calculator > .card:nth-child(2) .metric strong { font-size:clamp(.88rem,3.7vw,1.03rem)!important; }
+  #calculator > .card:nth-child(2) .metric.primary { min-height:96px!important; }
+  #calculator > .card:nth-child(2) .metric.primary strong { font-size:1.22rem!important; }
+  #calculator > .card:nth-child(2) .metric-subtext { font-size:.68rem!important; }
+  #calculator > .card:nth-child(2) #dailyPayoutMetric[data-payout-mode="single"] #dailyPayout { font-size:clamp(.84rem,3.45vw,.96rem)!important; }
+}
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric {
+  border-color:#30475b!important;
+  background:linear-gradient(145deg,#17293a,#122131)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)!important;
+}
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric.tariff-metric { border-left-color:#30475b!important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric span,
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric-subtext { color:#a9bdca!important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric strong { color:#edf4fb!important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric.primary {
+  border-color:#286d68!important;
+  background:linear-gradient(135deg,#163a3b,#173144)!important;
+}
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric.primary span { color:#9bcfc6!important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric.primary strong { color:#8de1d2!important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .rate-used-line { border-top-color:rgba(169,189,202,.22)!important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) #rateUsed { color:#d5e5ec!important; }
+</style>
+
+
+<style id="cashflow-tariff-highlight-unified-final">
+/* Выделение активного тарифа — в едином стиле таблиц CashFlow */
+#tariffTable .vip-tariff-table tbody tr.selected-nominal {
+  background: #e8f7f3 !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+  box-shadow: inset 3px 0 #159b8d !important;
+}
+#tariffTable .vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #087f73 !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal {
+  background: #1c3a4b !important;
+  color: #b9e4dc !important;
+  box-shadow: inset 3px 0 #4bc4b2 !important;
+}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal td {
+  background: transparent !important;
+  color: #b9e4dc !important;
+}
+</style>
+
+
+<style id="cashflow-next-threshold-color-fix-v16">
+/* Цвет применяется только к числовому значению, с приоритетом над стилями карточек */
+#calculator > .card:nth-child(2) .metric-subtext.next-threshold #nextNominalValue.remaining-high { color:#d93636 !important; }
+#calculator > .card:nth-child(2) .metric-subtext.next-threshold #nextNominalValue.remaining-medium { color:#e58a18 !important; }
+#calculator > .card:nth-child(2) .metric-subtext.next-threshold #nextNominalValue.remaining-low { color:#15966a !important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric-subtext.next-threshold #nextNominalValue.remaining-high { color:#ff6969 !important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric-subtext.next-threshold #nextNominalValue.remaining-medium { color:#ffb347 !important; }
+html[data-theme="dark"] #calculator > .card:nth-child(2) .metric-subtext.next-threshold #nextNominalValue.remaining-low { color:#54d69a !important; }
+</style>
+
+</body></html>
+
+
+<style id="sff-payout-one-line-fix">
+/* СБП: пояснение о единовременной выплате располагается в одну строку. */
+#dailyPayoutMetric[data-payout-mode="single"] #payoutSubtext {
+  white-space: nowrap !important;
+  max-width: none !important;
+  width: 100% !important;
+  font-size: clamp(.56rem, .85vw, .72rem) !important;
+  letter-spacing: -.025em !important;
+}
+</style>

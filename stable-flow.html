@@ -1,5 +1,6 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f3f7fa"><meta name="description" content="Симулятор Стабильного Потока CashFlow: RUB, ERUB, 1% в день, 300 дней."><title>Симулятор Стабильного Потока — Stable Flow</title><style>
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f3f7fa" name="theme-color"/><meta content="Симулятор Стабильного Потока CashFlow: RUB, ERUB, 1% в день, 300 дней." name="description"/><title>Симулятор Стабильного Потока — СтП</title><style>
 :root {--bg: #080c14; --panel: #111a28; --line: #26354a; --text: #edf4ff; --muted: #91a2ba; --blue: #83b8ff; --cyan: #70e0d1; --orange: #ffb45e; --surface: #0b1523; --teal: #168f88; --teal-dark: #176d78; --radius-xl: 26px; --radius-lg: 19px; --radius-md: 14px; --font-ui: Inter, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 95% 0,#17324b 0,transparent 38%),radial-gradient(ellipse at 0 20%,#202044 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1020px;margin:auto;padding:24px 16px 55px}.hero{border:1px solid #304862;border-radius:25px;padding:26px;background:linear-gradient(120deg,#142b43,#111a2b 70%,#172338);box-shadow:0 20px 55px #0004}.eyebrow{color:var(--cyan);font-weight:800;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.13;margin:10px 0}.hero p{color:#b8c7dc;margin:0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}@media(max-width:740px){.layout{grid-template-columns:1fr}.hero{padding:21px}}.card{background:linear-gradient(155deg,#141f30,#101723);border:1px solid var(--line);border-radius:21px;padding:19px;margin-top:15px;box-shadow:0 12px 30px #0002}.card h2{font-size:1.12rem;margin:0 0 15px}.field{margin-bottom:15px}label{display:block;font-weight:650;margin-bottom:7px;color:#dbe5f6}.hint,.muted{color:var(--muted);font-size:.86rem}input,select{width:100%;padding:12px 13px;border:1px solid #34445d;border-radius:12px;background:#0a1220;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #70a7ff20}.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform{padding:12px;border:1px solid #2b3a50;border-radius:14px;background:#0d1522;color:var(--text);font:inherit;text-align:left;cursor:pointer}.platform small{display:block;color:var(--muted);margin-top:3px}.platform.active{border-color:var(--blue);background:#172942;box-shadow:inset 0 0 0 1px #70a7ff33}.ratebox{background:#0b1320;border:1px solid #27374d;border-radius:13px;padding:13px;margin-bottom:15px}.ratebox strong{color:var(--cyan);font-size:1.2rem}.tariff{background:linear-gradient(120deg,#16352f,#12251f);border:1px solid #2a554a;border-radius:16px;padding:16px;margin-bottom:12px}.tariff span,.metric span{color:#a9b9ce;font-size:.84rem;display:block}.tariff strong{display:block;font-size:2.2rem;color:var(--cyan)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0b1320;border:1px solid #27364b;border-radius:14px;padding:13px;min-width:0}.metric strong{display:block;font-size:clamp(1.05rem,3vw,1.4rem);margin-top:5px;overflow-wrap:anywhere}.metric.primary{background:#192a40;border-color:#34557c}.metric.primary strong{color:#a6c8ff}.wide{grid-column:1/-1}.btn{width:100%;border:0;border-radius:12px;background:linear-gradient(100deg,#6ea7ff,#79dcd5);color:#071320;font:inherit;font-weight:800;padding:13px;margin-top:13px;cursor:pointer}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:280px;background:#0b1320}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #263448}th{color:var(--muted);font-size:.84rem;background:#141f30}.active-row{background:#1b2b40;color:#a6c8ff}.note{margin-top:15px;background:#181b27;border:1px solid #35384a;color:#b4bfd0;padding:13px;border-radius:14px;font-size:.86rem}.foot{font-size:.8rem;color:#6e7c94;margin-top:18px}
 .notice{margin:16px 0;padding:14px 16px;border:1px solid #c99b45;border-radius:12px;background:rgba(201,155,69,.09);color:inherit}.notice strong{display:block;margin-bottom:8px;color:#e8bd67}.notice p{margin:6px 0;line-height:1.45}
@@ -123,16 +124,45 @@ html[data-theme="dark"] .active-row,html[data-theme="dark"] .active-row td { bac
 html[data-theme="dark"] .btn { border-color:#258f83; background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79); color:#fff; }
 
 
-/* Курс подтяжки доступен только для просмотра: без текстового курсора при нажатии */
+/* Поле курса ERUB: ручной ввод */
 #rate {
-  caret-color: transparent !important;
-  cursor: default !important;
-  user-select: none;
-  -webkit-user-select: none;
+  caret-color: auto !important;
+  cursor: text !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
 }
 #rate:focus {
+  border-color: #68dfce !important;
   outline: none !important;
-  box-shadow: none !important;
+  box-shadow: 0 0 0 3px rgba(104,223,206,.13) !important;
+}
+
+
+/* Единое управление числовыми полями: без скачков фокуса и толстой обводки. */
+.number-input-wrap input { caret-color: #087f73; }
+.number-input-wrap input:focus { outline: none !important; box-shadow: none !important; border-color: #168f88 !important; }
+.number-input-wrap input::placeholder { font-style: italic; color: #8a9aa5; opacity: 1; }
+html[data-theme="dark"] .number-input-wrap input:focus { border-color: #70e0d1 !important; }
+
+/* Список основных параметров в описании шапки */
+.program-description .description-parameters{display:grid;gap:6px;margin-top:2px}
+.program-description .description-parameters p{margin:0!important}
+.program-description .description-parameters ul{margin:0;padding-left:1.35rem;color:inherit;display:grid;gap:4px}
+.program-description .description-parameters li{padding-left:2px;color:inherit}
+html[data-theme="dark"] .program-description .description-parameters li{color:#c1cfdd}
+html:not([data-theme="dark"]) .program-description .description-parameters li{color:#526b7d}
+
+
+
+/* Единые расстояния между основными блоками — по образцу Быстрого Потока. */
+main { display:flex!important; flex-direction:column!important; gap:16px!important; }
+.hero { margin:0!important; }
+.layout { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:16px!important; margin:0!important; width:100%!important; }
+.layout > .card { margin:0!important; min-width:0!important; }
+main > .usage-card { margin:0!important; }
+@media (max-width:760px) {
+  main { gap:12px!important; }
+  .layout { gap:12px!important; }
 }
 
 </style><style id="fast-flow-unified-design">
@@ -357,8 +387,6 @@ ol li{margin:8px 0}
  .metric span{font-size:10px}
 }
 </style>
-
-
 <style id="growing-flow-final-design">
 :root{color-scheme:light;--bg:#f3f7fa;--panel:#fff;--line:#dce6ed;--text:#203344;--muted:#667d8e;--accent:#168f88;--accent-soft:#dff5f0;--hero1:#e8f5f5;--hero2:#edf3fb}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -457,8 +485,6 @@ html[data-theme="dark"] .theme-toggle{border-color:#40586a;background:#172838;co
 @media(max-width:760px){.hero{padding:72px 20px 23px;border-radius:22px}.hero h1{font-size:clamp(28px,7.2vw,36px);line-height:1.14}.hero .program-label{font-size:clamp(17px,4.5vw,23px)}.hero p{font-size:15px}.theme-toggle{top:14px;right:14px;min-height:42px;padding:8px 13px;font-size:14px}}
 @media(max-width:390px){.hero{padding:66px 16px 19px}.theme-toggle{font-size:12px}}
 </style>
-
-
 <style id="year-flow-unified-colors">
 /* Цветовая система Year Flow — единая для всех трёх калькуляторов */
 :root{--bg:#080c14;--panel:#111a28;--surface:#0b1523;--line:#263a52;--text:#edf4ff;--muted:#91a2ba;--blue:#83b8ff;--cyan:#70e0d1;--teal:#168f88;--teal-dark:#176d78}
@@ -495,7 +521,6 @@ html[data-theme="light"] .note{border-color:#dce7ed;background:#f5f9fb;color:#52
 html[data-theme="light"] .notice{border-color:#ead8b5;background:#fff9ed;color:#705a32} html[data-theme="light"] .notice strong{color:#9a7024}
 html[data-theme="light"] .copy-feedback{color:#087f73}
 </style>
-
 <style id="growing-flow-readable-light-text-fix">
 /* Единая читаемая типографика для инструкции и информационных блоков */
 html:not([data-theme="dark"]) .usage-card ol,
@@ -515,7 +540,6 @@ html[data-theme="dark"] .usage-card .usage-note strong {
 }
 html[data-theme="dark"] .usage-card .note { color:#aebed0 !important; }
 </style>
-
 <style id="vip-shared-style-alignment">
 :root { --font-ui: Inter, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif; }
 html, body { font-family: var(--font-ui); }
@@ -537,7 +561,6 @@ input, select, textarea { font-family:inherit; font-size:16px; color:var(--text)
 .usage-card ol li strong { font-size:15px !important; line-height:1.55 !important; }
 .usage-card > .note, .usage-card .usage-note { font-size:14px !important; line-height:1.55 !important; }
 </style>
-
 <style id="vip-table-selection-highlight">
 /* Выделение выбранной строки таблицы — как в Year Flow и VIP Fast Flow */
 .tablewrap tbody tr.active-row,
@@ -575,7 +598,6 @@ html[data-theme="dark"] .overflow-wrap tbody tr.active-row td {
 .usage-card ol li { margin: 0 !important; padding: 0 !important; line-height: 1.55 !important; }
 .usage-card > .note { margin-top: 20px !important; }
 </style>
-
 <style id="year-flow-matched-growing-table">
 /* Таблица Growing Flow оформлена в стиле Year Flow; тарифы и логика не меняются. */
 .tablewrap {
@@ -612,8 +634,6 @@ html[data-theme="dark"] .tablewrap td { color:#d7e3ec; }
   .tablewrap th, .tablewrap td { padding:11px 12px; }
 }
 </style>
-
-
 <style id="growing-table-heading-year-flow-typography">
 /* Заголовки таблицы в единой типографике с Year Flow */
 .tablewrap table thead th {
@@ -625,7 +645,6 @@ html[data-theme="dark"] .tablewrap td { color:#d7e3ec; }
   text-transform: none !important;
 }
 </style>
-
 <style id="cashflow-shared-design-standard">
 
 /* CASHFLOW SHARED DESIGN STANDARD v1 — visual-only layer; calculations and behavior remain page-specific */
@@ -718,7 +737,6 @@ html[data-theme="dark"] .hero .theme-toggle{border-color:#40586a!important;backg
 @media(max-width:760px){.hero{min-height:0!important;padding:68px 20px 22px!important;border-radius:21px!important}.hero .theme-toggle{top:13px!important;right:14px!important;min-height:38px!important;padding:7px 11px!important;font-size:.76rem!important}.hero .program-label{margin-top:0!important;margin-bottom:8px!important;font-size:.66rem!important}.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important;line-height:1.14!important}.hero p{font-size:.9rem!important;line-height:1.55!important}}
 @media(max-width:390px){.hero{padding:64px 16px 19px!important}.hero .theme-toggle{right:12px!important;top:12px!important}}
 </style>
-
 <style id="cashflow-growing-flow-table-highlight-match">
 /* Выделение выбранной строки тарифной таблицы — единый стиль VIP / Year Flow */
 .tablewrap table tbody tr.active-row {
@@ -742,8 +760,6 @@ html[data-theme="dark"] .tablewrap table tbody tr.active-row td {
   color: #b9e4dc !important;
 }
 </style>
-
-
 <style id="cashflow-ecosystem-optimization">
 /* Общий технический слой адаптации CashFlow Ecosystem — без изменения расчётов и оформления карточек. */
 :root { -webkit-tap-highlight-color: transparent; }
@@ -776,36 +792,655 @@ table { max-width:100%; }
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 </style>
+<style id="copied-cashflow-shared-design-standard">
 
-
-<style id="stable-flow-full-width">
-html, body { width:100%; max-width:none; }
-body { margin:0; }
-main {
-  width:100% !important;
-  max-width:none !important;
-  margin:0 !important;
-  padding-left:clamp(14px, 2vw, 36px) !important;
-  padding-right:clamp(14px, 2vw, 36px) !important;
+/* CASHFLOW SHARED DESIGN STANDARD v1 — visual-only layer; calculations and behavior remain page-specific */
+:root{
+  color-scheme:light;
+  --cf-bg:#f3f7fa; --cf-panel:#ffffff; --cf-surface:#f3f7fa; --cf-line:#d6e3e9;
+  --cf-text:#20384b; --cf-muted:#718493; --cf-label:#405b6e;
+  --cf-teal:#087f73; --cf-teal-2:#168f88; --cf-blue:#397ca8;
+  --cf-radius-xl:26px; --cf-radius-lg:19px; --cf-radius-md:14px;
+  --font-ui:Inter,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;
 }
-.hero, .card, .layout { width:100%; max-width:none; }
+html,body{font-family:var(--font-ui)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-size:15px!important;line-height:1.58!important;letter-spacing:.005em!important;background:var(--cf-bg)!important;color:var(--cf-text)!important}
+main{width:min(100%,1280px)!important;max-width:1280px!important;margin-inline:auto!important;padding:24px clamp(12px,2.2vw,30px) 54px!important}
+.hero{border:1px solid var(--cf-line)!important;border-radius:var(--cf-radius-xl)!important;background:linear-gradient(112deg,#f7fbfd 0%,#edf5f7 58%,#e9f5f2 100%)!important;box-shadow:0 18px 48px rgba(39,75,96,.10)!important;padding:clamp(22px,3vw,34px)!important}
+.hero h1,h1,.hero h1{font-family:var(--font-ui)!important;font-size:clamp(2rem,3.3vw,2.85rem)!important;line-height:1.14!important;letter-spacing:-.04em!important;font-weight:820!important;color:#172d40!important}
+.hero p,.subtitle,.description{font-size:.95rem!important;line-height:1.6!important;color:#607789!important}
+.eyebrow,.program-label{color:var(--cf-teal)!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.15em!important;line-height:1.35!important}
+.layout{gap:16px!important}
+.card{border:1px solid var(--cf-line)!important;border-radius:var(--cf-radius-xl)!important;background:linear-gradient(155deg,#fff 0%,#f8fbfd 100%)!important;box-shadow:0 12px 34px rgba(39,75,96,.08)!important;padding:22px!important}
+.card h2,.section-title,h2{font-size:1.18rem!important;line-height:1.3!important;font-weight:780!important;color:var(--cf-text)!important;letter-spacing:-.018em!important}
+label,.field-label{font-size:.93rem!important;line-height:1.4!important;font-weight:700!important;color:var(--cf-label)!important}
+.hint,.muted,.foot,.description small{font-size:.84rem!important;line-height:1.55!important;color:var(--cf-muted)!important}
+input,select,textarea{font-family:var(--font-ui)!important;font-size:16px!important;line-height:1.4!important;min-height:48px!important;border:1px solid #cbd9e0!important;border-radius:13px!important;background:#fff!important;color:#263e50!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#168f88!important;box-shadow:0 0 0 3px rgba(22,143,136,.14)!important}
+input::placeholder,textarea::placeholder{color:#8a9aa5!important}
+.metric,.ratebox,.result-card,.stat-card{border:1px solid var(--cf-line)!important;border-radius:16px!important;background:#f3f7fa!important}
+.metric span,.tariff span,.metric-label{font-size:.82rem!important;line-height:1.4!important;font-weight:650!important;color:var(--cf-muted)!important}
+.metric strong,.result-value{font-size:1.2rem!important;font-weight:800!important;line-height:1.25!important;color:var(--cf-text)!important;font-variant-numeric:tabular-nums}
+.metric.primary,.primary-metric{border-color:#a8d8d0!important;background:#e5f5f1!important}
+.metric.primary strong,.primary-metric .result-value,.ratebox strong,.tariff strong{color:var(--cf-teal)!important}
+.note,.usage-note,.usage-card .usage-note,.notice,.info,.warning{border-radius:14px!important;font-size:.86rem!important;line-height:1.55!important}
+.btn,button.btn,.copy-btn,.copy-button{min-height:48px!important;border:1px solid #168f88!important;border-radius:14px!important;background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79)!important;color:#fff!important;font-family:var(--font-ui)!important;font-size:.9rem!important;font-weight:780!important;letter-spacing:.005em!important;box-shadow:0 8px 20px rgba(22,100,112,.16)!important;transition:filter .16s ease,transform .16s ease,box-shadow .16s ease!important}
+.btn:hover:not(:disabled),button.btn:hover:not(:disabled),.copy-btn:hover:not(:disabled),.copy-button:hover:not(:disabled){filter:brightness(1.06)!important;transform:translateY(-1px)}
+.btn:active:not(:disabled),button.btn:active:not(:disabled),.copy-btn:active:not(:disabled),.copy-button:active:not(:disabled){transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,.copy-btn:focus-visible,.copy-button:focus-visible{outline:3px solid rgba(22,143,136,.25)!important;outline-offset:2px!important}
+.copy-feedback{min-height:1.35em!important;font-size:.82rem!important;line-height:1.4!important;color:#087f73!important}
+.tablewrap,.table-wrap,.tariff-table-wrap,.tiers-wrap{border:1px solid var(--cf-line)!important;border-radius:15px!important;overflow:auto!important;background:#fff!important;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse!important;background:#fff!important;color:#304b60!important;font-size:.88rem!important}
+th,td{padding:11px 13px!important;border-bottom:1px solid #e5edf1!important;text-align:left!important}
+th{background:#eff5f7!important;color:#496477!important;font-size:.8rem!important;font-weight:750!important;line-height:1.35!important}
+td{color:#304b60!important;font-size:.88rem!important;line-height:1.45!important;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#f2f8f8!important}
+.active-row,.selected-nominal{background:#e5f5f1!important;color:#087f73!important;font-weight:750!important}
+.active-row td,.selected-nominal td{color:#087f73!important}
+.usage-card ol,.usage-guide .usage-steps{font-size:.91rem!important;line-height:1.58!important;color:#405b6e!important}
+.usage-card ol strong,.usage-guide .usage-steps strong,.usage-note strong{color:#087f73!important;font-weight:780!important}
+.theme-toggle{font-family:var(--font-ui)!important;font-size:.82rem!important;font-weight:720!important;border-radius:999px!important}
+/* Shared dark theme */
+html[data-theme="dark"]{color-scheme:dark!important;background:#0a111b!important}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 12% -8%,rgba(48,104,151,.25),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(36,112,105,.14),transparent 30%),linear-gradient(180deg,#080f1b 0%,#070c15 55%,#0a1220 100%)!important;color:#edf4ff!important}
+html[data-theme="dark"] .hero{border-color:rgba(117,164,207,.28)!important;background:linear-gradient(112deg,#142b43,#111a2b 70%,#173338)!important;box-shadow:0 20px 55px rgba(0,0,0,.28)!important}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] h1,html[data-theme="dark"] .card h2,html[data-theme="dark"] h2{color:#edf4ff!important}
+html[data-theme="dark"] .hero p{color:#b8cbd8!important}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .program-label{color:#75d8c8!important}
+html[data-theme="dark"] .card{border-color:#293d50!important;background:linear-gradient(155deg,#142131 0%,#101b29 100%)!important;box-shadow:0 14px 34px rgba(0,0,0,.24)!important}
+html[data-theme="dark"] label,html[data-theme="dark"] .field-label{color:#cbd9e5!important}
+html[data-theme="dark"] .hint,html[data-theme="dark"] .muted,html[data-theme="dark"] .foot{color:#9aafbf!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{border-color:#3a5064!important;background:#0c1724!important;color:#edf5fa!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8297a8!important}
+html[data-theme="dark"] .metric,html[data-theme="dark"] .ratebox,html[data-theme="dark"] .result-card,html[data-theme="dark"] .stat-card{border-color:#30485b!important;background:linear-gradient(145deg,#17293a,#112131)!important}
+html[data-theme="dark"] .metric span,html[data-theme="dark"] .tariff span,html[data-theme="dark"] .metric-label{color:#afc2d0!important}
+html[data-theme="dark"] .metric strong,html[data-theme="dark"] .result-value{color:#eff6fa!important}
+html[data-theme="dark"] .metric.primary,html[data-theme="dark"] .primary-metric{border-color:#287d75!important;background:linear-gradient(135deg,#173c46,#12343a)!important}
+html[data-theme="dark"] .metric.primary strong,html[data-theme="dark"] .primary-metric .result-value,html[data-theme="dark"] .ratebox strong,html[data-theme="dark"] .tariff strong{color:#8be3d3!important}
+html[data-theme="dark"] .note,html[data-theme="dark"] .usage-note,html[data-theme="dark"] .usage-card .usage-note{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme="dark"] .usage-card ol,html[data-theme="dark"] .usage-guide .usage-steps{color:#b9cbd8!important}
+html[data-theme="dark"] .usage-card ol strong,html[data-theme="dark"] .usage-guide .usage-steps strong,html[data-theme="dark"] .usage-note strong{color:#e9f2f8!important}
+html[data-theme="dark"] .tablewrap,html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .tariff-table-wrap,html[data-theme="dark"] .tiers-wrap{border-color:#344b5e!important;background:#101d2b!important}
+html[data-theme="dark"] table{background:#101d2b!important;color:#d7e3ec!important}
+html[data-theme="dark"] th{border-color:#30465a!important;background:#1b3042!important;color:#bed0de!important}
+html[data-theme="dark"] td{border-color:#263c4f!important;color:#d7e3ec!important}
+html[data-theme="dark"] tbody tr:hover{background:#1b3042!important}
+html[data-theme="dark"] .active-row,html[data-theme="dark"] .selected-nominal{background:#1c3a4b!important;color:#b9e4dc!important}
+html[data-theme="dark"] .active-row td,html[data-theme="dark"] .selected-nominal td{color:#b9e4dc!important}
+html[data-theme="dark"] .btn,html[data-theme="dark"] button.btn,html[data-theme="dark"] .copy-btn,html[data-theme="dark"] .copy-button{border-color:#258f83!important;background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79)!important;color:#fff!important}
+html[data-theme="dark"] .copy-feedback{color:#83dfd0!important}
+@media(max-width:760px){body{font-size:14.5px!important}main{padding:14px 12px 34px!important}.hero{padding:21px 19px!important;border-radius:21px!important}.hero h1,h1,.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important}.card{padding:17px!important;border-radius:19px!important}.card h2,h2{font-size:1.12rem!important}.metric{padding:13px!important}.metric strong{font-size:1.12rem!important}button.btn,.btn,.copy-btn,.copy-button{min-height:46px!important;font-size:.88rem!important}th,td{padding:10px 11px!important}}
+@media(max-width:390px){main{padding-left:10px!important;padding-right:10px!important}.hero{padding:17px!important}.card{padding:14px!important}.metric strong{font-size:1.05rem!important}}
+
+</style><style id="copied-cashflow-shared-header-standard">
+/* One header system for every CashFlow simulator page */
+.hero{position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:190px!important;margin:0 0 16px!important;padding:clamp(28px,3vw,38px)!important;border-radius:26px!important}
+.hero .theme-toggle{position:absolute!important;z-index:3!important;top:18px!important;right:20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:40px!important;padding:8px 13px!important;border:1px solid #cbd9e0!important;border-radius:999px!important;background:rgba(255,255,255,.92)!important;color:#29485c!important;font:700 .82rem/1.2 var(--font-ui)!important;box-shadow:0 4px 14px rgba(34,70,91,.08)!important}
+.hero .program-label{display:block!important;margin:22px 0 8px!important;font-size:.7rem!important;font-weight:850!important;letter-spacing:.15em!important;line-height:1.35!important;text-transform:uppercase!important}
+.hero h1{max-width:1000px!important;margin:0 0 10px!important;font-size:clamp(2rem,3.3vw,2.85rem)!important;line-height:1.14!important;letter-spacing:-.04em!important;font-weight:820!important;text-wrap:balance!important;overflow-wrap:anywhere!important}
+.hero p{max-width:900px!important;margin:0!important;font-size:.95rem!important;line-height:1.6!important}
+html[data-theme="dark"] .hero .theme-toggle{border-color:#40586a!important;background:#172838!important;color:#e6f1f6!important;box-shadow:0 4px 14px rgba(0,0,0,.22)!important}
+@media(max-width:760px){.hero{min-height:0!important;padding:68px 20px 22px!important;border-radius:21px!important}.hero .theme-toggle{top:13px!important;right:14px!important;min-height:38px!important;padding:7px 11px!important;font-size:.76rem!important}.hero .program-label{margin-top:0!important;margin-bottom:8px!important;font-size:.66rem!important}.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important;line-height:1.14!important}.hero p{font-size:.9rem!important;line-height:1.55!important}}
+@media(max-width:390px){.hero{padding:64px 16px 19px!important}.hero .theme-toggle{right:12px!important;top:12px!important}}
+</style><style id="copied-cashflow-ecosystem-optimization">
+/* Общий технический слой адаптации CashFlow Ecosystem — без изменения расчётов и оформления карточек. */
+:root { -webkit-tap-highlight-color: transparent; }
+html { width:100%; max-width:100%; min-width:0; scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { width:100%; max-width:100%; min-width:0; overflow-x:hidden; }
+*, *::before, *::after { box-sizing:border-box; }
+main, header, footer, section, article, nav, aside, .card, .hero, .layout, .grid { min-width:0; }
+img, svg, video, canvas, iframe { max-width:100%; }
+input, select, textarea, button { max-width:100%; }
+button, a, select, input[type="button"], input[type="submit"] { touch-action:manipulation; }
+button:not(.theme-toggle), input[type="button"], input[type="submit"], input[type="reset"] {
+  min-height:44px;
+  line-height:1.25;
+}
+input, select, textarea { min-width:0; }
+:focus-visible { outline-offset:3px; }
+.tablewrap, .table-wrap, .table-wrapper, .table-responsive, .tiers-wrap, .overflow-wrap {
+  max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+table { max-width:100%; }
+.result, .metric, .field, .content, .card, .hero { overflow-wrap:anywhere; }
 @media (max-width:760px) {
-  main { padding-left:12px !important; padding-right:12px !important; }
+  html { scroll-padding-top:72px; }
+  main { max-width:100%; }
+  button:not(.theme-toggle), input[type="button"], input[type="submit"], input[type="reset"] { min-height:46px; }
+  input, select, textarea { font-size:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+</style><style id="stable-flow-cumulative-reference-style">/* Stable Flow — оформление по эталону Cumulative Flow. Только визуальные изменения. */
+.layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  margin:0!important;
+}
+.layout>.card{margin:16px 0!important;min-width:0!important}
+
+/* Описание встроено в шапку так же, как в Cumulative Flow. */
+.program-description{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:14px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#526b7d!important;
+  font-size:.96rem!important;
+  line-height:1.6!important;
+}
+.program-description h2{
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#087f73!important;
+  font-size:.86rem!important;
+  font-weight:800!important;
+  line-height:1.4!important;
+  letter-spacing:0!important;
+}
+.program-description p{
+  max-width:850px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#526b7d!important;
+  font-size:.96rem!important;
+  line-height:1.6!important;
+}
+.program-description p:last-child{margin-bottom:0!important}
+.program-description strong{color:#203b50!important;font-weight:800!important}
+
+/* Поля и подсказки — те же размеры и поверхность, что в Cumulative Flow. */
+.number-input-wrap input[data-numeric="true"]{appearance:none!important;-webkit-appearance:none!important;cursor:text!important;caret-color:#087f73!important;}
+html[data-theme="dark"] .number-input-wrap input[data-numeric="true"]{caret-color:#68dfce!important;}
+.field-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin-top:8px!important}
+.field{min-width:0!important;margin:0 0 14px!important}
+.field label{display:block!important;margin:0 0 8px!important;color:#405b6e!important;font-size:.93rem!important;font-weight:700!important;line-height:1.4!important}
+.number-input-wrap{width:100%!important;min-width:0!important}
+.number-input-wrap input[data-numeric=true]{width:100%!important;min-height:49px!important;border:1px solid #cbd9e0!important;border-radius:13px!important;background:#fff!important;color:#263e50!important;font:500 16px/1.4 var(--font-ui)!important;box-shadow:none!important}
+.number-input-wrap input[data-numeric=true]:focus{border-color:#168f88!important;outline:none!important;box-shadow:0 0 0 3px rgba(22,143,136,.14)!important;background:#fff!important}
+.field-hint{
+  display:block!important;
+  margin:9px 0 0!important;
+  padding:11px 13px!important;
+  border:1px solid #d6e3e9!important;
+  border-radius:13px!important;
+  background:#f3f7fa!important;
+  color:#5b7182!important;
+  font-size:.84rem!important;
+  line-height:1.5!important;
+}
+
+/* Информационные карточки, условия программы и результаты. */
+.ratebox{
+  margin:14px 0 0!important;
+  padding:14px 16px!important;
+  border:1px solid #d6e3e9!important;
+  border-radius:15px!important;
+  background:#f3f7fa!important;
+  color:#5b7182!important;
+  line-height:1.55!important;
+}
+.ratebox .muted{color:#718493!important;font-size:.84rem!important}
+.ratebox strong{color:#087f73!important;font-size:1.08rem!important;font-weight:800!important}
+.metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.metric{
+  min-width:0!important;
+  padding:17px 18px!important;
+  border:1px solid #d7e4ea!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#f8fbfc,#f1f7f8)!important;
+}
+.metric span{display:block!important;margin-bottom:7px!important;color:#718493!important;font-size:.86rem!important;font-weight:700!important;line-height:1.4!important}
+.metric strong{display:block!important;color:#203b50!important;font-size:clamp(1.1rem,2vw,1.45rem)!important;font-weight:850!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+.metric.primary{border-color:#b9dfd9!important;background:linear-gradient(135deg,#e8f7f4,#edf7fb)!important}
+.metric.primary strong{color:#08786f!important}
+.metric.wide{grid-column:1/-1!important}
+
+/* Статус и пояснения в том же стиле, что заметки Cumulative Flow. */
+.note{
+  border:1px solid #d6e3e9!important;
+  border-radius:14px!important;
+  background:#f3f7fa!important;
+  color:#5b7182!important;
+  font-size:.86rem!important;
+  line-height:1.55!important;
+}
+#status{margin-top:16px!important;padding:12px 14px!important}
+.formula-note{display:grid!important;gap:9px!important;margin-top:14px!important;padding:14px 15px!important}
+.formula-note>strong{display:block!important;margin:0!important;color:#203b50!important;font-weight:800!important}
+.formula-note p{
+  margin:0!important;
+  padding:10px 12px!important;
+  border-left:3px solid #168f88!important;
+  border-radius:9px!important;
+  background:#e8f4f3!important;
+  color:#234e50!important;
+  line-height:1.55!important;
+}
+.disclaimer-note{margin-top:11px!important;padding:13px 15px!important}
+.usage-card ol{display:grid!important;gap:10px!important;margin:0!important;padding-left:1.35rem!important;color:#405b6e!important;font-size:.91rem!important;line-height:1.58!important}
+.usage-card ol li{padding-left:3px!important}
+.usage-card ol strong{color:#087f73!important;font-weight:780!important}
+
+/* Единая мобильная раскладка. */
+@media(max-width:760px){
+  main{padding:14px 12px 34px!important}
+  .hero{min-height:0!important;padding:68px 20px 22px!important;border-radius:21px!important}
+  .hero .theme-toggle{top:13px!important;right:14px!important;min-height:38px!important;padding:7px 11px!important;font-size:.76rem!important}
+  .hero .program-label{margin:0 0 8px!important;font-size:.66rem!important}
+  .hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important;line-height:1.14!important}
+  .program-description{gap:12px!important;margin-top:12px!important}
+  .program-description p{font-size:.92rem!important;line-height:1.58!important}
+  .card{padding:17px!important;border-radius:19px!important}
+  .card h2{font-size:1.12rem!important}
+  .field-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .metric{padding:13px!important}
+  .metric strong{font-size:1.12rem!important}
+  .btn{min-height:46px!important;font-size:.88rem!important}
+}
+@media(max-width:390px){
+  main{padding-left:10px!important;padding-right:10px!important}
+  .hero{padding:64px 16px 19px!important}
+  .card{padding:14px!important}
+  .metrics{grid-template-columns:minmax(0,1fr)!important}
+  .metric.wide{grid-column:1!important}
+  .metric strong{font-size:1.05rem!important}
+}
+
+/* Тёмная тема — палитра Cumulative Flow. */
+html[data-theme=dark] .program-description{color:#b8cbd8!important}
+html[data-theme=dark] .program-description h2{color:#75d8c8!important}
+html[data-theme=dark] .program-description p{color:#b8cbd8!important}
+html[data-theme=dark] .program-description strong{color:#edf4ff!important}
+html[data-theme=dark] .field label{color:#cbd9e5!important}
+html[data-theme=dark] .field-hint{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme=dark] .ratebox{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme=dark] .ratebox .muted{color:#9aafbf!important}
+html[data-theme=dark] .ratebox strong{color:#8be3d3!important}
+html[data-theme=dark] .metric{border-color:#30485b!important;background:linear-gradient(145deg,#17293a,#112131)!important}
+html[data-theme=dark] .metric span{color:#afc2d0!important}
+html[data-theme=dark] .metric strong{color:#eff6fa!important}
+html[data-theme=dark] .metric.primary{border-color:#287d75!important;background:linear-gradient(135deg,#173c46,#12343a)!important}
+html[data-theme=dark] .metric.primary strong{color:#8be3d3!important}
+html[data-theme=dark] .note{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme=dark] .formula-note>strong{color:#edf4fb!important}
+html[data-theme=dark] .formula-note p{border-left-color:#42bbae!important;background:#1b3a3b!important;color:#d0ece7!important}
+html[data-theme=dark] .usage-card ol{color:#b9cbd8!important}
+html[data-theme=dark] .usage-card ol strong{color:#e9f2f8!important}
+html[data-theme=dark] .min-warning{color:#ff7777!important}
+
+/* Подсказки интерфейса удалены: скрываем оставшиеся legacy-элементы. */
+.field-hint, .hint, .usage-guide, .intro { display:none !important; }
+</style>
+<style id="fast-flow-reference-layout">
+/* Layout and visual rhythm aligned to the supplied Fast Flow reference */
+main{width:min(100%,1280px)!important;max-width:1280px!important;margin-inline:auto!important;padding:24px clamp(14px,2.2vw,30px) 56px!important}
+.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:0!important;min-height:0!important;margin:0 0 16px!important;padding:30px!important;border:1px solid rgba(111,180,190,.22)!important;border-radius:28px!important;background:linear-gradient(118deg,#142b43 0%,#101d2e 58%,#102b30 100%)!important;box-shadow:0 22px 60px rgba(0,0,0,.28)!important}
+.hero h1{max-width:1000px!important;margin:0 0 10px!important;font-size:clamp(2rem,3.3vw,2.85rem)!important;line-height:1.14!important;letter-spacing:-.04em!important;font-weight:820!important;color:#edf5ff!important}
+.hero .program-label{display:block!important;margin:0 0 8px!important;color:#68dfce!important;font-size:.7rem!important;font-weight:850!important;letter-spacing:.15em!important;line-height:1.35!important;text-transform:uppercase!important}
+.program-description{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%!important;max-width:900px!important;margin:20px 0 0!important;padding:17px 0 0!important;border:0!important;border-top:1px solid rgba(104,223,206,.22)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#c1cfe1!important;font-size:.96rem!important;line-height:1.6!important}
+.program-description h2{margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#68dfce!important;font-size:.86rem!important;font-weight:800!important;line-height:1.4!important;letter-spacing:.02em!important;text-transform:uppercase!important}
+.program-description p{max-width:850px!important;margin:0!important;padding:0!important;color:#c1cfe1!important;font-size:.96rem!important;line-height:1.6!important}
+.program-description p strong{color:#edf5ff!important;font-weight:800!important}
+.layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;margin:0!important;width:100%!important}
+.layout>.card,.card{min-width:0!important;margin:0 0 16px!important;padding:clamp(18px,2.2vw,26px)!important;border:1px solid rgba(137,166,197,.18)!important;border-radius:22px!important;background:linear-gradient(155deg,#142131 0%,#101b29 100%)!important;box-shadow:0 14px 34px rgba(0,0,0,.20)!important;color:#edf5ff!important}
+.card h2,.section-title,h2{margin:0 0 18px!important;color:#edf5ff!important;font-size:1.12rem!important;line-height:1.3!important;font-weight:780!important;letter-spacing:-.018em!important}
+.field-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin-top:8px!important}
+.field{min-width:0!important;margin:0 0 14px!important}
+.field label{display:block!important;margin:0 0 8px!important;color:#cbd9e5!important;font-size:.93rem!important;font-weight:700!important;line-height:1.4!important}
+.number-input-wrap{width:100%!important;min-width:0!important}
+.number-input-wrap input[data-numeric="true"]{width:100%!important;min-height:49px!important;border:1px solid #3a5064!important;border-radius:13px!important;background:#0c1724!important;color:#edf5ff!important;font:500 16px/1.4 var(--font-ui)!important;box-shadow:none!important}
+.number-input-wrap input[data-numeric="true"]:focus{border-color:#68dfce!important;outline:none!important;box-shadow:0 0 0 3px rgba(104,223,206,.14)!important}
+.number-input-wrap input::placeholder{font-style:normal!important;color:#8297a8!important;opacity:1!important}
+.metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.metric{min-width:0!important;padding:14px!important;border:1px solid #30485b!important;border-radius:15px!important;background:#0b1522!important}
+.metric span{display:block!important;color:#9eafc4!important;font-size:.82rem!important;line-height:1.4!important;font-weight:650!important}
+.metric strong{display:block!important;margin-top:5px!important;color:#eff6fa!important;font-size:clamp(1.05rem,2vw,1.3rem)!important;line-height:1.25!important;font-weight:800!important;overflow-wrap:anywhere!important;font-variant-numeric:tabular-nums!important}
+.metric.primary{border-color:rgba(104,223,206,.38)!important;background:linear-gradient(135deg,rgba(23,60,70,.85),rgba(15,42,49,.92))!important}
+.metric.primary strong{color:#8fe3d7!important}
+.metric.wide{grid-column:1/-1!important}
+.btn{width:100%!important;min-height:48px!important;margin-top:14px!important;border:1px solid #258f83!important;border-radius:14px!important;background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79)!important;color:#fff!important;font-weight:800!important;box-shadow:0 8px 20px rgba(22,100,112,.18)!important}
+.copy-feedback{min-height:1.2em!important;color:#8fe3d7!important}
+.disclaimer-card{margin-top:0!important}
+.disclaimer-note,.note{margin:0!important;border:1px solid #304658!important;border-radius:14px!important;background:#142333!important;color:#bfd0dc!important;padding:13px 14px!important;font-size:.88rem!important;line-height:1.55!important}
+.theme-toggle{font-family:var(--font-ui)!important;font-size:.82rem!important;font-weight:720!important;border-radius:999px!important}
+html[data-theme="light"] body{background:#f4f8fb!important;color:#20384b!important}
+html[data-theme="light"] .hero{background:linear-gradient(118deg,#142b43 0%,#101d2e 58%,#102b30 100%)!important}
+html[data-theme="light"] .card{background:linear-gradient(155deg,#fff 0%,#f8fbfd 100%)!important;border-color:#d6e3e9!important;box-shadow:0 12px 34px rgba(39,75,96,.08)!important;color:#20384b!important}
+html[data-theme="light"] .card h2{color:#20384b!important}
+html[data-theme="light"] .field label{color:#405b6e!important}
+html[data-theme="light"] .number-input-wrap input[data-numeric="true"]{background:#fff!important;color:#263e50!important;border-color:#cbd9e0!important}
+html[data-theme="light"] .metric{background:#f3f7fa!important;border-color:#d6e3e9!important}
+html[data-theme="light"] .metric span{color:#647b8b!important}
+html[data-theme="light"] .metric strong{color:#20384b!important}
+html[data-theme="light"] .metric.primary{background:#e5f5f1!important;border-color:#a8d8d0!important}
+html[data-theme="light"] .metric.primary strong{color:#087f73!important}
+html[data-theme="light"] .disclaimer-note{background:#f3f7fa!important;border-color:#d6e3e9!important;color:#5b7182!important}
+@media(max-width:760px){main{padding:14px 12px 34px!important}.hero{padding:68px 20px 22px!important;border-radius:21px!important;margin-bottom:14px!important}.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important}.hero .program-label{font-size:.66rem!important}.program-description{margin-top:16px!important;padding-top:14px!important;gap:11px!important}.layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.layout>.card,.card{padding:17px!important;border-radius:19px!important;margin-bottom:12px!important}.card h2{font-size:1.08rem!important;margin-bottom:15px!important}.field-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.metrics{gap:9px!important}.metric{padding:13px!important}.metric strong{font-size:1.08rem!important}.disclaimer-card{margin-top:0!important}}
+@media(max-width:390px){main{padding-left:10px!important;padding-right:10px!important}.hero{padding:64px 16px 19px!important}.layout>.card,.card{padding:14px!important}.metrics{grid-template-columns:minmax(0,1fr)!important}.metric.wide{grid-column:auto!important}}
+</style>
+
+
+<style id="stable-flow-hero-fast-flow-reference">
+/* Header styled to match Fast Flow reference */
+.hero{
+  position:relative!important;isolation:isolate!important;display:flex!important;
+  min-height:190px!important;flex-direction:column!important;justify-content:center!important;
+  overflow:hidden!important;margin:0 0 16px!important;padding:clamp(28px,3vw,38px)!important;
+  border:1px solid #d6e3e9!important;border-radius:26px!important;
+  background:linear-gradient(112deg,#f7fbfd 0%,#edf5f7 58%,#e9f5f2 100%)!important;
+  box-shadow:0 18px 48px rgba(39,75,96,.10)!important;
+}
+.hero::after{
+  position:absolute!important;z-index:-1!important;top:-170px!important;right:-90px!important;
+  width:340px!important;height:340px!important;border:1px solid rgba(8,127,115,.13)!important;
+  border-radius:50%!important;box-shadow:0 0 0 34px rgba(8,127,115,.035),0 0 0 72px rgba(8,127,115,.025)!important;
+  content:""!important;pointer-events:none!important;
+}
+.hero .program-label{
+  display:block!important;margin-bottom:.55em!important;color:#087f73!important;
+  font-size:.7rem!important;font-weight:800!important;letter-spacing:.15em!important;line-height:1.35!important;
+}
+.hero h1{
+  position:relative!important;max-width:900px!important;margin:8px 0 14px!important;
+  color:#172d40!important;font-size:clamp(2rem,3.3vw,2.85rem)!important;
+  font-weight:820!important;letter-spacing:-.04em!important;line-height:1.14!important;
+}
+.hero .program-description{position:relative!important;max-width:900px!important;color:#607789!important}
+.hero .description-heading{
+  margin:0 0 10px!important;color:#087f73!important;font-size:.72rem!important;
+  font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+}
+.hero .program-description p{margin:0 0 10px!important;color:#607789!important;font-size:.95rem!important;line-height:1.6!important}
+.hero .program-description p:last-child{margin-bottom:0!important}
+.hero .program-description strong{color:#20384b!important;font-weight:780!important}
+.hero .theme-toggle{
+  position:absolute!important;top:18px!important;right:20px!important;z-index:3!important;
+  min-height:38px!important;padding:8px 12px!important;border:1px solid #cbd8e5!important;
+  border-radius:12px!important;background:#fff!important;color:#29445a!important;
+}
+html[data-theme="dark"] .hero{
+  border-color:#304658!important;
+  background:linear-gradient(112deg,#142b43 0%,#111a2b 58%,#172b32 100%)!important;
+  box-shadow:0 20px 55px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] .hero::after{border-color:rgba(117,216,200,.16)!important;box-shadow:0 0 0 34px rgba(117,216,200,.035),0 0 0 72px rgba(117,216,200,.025)!important}
+html[data-theme="dark"] .hero .program-label,html[data-theme="dark"] .hero .description-heading{color:#75d8c8!important}
+html[data-theme="dark"] .hero h1{color:#f1f6fc!important}
+html[data-theme="dark"] .hero .program-description,
+html[data-theme="dark"] .hero .program-description p{color:#b8cbd8!important}
+html[data-theme="dark"] .hero .program-description strong{color:#edf4fb!important}
+html[data-theme="dark"] .hero .theme-toggle{border-color:#3a5064!important;background:#17283a!important;color:#dbe8f2!important}
+@media(max-width:760px){
+  .hero{min-height:0!important;margin-bottom:14px!important;padding:68px 20px 22px!important;border-radius:21px!important}
+  .hero .theme-toggle{top:14px!important;right:14px!important;min-height:38px!important;padding:8px 12px!important}
+  .hero .program-label{margin-bottom:8px!important;font-size:.66rem!important}
+  .hero h1{font-size:clamp(1.75rem,7vw,2.2rem)!important;line-height:1.14!important}
+  .hero .program-description p{font-size:.9rem!important;line-height:1.55!important}
+}
+@media(max-width:390px){.hero{padding:64px 16px 19px!important}.hero .theme-toggle{right:12px!important;top:12px!important;font-size:.76rem!important}}
+</style>
+
+
+<style id="stable-flow-fast-description-spacing">
+/* Интервалы между абзацами шапки — как в Fast Flow: единый gap без двойных отступов. */
+.hero .program-description{display:grid!important;gap:14px!important;}
+.hero .program-description p{margin:0!important;line-height:1.6!important;}
+.hero .program-description p:last-child{margin-bottom:0!important;}
+@media(max-width:760px){
+  .hero .program-description{gap:14px!important;}
+  .hero .program-description p{margin:0!important;line-height:1.6!important;}
+}
+</style>
+
+
+<style id="stable-flow-header-compact-spacing-v2">
+/* Компактные интервалы в описании шапки — по образцу Быстрого Потока */
+.hero .program-description{line-height:1.42!important}
+.hero .program-description p{margin:0 0 4px!important;line-height:1.42!important}
+.hero .program-description p:last-child{margin-bottom:0!important}
+.hero .program-description .description-parameters{gap:2px!important;margin-top:1px!important}
+.hero .program-description .description-parameters ul{gap:1px!important;line-height:1.4!important}
+.hero .program-description .description-parameters li{line-height:1.4!important}
+@media(max-width:760px){.hero .program-description,.hero .program-description p,.hero .program-description .description-parameters li{line-height:1.4!important}.hero .program-description p{margin-bottom:3px!important}}
+</style>
+
+<style id="stable-flow-compact-paragraph-spacing">
+/* Компактные интервалы между смысловыми абзацами в шапке */
+.hero .program-description > p {
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  line-height: 1.5 !important;
+}
+.hero .program-description > p:last-of-type { margin-bottom: 8px !important; }
+.hero .program-description .description-parameters {
+  margin-top: 0 !important;
+  gap: 3px !important;
+}
+.hero .program-description .description-parameters ul { gap: 2px !important; }
+@media (max-width: 760px) {
+  .hero .program-description > p { margin-bottom: 7px !important; line-height: 1.48 !important; }
+  .hero .program-description .description-parameters { gap: 2px !important; }
+}
+</style>
+
+<style id="fast-flow-heading-style-override">
+/* Heading typography matched to Fast Flow */
+.hero .program-label {
+  display:block;
+  margin-bottom:.55em;
+  font-size:.68em !important;
+  font-weight:800 !important;
+  letter-spacing:.16em !important;
+  line-height:1.35 !important;
+}
+.hero h1 {
+  position:relative;
+  max-width:900px;
+  margin:8px 0 10px !important;
+  font-size:clamp(2rem, 3.3vw, 2.85rem) !important;
+  font-weight:820 !important;
+  letter-spacing:-.045em !important;
+  line-height:1.12 !important;
+  text-wrap:balance;
+}
+.card h2, h2.section-title, .section-title {
+  margin:0 0 19px !important;
+  font-size:1.27rem !important;
+  font-weight:780 !important;
+  letter-spacing:-.022em !important;
+  line-height:1.3 !important;
+  text-wrap:balance;
+}
+@media (max-width:740px) {
+  .hero h1 { font-size:clamp(1.8rem, 7.2vw, 2.25rem) !important; line-height:1.14 !important; letter-spacing:-.04em !important; }
+  .card h2, h2.section-title, .section-title { margin-bottom:16px !important; font-size:1.13rem !important; }
+}
+</style>
+
+<style id="stable-flow-usage-heading-fast-match">
+/* Заголовок инструкции — типографика как у заголовков карточек Быстрого Потока */
+.usage-card > h2#usageTitle {
+  margin: 0 0 20px !important;
+  color: var(--text, #20384b) !important;
+  font-size: 1.27rem !important;
+  font-weight: 780 !important;
+  letter-spacing: -.022em !important;
+  line-height: 1.3 !important;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .usage-card > h2#usageTitle { font-size: 1.16rem !important; }
+}
+</style>
+
+
+<style id="stable-flow-program-label-standard-size">
+/* Размер названия программы приведён к стандартной шапке Быстрого Потока. */
+.hero .program-label {
+  display:block !important;
+  margin:0 0 .55em !important;
+  font-size:.68rem !important;
+  font-weight:800 !important;
+  letter-spacing:.16em !important;
+  line-height:1.35 !important;
+  text-transform:uppercase !important;
+}
+@media (max-width:760px) {
+  .hero .program-label {
+    margin:0 0 8px !important;
+    font-size:.66rem !important;
+    letter-spacing:.15em !important;
+  }
+}
+</style>
+
+<style id="stable-flow-usage-theme-colors-fix">
+/* Контрастные цвета раздела инструкции во всех темах */
+html[data-theme="light"] .usage-card h2,
+html:not([data-theme="dark"]):not([data-theme="light"]) .usage-card h2 {
+  color: #19384d !important;
+}
+html[data-theme="light"] .usage-card ol,
+html[data-theme="light"] .usage-card ol li,
+html:not([data-theme="dark"]):not([data-theme="light"]) .usage-card ol,
+html:not([data-theme="dark"]):not([data-theme="light"]) .usage-card ol li {
+  color: #344f63 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] .usage-card ol::marker,
+html:not([data-theme="dark"]):not([data-theme="light"]) .usage-card ol::marker {
+  color: #087f73 !important;
+}
+html[data-theme="light"] .usage-card ol strong,
+html:not([data-theme="dark"]):not([data-theme="light"]) .usage-card ol strong {
+  color: #087f73 !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] .usage-card h2 {
+  color: #f0f6fc !important;
+}
+html[data-theme="dark"] .usage-card ol,
+html[data-theme="dark"] .usage-card ol li {
+  color: #cbd8e5 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .usage-card ol::marker {
+  color: #79dccc !important;
+}
+html[data-theme="dark"] .usage-card ol strong {
+  color: #8fe4d7 !important;
+  font-weight: 750 !important;
+}
+</style>
+
+
+<style id="stable-flow-usage-match-fast-flow-v9">
+/* Точное оформление инструкции по образцу актуального Быстрого Потока */
+.usage-card > h2#usageTitle {
+  margin: 0 0 14px !important;
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.02em !important;
+}
+.usage-card > ol {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding-left: 1.35rem !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: #405b6e !important;
+}
+.usage-card > ol > li {
+  margin: 0 !important;
+  padding-left: 3px !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+.usage-card > ol > li > strong {
+  color: #087f73 !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] .usage-card > ol,
+html[data-theme="dark"] .usage-card > ol > li { color: #b9cbd8 !important; }
+html[data-theme="dark"] .usage-card > ol > li > strong { color: #e9f2f8 !important; }
+html[data-theme="light"] .usage-card > h2#usageTitle,
+html:not([data-theme="dark"]):not([data-theme="light"]) .usage-card > h2#usageTitle { color: #20384b !important; }
+html[data-theme="dark"] .usage-card > h2#usageTitle { color: #f0f6fc !important; }
+@media (max-width: 600px) {
+  .usage-card > h2#usageTitle { font-size: 18px !important; }
+  .usage-card > ol { gap: 10px !important; font-size: 15px !important; }
+}
+</style>
+
+<style id="stable-flow-usage-palette-from-fast-flow">
+/* Палитра раздела «Как пользоваться» взята напрямую из fast-flow.html. */
+html:not([data-theme="dark"]) .usage-card ol,
+html:not([data-theme="dark"]) .usage-card ol li {
+  color: #405b6e !important;
+  -webkit-text-fill-color: #405b6e !important;
+  opacity: 1 !important;
+}
+html:not([data-theme="dark"]) .usage-card ol strong {
+  color: #087f73 !important;
+  -webkit-text-fill-color: #087f73 !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] .usage-card ol,
+html[data-theme="dark"] .usage-card ol li {
+  color: #b9cbd8 !important;
+  -webkit-text-fill-color: #b9cbd8 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .usage-card ol strong {
+  color: #e9f2f8 !important;
+  -webkit-text-fill-color: #e9f2f8 !important;
+  font-weight: 750 !important;
 }
 </style>
 </head>
 <body><main>
 <header class="hero">
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-text">Тёмная тема</span></button>
-<h1><span class="program-label">STABLE FLOW · StF</span><span id="pageTitle">Симулятор Стабильного Потока</span></h1>
-<p>Российская площадка · расчёты в RUB · фиксированная доходность 1% в день · автоподтяжка ERUB +200%.</p>
+<button aria-label="Переключить тему" aria-pressed="false" class="theme-toggle" id="themeToggle" type="button"><span aria-hidden="true" class="theme-icon">☾</span><span class="theme-text">Тёмная тема</span></button>
+<h1><span class="program-label">СТАБИЛЬНЫЙ ПОТОК · СтП</span><span id="pageTitle">Симулятор Стабильного Потока</span></h1>
+<section aria-labelledby="programDescriptionTitle" class="program-description">
+<h2 class="description-heading" id="programDescriptionTitle">Условия и описание</h2>
+<p><strong>Стабильный Поток (СтП)</strong> — это сбалансированная финансовая программа с фиксированной и предсказуемой доходностью на протяжении всего срока работы.</p>
+<p>В отличие от Растущего Потока, здесь процент начислений не меняется со временем — вы с первого дня точно знаете размер ежедневной выплаты.</p>
+<p>Сделанный взнос утраивается за счет автоподтяжки криптовалюты еРубль (+200% к сумме) по льготному курсу.</p>
+<div class="description-parameters">
+<p><strong>Основные параметры программы:</strong></p>
+<ul>
+<li>Доходность: фиксированный 1% в день от суммы взноса.</li>
+<li>Срок работы: 300 дней.</li>
+<li>Автоподтяжка +200% ERUB к любой сумме взноса.</li>
+</ul>
+</div>
+</section>
 </header>
 <div class="layout">
 <section class="card">
 <h2>⚙️ Параметры расчёта</h2>
-<div class="field"><label for="amount">Номинал потока (RUB)</label><input id="amount" type="number" min="5000" step="any" value="5000" inputmode="decimal"><p class="min-warning" id="minWarning" role="alert" aria-live="polite" hidden></p></div>
-<div class="field"><label for="rate">Курс подтяжки · RUB за 1 ERUB</label><input id="rate" type="number" min="0.00000001" step="any" value="" inputmode="decimal" placeholder=""><p class="note field-hint">Введите актуальный курс ERUB вручную перед расчётом.</p></div>
-<div class="ratebox"><span class="muted">Условия программы</span><br><strong>+200% ERUB · 1% в день · 300 дней</strong></div>
+<div class="field-grid"><div class="field"><label for="amount">Номинал потока (RUB)</label><div class="number-input-wrap"><input aria-describedby="minWarning" autocomplete="off" data-min="5000" data-numeric="true" enterkeyhint="done" id="amount" inputmode="decimal" pattern="[0-9.,\s]*" placeholder="Введите номинал" spellcheck="false" type="text" value="5 000"/><div aria-label="Изменить номинал" class="number-stepper"><button aria-label="Увеличить номинал" class="number-step-button" data-direction="1" data-target="amount" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="M2 6 7 2 12 6"></path></svg></button><button aria-label="Уменьшить номинал" class="number-step-button" data-direction="-1" data-target="amount" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="m2 2 5 4 5-4"></path></svg></button></div></div><p aria-live="polite" class="min-warning" hidden="" id="minWarning" role="alert"></p></div><div class="field"><label for="rate">Курс подтяжки · RUB за 1 ERUB</label><div class="number-input-wrap"><input autocomplete="off" data-min="1" data-numeric="true" enterkeyhint="done" id="rate" inputmode="decimal" pattern="[0-9.,\s]*" placeholder="Введите курс ERUB" spellcheck="false" type="text" value=""/><div aria-label="Изменить курс ERUB" class="number-stepper"><button aria-label="Увеличить курс" class="number-step-button" data-direction="1" data-target="rate" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="M2 6 7 2 12 6"></path></svg></button><button aria-label="Уменьшить курс" class="number-step-button" data-direction="-1" data-target="rate" tabindex="-1" type="button"><svg aria-hidden="true" viewbox="0 0 14 8"><path d="m2 2 5 4 5-4"></path></svg></button></div></div></div></div>
+
 
 </section>
 <section class="card">
@@ -813,36 +1448,24 @@ main {
 <div class="metrics">
 <div class="metric"><span>Номинал потока</span><strong id="outAmount">5 000,00 RUB</strong></div>
 <div class="metric"><span>Подтяжка (+200%)</span><strong id="outBonus">10 000,00 RUB</strong></div>
-<div class="metric primary"><span>Сумма взноса с подтяжкой</span><strong id="outTotal">15 000,00 RUB</strong></div>
-<div class="metric"><span>Количество ERUB для подтяжки</span><strong id="outErub">138,88888889 ERUB</strong></div>
 <div class="metric"><span>Ежедневная выплата (1%)</span><strong id="outDaily">50,00 RUB</strong></div>
+<div class="metric result-secondary erub-metric"><span>Количество ERUB для подтяжки</span><strong id="outErub">138,88888889 ERUB</strong><small class="metric-subtext rate-used-line">Курс подтяжки: <span id="rateUsed">72,00 RUB</span></small></div>
 <div class="metric primary wide"><span>Всего выплат за 300 дней</span><strong id="outPayout">15 000,00 RUB</strong></div>
 </div>
-<p class="note" id="status" style="margin-top:16px" aria-live="polite"></p>
-<button id="copy" class="btn" type="button">⧉ Скопировать расчёт</button><p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+<button class="btn" id="copy" type="button">⧉ Скопировать расчёт</button><p aria-live="polite" class="copy-feedback" id="copyFeedback"></p>
 </section>
 </div>
-<section class="card">
-<h2>📅 Параметры выплат</h2>
-<div class="metrics">
-<div class="metric"><span>Доходность</span><strong>1% ежедневно</strong></div>
-<div class="metric"><span>Срок потока</span><strong>300 дней</strong></div>
-<div class="metric"><span>Количество выплат</span><strong>300</strong></div>
-<div class="metric"><span>Автоподтяжка</span><strong>+200% ERUB</strong></div>
-</div>
-<p class="note">Ежедневная выплата рассчитывается от первоначального взноса и не увеличивается вслед за суммой после подтяжки. Выплаты начинаются после взноса и полной подтяжки.</p>
-</section>
-<section class="card usage-card">
-<h2>ℹ️ Как пользоваться Стабильным Потоком</h2>
+<section class="card usage-card" aria-labelledby="usageTitle">
+<h2 id="usageTitle">ℹ️ КАК ПОЛЬЗОВАТЬСЯ РАСЧЁТОМ</h2>
 <ol>
-<li><strong>Введите сумму взноса.</strong> Минимальный размер — 5 000 RUB, верхний предел не установлен.</li>
-<li><strong>Введите курс ERUB вручную.</strong> Укажите стоимость 1 ERUB в рублях.</li>
-<li><strong>Проверьте подтяжку.</strong> К взносу добавляется 200% от первоначальной суммы в эквиваленте ERUB.</li>
-<li><strong>Изучите выплаты.</strong> Ежедневно начисляется фиксированный 1% от первоначального взноса в течение 300 дней.</li>
-<li><strong>Скопируйте расчёт</strong> кнопкой в блоке результатов.</li>
+<li><strong>Укажите номинал потока.</strong> Введите сумму взноса в RUB. Минимальный размер — 5 000 RUB, верхний предел не установлен.</li>
+<li><strong>Введите курс ERUB.</strong> Укажите актуальную стоимость 1 ERUB в рублях. Курс вводится вручную.</li>
+<li><strong>Проверьте автоподтяжку.</strong> К первоначальному взносу добавляется 200% его суммы в эквиваленте ERUB. Общая сумма после подтяжки составляет 300% от номинала.</li>
+<li><strong>Изучите выплаты.</strong> Ежедневная выплата составляет 1% от первоначального взноса и рассчитывается на протяжении 300 дней. Её размер не увеличивается вслед за суммой после подтяжки.</li>
+<li><strong>Скопируйте расчёт.</strong> Нажмите кнопку под результатами, чтобы скопировать основные параметры.</li>
 </ol>
-<p class="note">Формулы: подтяжка в RUB = взнос × 200%; количество ERUB = сумма подтяжки в RUB ÷ курс ERUB; ежедневная выплата = взнос × 1%; общая сумма выплат = ежедневная выплата × 300. Итоговая сумма взноса с подтяжкой = первоначальный взнос + сумма подтяжки. Расчёт справочный и не подтверждает фактические условия площадки, наличие средств или гарантированность выплат.</p>
 </section>
+
 </main>
 <script>
 const MIN_DEPOSIT = 5000;
@@ -851,36 +1474,40 @@ const UPLIFT_PERCENT = 200;
 const DAILY_PERCENT = 1;
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const el=id=>document.getElementById(id);
+// Локале-независимый разбор чисел: запятая и точка работают как десятичный разделитель.
+function parseNumericInput(value){
+ const raw=String(value??'').trim().replace(/[\s\u00a0\u202f]/g,'');
+ if(!raw || !/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw)) return NaN;
+ return Number(raw.replace(',', '.'));
+}
 function render(){
  const amountRaw=el('amount').value, rateRaw=el('rate').value;
- const amount=amountRaw===''?NaN:Number(amountRaw), rate=rateRaw===''?NaN:Number(rateRaw);
+ const amount=parseNumericInput(amountRaw), rate=parseNumericInput(rateRaw);
  const validAmount=Number.isFinite(amount)&&amount>=MIN_DEPOSIT;
  const validRate=Number.isFinite(rate)&&rate>0;
  el('minWarning').hidden=validAmount;
  el('minWarning').textContent=validAmount?'':`Минимальный взнос — ${fmt(MIN_DEPOSIT,0)} RUB.`;
  const bonus=validAmount?amount*UPLIFT_PERCENT/100:NaN;
- const total=validAmount?amount+bonus:NaN;
  const erub=validAmount&&validRate?bonus/rate:NaN;
  const daily=validAmount?amount*DAILY_PERCENT/100:NaN;
  const payout=validAmount?daily*DAYS:NaN;
  el('outAmount').textContent=validAmount?`${fmt(amount)} RUB`:'—';
  el('outBonus').textContent=validAmount?`${fmt(bonus)} RUB`:'—';
- el('outTotal').textContent=validAmount?`${fmt(total)} RUB`:'—';
  el('outErub').textContent=Number.isFinite(erub)?`${fmt(erub,8)} ERUB`:'—';
+ el('rateUsed').textContent=validRate?`${fmt(rate,2)} RUB`:'—';
  el('outDaily').textContent=validAmount?`${fmt(daily)} RUB`:'—';
  el('outPayout').textContent=validAmount?`${fmt(payout)} RUB`:'—';
- el('status').textContent=!validAmount?'Введите сумму взноса не менее 5 000 RUB.':!validRate?'Введите положительный курс: RUB за 1 ERUB.':`Расчёт выполнен: подтяжка ${fmt(bonus)} RUB (${fmt(erub,8)} ERUB); ежедневная выплата ${fmt(daily)} RUB в течение ${DAYS} дней.`;
  el('copy').disabled=!(validAmount&&validRate);
 }
 function buildCopyText(){
  return [
- 'Стабильный Поток — Stable Flow',
+ 'Стабильный Поток (СтП)',
  'Площадка: 🇷🇺 Россия',
  `Номинал потока: ${el('outAmount').textContent}`,
  `Подтяжка (+200%): ${el('outBonus').textContent}`,
- `Сумма с подтяжкой: ${el('outTotal').textContent}`,
- `Курс ERUB: ${el('rate').value||'не указан'} RUB`,
+ `Курс ERUB: ${el('rate').value||'не указан'} RUB за 1 ERUB`,
  `Количество ERUB: ${el('outErub').textContent}`,
+ `Курс подтяжки: ${el('rateUsed').textContent}`,
  `Ежедневная выплата (1%): ${el('outDaily').textContent}`,
  `Срок: ${DAYS} дней`,
  `Всего выплат: ${el('outPayout').textContent}`
@@ -971,9 +1598,644 @@ td{font-size:.9rem;line-height:1.45}
   outline: none !important;
   box-shadow: none !important;
 }
+</style>
 <style id="stable-flow-hint-style">
 .field-hint{margin:9px 0 0;padding:11px 13px;border-radius:13px;font-size:.84rem;line-height:1.5}
 html[data-theme="dark"] .field-hint{background:#142333;border-color:#304658;color:#bfd0dc}
 html:not([data-theme="dark"]) .field-hint{background:#f3f7fa;border-color:#d6e3e9;color:#5b7182}
 </style>
+<style id="stable-flow-input-focus-unified">
+/* Тонкая единая подсветка полей: без дополнительной толстой внешней обводки */
+#amount, #rate {
+  cursor: text !important;
+  caret-color: #087f73 !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+#amount:hover, #rate:hover {
+  border-color: #68bdb2 !important;
+}
+#amount:focus, #rate:focus {
+  border-color: #168f88 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(22,143,136,.14) !important;
+  background: #ffffff !important;
+}
+html[data-theme="dark"] #amount,
+html[data-theme="dark"] #rate {
+  caret-color: #68dfce !important;
+}
+html[data-theme="dark"] #amount:hover,
+html[data-theme="dark"] #rate:hover {
+  border-color: rgba(104,223,206,.62) !important;
+}
+html[data-theme="dark"] #amount:focus,
+html[data-theme="dark"] #rate:focus {
+  border-color: #56c9b8 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(86,201,184,.16) !important;
+  background: #0c1724 !important;
+}
+</style>
+<script id="stable-flow-fast-flow-input-controls">
+(() => {
+  const amount = document.getElementById('amount');
+  const rate = document.getElementById('rate');
+  if (!amount || !rate) return;
+
+  const parseValue = value => {
+    const raw = String(value ?? '').trim().replace(/[\s\u00a0\u202f]/g, '');
+    if (!raw || !/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(raw)) return NaN;
+    return Number(raw.replace(',', '.'));
+  };
+
+  const formatAmount = value =>
+    String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const formatRate = value => value.toFixed(2).replace('.', ',');
+
+  // Сразу показываем номинал с разделителями тысяч и сохраняем формат после ввода.
+  const initialAmount = parseValue(amount.value);
+  if (Number.isFinite(initialAmount)) amount.value = formatAmount(initialAmount);
+  amount.addEventListener('blur', () => {
+    const value = parseValue(amount.value);
+    if (Number.isFinite(value)) amount.value = formatAmount(value);
+  });
+
+  function step(input, direction, mode) {
+    if (!input || input.disabled || input.readOnly || !direction) return;
+    const isRate = input === rate;
+    const minimum = isRate ? 1 : 5000;
+    const increment = isRate && mode === 'arrow' ? 0.01 : 1;
+    const current = parseValue(input.value);
+
+    let next;
+    if (!Number.isFinite(current)) {
+      if (input.value.trim() !== '' || direction < 0) return;
+      next = minimum;
+    } else {
+      next = Math.max(minimum, current + direction * increment);
+    }
+
+    input.value = isRate ? formatRate(next) : formatAmount(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    // render() не должен сбрасывать значение, но фиксируем отображение после его вызова.
+    input.value = isRate ? formatRate(next) : formatAmount(next);
+  }
+
+  // Не отдаём фокус кнопкам: стрелки работают с активным полем.
+  document.addEventListener('pointerdown', event => {
+    if (event.target.closest('.number-step-button')) event.preventDefault();
+  }, true);
+
+  // Делегирование надёжнее индивидуальных обработчиков кнопок.
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.number-step-button');
+    if (!button) return;
+    event.preventDefault();
+    const input = document.getElementById(button.dataset.target);
+    step(input, Number(button.dataset.direction) || 1, 'arrow');
+  });
+
+  [amount, rate].forEach(input => {
+    input.addEventListener('wheel', event => {
+      if (document.activeElement !== input || event.deltaY === 0) return;
+      event.preventDefault();
+      step(input, event.deltaY < 0 ? 1 : -1, 'wheel');
+    }, { passive: false });
+
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      step(input, event.key === 'ArrowUp' ? 1 : -1, 'arrow');
+    });
+  });
+})();
+</script>
+<style id="stable-flow-frameless-number-arrows">
+/* Стрелки вверх/вниз внутри числовых полей — как в Year Flow, без тёмных кнопок браузера. */
+.number-input-wrap { position: relative; width: 100%; }
+.number-input-wrap input[data-numeric="true"] {
+  display: block;
+  width: 100%;
+  padding-right: 42px !important;
+  -webkit-appearance: textfield !important;
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
+.number-input-wrap input[data-numeric="true"]::-webkit-inner-spin-button,
+.number-input-wrap input[data-numeric="true"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  margin: 0 !important;
+}
+.number-stepper {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.number-step-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 13px !important;
+  min-height: 13px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #748a96 !important;
+  cursor: pointer !important;
+  pointer-events: auto;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+.number-step-button svg { display: block; width: 11px; height: 7px; overflow: visible; }
+.number-step-button path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.number-step-button:hover { color: #168f88 !important; }
+html[data-theme="dark"] .number-step-button { color: #9ab3c0 !important; }
+html[data-theme="dark"] .number-step-button:hover { color: #68dfce !important; }
+</style>
+<style id="stable-flow-number-arrows-no-motion">
+/* Стрелки остаются неподвижными при наведении, фокусе и нажатии. */
+.number-step-button,
+.number-step-button:hover,
+.number-step-button:focus,
+.number-step-button:focus-visible,
+.number-step-button:active {
+  transform: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: color .12s ease !important;
+}
+</style>
+<style id="stable-flow-program-description-and-hints">
+/* Единый блок «Условия и описание» по образцу остальных симуляторов */
+.program-description{
+  margin:16px 0 0;
+  padding:15px 17px;
+  border:1px solid #d6e3e9;
+  border-radius:15px;
+  background:#f3f7fa;
+  color:#5b7182;
+  font-size:.91rem;
+  line-height:1.58;
+}
+.program-description h2{
+  margin:0 0 11px;
+  color:#20384b;
+  font-size:.96rem;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:0;
+}
+.program-description p{margin:0 0 12px;font-size:.91rem;line-height:1.58;color:#5b7182}
+.program-description p:last-child{margin-bottom:0}
+.program-description strong{color:#087f73;font-weight:800}
+.field-hint{margin:9px 0 0!important;padding:11px 13px!important;border:1px solid #d6e3e9!important;border-radius:13px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.84rem!important;line-height:1.55!important}
+.formula-note{margin-top:14px!important;padding:14px 15px!important}
+.formula-note>strong{display:block;margin-bottom:8px;color:#087f73;font-weight:800}
+.formula-note p{margin:5px 0}
+.formula-note p:last-child{margin-bottom:0}
+.disclaimer-note{margin-top:11px!important}
+html[data-theme="dark"] .program-description{border-color:#304658;background:#142333;color:#bfd0dc}
+html[data-theme="dark"] .program-description h2{color:#edf4ff}
+html[data-theme="dark"] .program-description strong,html[data-theme="dark"] .formula-note>strong{color:#8be3d3}
+html[data-theme="dark"] .field-hint{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+@media(max-width:760px){
+ .program-description{margin-top:13px;padding:13px 14px;font-size:.88rem;line-height:1.56}
+ .program-description p{margin-bottom:11px}
+ .field-hint{padding:10px 12px!important;font-size:.82rem!important}
+}
+</style>
+
+<style id="stable-flow-dark-field-palette-fix">
+/* Исправленная палитра полей для тёмной темы: обычное, hover и focus состояния. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+html[data-theme="dark"] .number-input-wrap input[data-numeric="true"] {
+  color-scheme: dark !important;
+  border-color: #3a5064 !important;
+  background: #0c1724 !important;
+  color: #edf5fa !important;
+  caret-color: #68dfce !important;
+}
+html[data-theme="dark"] .number-input-wrap input[data-numeric="true"]::placeholder {
+  color: #8297a8 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] #amount:hover,
+html[data-theme="dark"] #rate:hover {
+  border-color: rgba(104,223,206,.62) !important;
+  background: #0c1724 !important;
+}
+html[data-theme="dark"] #amount:focus,
+html[data-theme="dark"] #rate:focus {
+  border-color: #56c9b8 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(86,201,184,.16) !important;
+  background: #0c1724 !important;
+  color: #edf5fa !important;
+  caret-color: #68dfce !important;
+}
+/* Цвет стрелок и неподвижное поведение остаются заданными базовыми стилями. */
+</style>
+
+
+
+<style id="stable-flow-rate-placeholder-final">
+/* Подсказка именно внутри поля курса подтяжки — как в остальных симуляторах. */
+#rate.number-input-wrap input::placeholder,
+.number-input-wrap #rate::placeholder {
+  font-style: normal !important;
+  color: #8a9aa5 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #8a9aa5 !important;
+}
+html[data-theme="dark"] #rate::placeholder {
+  color: #8297a8 !important;
+  -webkit-text-fill-color: #8297a8 !important;
+}
+</style>
+
+
+<style id="stable-flow-full-width-parameters">
+/* Блок параметров расчёта занимает всю ширину сетки. */
+.layout > .card:first-child {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+.layout > .card:first-child .field-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+.layout > .card:first-child .field { min-width: 0 !important; }
+@media (max-width: 600px) {
+  .layout > .card:first-child .field-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+</style>
+
+
+<style id="stable-flow-year-flow-unified-layout">
+/* Единая компоновка всех разделов по актуальному Годовому Потоку */
+main{width:min(100%,1440px)!important;max-width:none!important;min-width:0!important;margin-inline:auto!important;padding:22px clamp(14px,2.2vw,30px) 42px!important}
+main>.hero{width:100%!important;min-width:0!important;margin:0 0 16px!important;padding:30px clamp(24px,3vw,40px)!important;border-radius:28px!important}
+.hero .program-description{width:100%!important;max-width:none!important;margin-top:18px!important}
+.hero .program-description p{margin:0 0 10px!important;line-height:1.58!important}
+.hero .program-description p:last-child{margin-bottom:0!important}
+main>.layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:18px!important;width:100%!important;margin:0!important}
+main>.layout>.card,main>.disclaimer-card{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;grid-column:1/-1!important;padding:22px!important;border-radius:22px!important}
+main>.layout>.card h2{margin:0 0 16px!important;text-transform:uppercase!important;letter-spacing:-.018em!important}
+main>.layout>.card:first-child .field-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;width:100%!important}
+main>.layout>.card:first-child .field{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important}
+main>.layout>.card:nth-child(2) .metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
+main>.layout>.card:nth-child(2) .metric{display:flex!important;min-width:0!important;min-height:100px!important;flex-direction:column!important;justify-content:center!important;padding:16px 18px!important;border-radius:17px!important}
+main>.layout>.card:nth-child(2) .metric span{margin:0 0 7px!important;font-size:.82rem!important;font-weight:700!important;line-height:1.38!important}
+main>.layout>.card:nth-child(2) .metric strong{margin:0!important;font-size:clamp(1.05rem,1.7vw,1.36rem)!important;line-height:1.25!important;letter-spacing:-.02em!important;overflow-wrap:anywhere!important}
+main>.layout>.card:nth-child(2) .metric.primary{grid-column:1/-1!important;min-height:112px!important}
+main>.layout>.card:nth-child(2) .metric.primary strong{font-size:clamp(1.35rem,2.2vw,1.75rem)!important}
+main>.layout>.card:nth-child(3) .metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+main>.layout>.card:nth-child(3) .metric{min-width:0!important;min-height:90px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:15px!important;border-radius:17px!important}
+main>.disclaimer-card{margin-top:0!important;padding:14px 18px!important}
+main>.disclaimer-card .note{margin:0!important;line-height:1.55!important}
+@media(max-width:760px){
+ main{padding:12px 12px 34px!important}
+ main>.hero{margin-bottom:14px!important;padding:68px 20px 22px!important;border-radius:22px!important}
+ .hero .program-description{margin-top:14px!important}
+ main>.layout{gap:14px!important}
+ main>.layout>.card,main>.disclaimer-card{padding:17px!important;border-radius:18px!important}
+ main>.layout>.card:first-child .field-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ main>.layout>.card:nth-child(2) .metrics{gap:10px!important}
+ main>.layout>.card:nth-child(2) .metric{min-height:94px!important;padding:14px!important}
+ main>.layout>.card:nth-child(2) .metric.primary{min-height:104px!important}
+ main>.layout>.card:nth-child(3) .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ main>.layout>.card:nth-child(3) .metric{min-height:84px!important;padding:12px!important}
+}
+@media(max-width:430px){
+ main{padding:10px 9px 30px!important}
+ main>.layout>.card:nth-child(2) .metric{min-height:88px!important;padding:12px!important}
+ main>.layout>.card:nth-child(2) .metric span{font-size:.74rem!important;line-height:1.32!important}
+ main>.layout>.card:nth-child(2) .metric strong{font-size:clamp(.88rem,3.7vw,1.03rem)!important}
+ main>.layout>.card:nth-child(2) .metric.primary{min-height:96px!important}
+ main>.layout>.card:nth-child(2) .metric.primary strong{font-size:1.22rem!important}
+}
+</style>
+
+
+<style id="stable-flow-parameters-two-rows">
+/* Параметры расчёта: каждое поле занимает отдельную строку. */
+main > .layout > .card:first-child .field-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+main > .layout > .card:first-child .field {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+</style>
+
+
+<style id="stable-flow-fast-flow-theme-colors-v1">
+/* Единая палитра светлой и тёмной тем по образцу fast-flow.html */
+:root {
+  --cf-bg:#f3f7fa; --cf-panel:#ffffff; --cf-surface:#f7fafc; --cf-line:#dce7ee;
+  --cf-text:#172b3d; --cf-muted:#64788a; --cf-label:#405b6e;
+  --cf-accent:#159b8d; --cf-accent-dark:#08786f; --cf-accent-soft:#e5f5f2;
+}
+html:not([data-theme="dark"]) { color-scheme:light !important; background:var(--cf-bg) !important; }
+html:not([data-theme="dark"]) body {
+  background:var(--cf-bg) !important; color:var(--cf-text) !important;
+}
+html:not([data-theme="dark"]) .hero {
+  color:var(--cf-text) !important; border:1px solid var(--cf-line) !important;
+  background:linear-gradient(120deg,#ffffff 0%,#f0f7fa 58%,#eaf6f3 100%) !important;
+  box-shadow:0 12px 32px rgba(32,64,84,.08) !important;
+}
+html:not([data-theme="dark"]) .hero h1, html:not([data-theme="dark"]) h1,
+html:not([data-theme="dark"]) .card h2, html:not([data-theme="dark"]) h2 { color:var(--cf-text) !important; }
+html:not([data-theme="dark"]) .hero p, html:not([data-theme="dark"]) .program-description { color:#526b7d !important; }
+html:not([data-theme="dark"]) .program-label, html:not([data-theme="dark"]) .eyebrow { color:var(--cf-accent-dark) !important; }
+html:not([data-theme="dark"]) .card {
+  color:var(--cf-text) !important; border:1px solid var(--cf-line) !important;
+  background:var(--cf-panel) !important; box-shadow:0 8px 24px rgba(32,64,84,.06) !important;
+}
+html:not([data-theme="dark"]) label { color:var(--cf-label) !important; }
+html:not([data-theme="dark"]) input, html:not([data-theme="dark"]) select, html:not([data-theme="dark"]) textarea {
+  color:var(--cf-text) !important; background:#fff !important; border-color:#cbdbe4 !important;
+}
+html:not([data-theme="dark"]) input::placeholder, html:not([data-theme="dark"]) textarea::placeholder { color:#8799a6 !important; }
+html:not([data-theme="dark"]) input:focus, html:not([data-theme="dark"]) select:focus, html:not([data-theme="dark"]) textarea:focus {
+  border-color:#159b8d !important; box-shadow:0 0 0 3px rgba(21,155,141,.13) !important; outline:none !important;
+}
+html:not([data-theme="dark"]) .metric, html:not([data-theme="dark"]) .ratebox {
+  color:var(--cf-text) !important; border-color:#dce7ee !important; background:#f7fafc !important;
+}
+html:not([data-theme="dark"]) .metric span, html:not([data-theme="dark"]) .tariff span,
+html:not([data-theme="dark"]) .muted, html:not([data-theme="dark"]) .hint,
+html:not([data-theme="dark"]) .foot { color:var(--cf-muted) !important; }
+html:not([data-theme="dark"]) .metric strong { color:#20384b !important; }
+html:not([data-theme="dark"]) .metric.primary {
+  border-color:#a9dcd5 !important; background:linear-gradient(135deg,#e9f8f4,#e4f4f4) !important;
+}
+html:not([data-theme="dark"]) .metric.primary strong, html:not([data-theme="dark"]) .ratebox strong,
+html:not([data-theme="dark"]) .tariff strong { color:#087f73 !important; }
+html:not([data-theme="dark"]) .note, html:not([data-theme="dark"]) .usage-note {
+  border-color:#dce7ee !important; background:#f7fafc !important; color:#526b7d !important;
+}
+html:not([data-theme="dark"]) .usage-card ol, html:not([data-theme="dark"]) .usage-steps { color:#405b6e !important; }
+html:not([data-theme="dark"]) .usage-card ol strong, html:not([data-theme="dark"]) .usage-steps strong { color:#20384b !important; }
+html:not([data-theme="dark"]) .tablewrap, html:not([data-theme="dark"]) .tariff-table-wrap { border-color:#d6e3e9 !important; background:#fff !important; }
+html:not([data-theme="dark"]) table, html:not([data-theme="dark"]) .vip-tariff-table { background:#fff !important; }
+html:not([data-theme="dark"]) th, html:not([data-theme="dark"]) .vip-tariff-table th { background:#eff5f7 !important; color:#496477 !important; border-color:#e5edf1 !important; }
+html:not([data-theme="dark"]) td, html:not([data-theme="dark"]) .vip-tariff-table td { color:#304b60 !important; border-color:#e5edf1 !important; }
+html:not([data-theme="dark"]) tbody tr:hover, html:not([data-theme="dark"]) .vip-tariff-table tbody tr:hover td { background:#f2f9f8 !important; }
+html:not([data-theme="dark"]) .active-row, html:not([data-theme="dark"]) .active-row td,
+html:not([data-theme="dark"]) .selected-nominal, html:not([data-theme="dark"]) .selected-nominal td {
+  background:#e5f5f2 !important; color:#087f73 !important;
+}
+html:not([data-theme="dark"]) .btn, html:not([data-theme="dark"]) button.btn, html:not([data-theme="dark"]) .copy-btn {
+  color:#fff !important; border-color:#087f73 !important; background:linear-gradient(135deg,#159b8d,#08786f) !important;
+}
+html:not([data-theme="dark"]) .theme-toggle { color:#405b6e !important; border-color:#d2e0e7 !important; background:#fff !important; }
+html:not([data-theme="dark"]) .number-step-button { color:#607d8b !important; }
+
+html[data-theme="dark"] { color-scheme:dark !important; background:#080c14 !important; }
+html[data-theme="dark"] body { background:#080c14 !important; color:#edf4ff !important; }
+html[data-theme="dark"] .hero {
+  color:#edf4ff !important; border:1px solid #263a52 !important;
+  background:linear-gradient(112deg,#111a28 0%,#0b1523 58%,#10212b 100%) !important;
+  box-shadow:0 14px 36px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"] .hero h1, html[data-theme="dark"] h1,
+html[data-theme="dark"] .card h2, html[data-theme="dark"] h2 { color:#edf4ff !important; }
+html[data-theme="dark"] .hero p, html[data-theme="dark"] .program-description { color:#b8cbd8 !important; }
+html[data-theme="dark"] .program-label, html[data-theme="dark"] .eyebrow { color:#75d8c8 !important; }
+html[data-theme="dark"] .card {
+  color:#edf4ff !important; border:1px solid #263a52 !important;
+  background:linear-gradient(155deg,#111a28 0%,#0b1523 100%) !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.18) !important;
+}
+html[data-theme="dark"] label { color:#dbe5f6 !important; }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea {
+  color:#edf4ff !important; background:#0b1523 !important; border-color:#3a5064 !important;
+}
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color:#8297a8 !important; }
+html[data-theme="dark"] input:focus, html[data-theme="dark"] select:focus, html[data-theme="dark"] textarea:focus {
+  border-color:#56c9b8 !important; box-shadow:0 0 0 3px rgba(86,201,184,.16) !important; outline:none !important;
+}
+html[data-theme="dark"] .metric, html[data-theme="dark"] .ratebox {
+  color:#edf4ff !important; border-color:#263a52 !important; background:#0b1523 !important;
+}
+html[data-theme="dark"] .metric span, html[data-theme="dark"] .tariff span,
+html[data-theme="dark"] .muted, html[data-theme="dark"] .hint, html[data-theme="dark"] .foot { color:#91a2ba !important; }
+html[data-theme="dark"] .metric strong { color:#edf4ff !important; }
+html[data-theme="dark"] .metric.primary {
+  border-color:#286d68 !important; background:linear-gradient(135deg,#163a3b,#173144) !important;
+}
+html[data-theme="dark"] .metric.primary strong, html[data-theme="dark"] .ratebox strong,
+html[data-theme="dark"] .tariff strong { color:#8de1d2 !important; }
+html[data-theme="dark"] .note, html[data-theme="dark"] .usage-note {
+  border-color:#304658 !important; background:#142333 !important; color:#bfd0dc !important;
+}
+html[data-theme="dark"] .usage-card ol, html[data-theme="dark"] .usage-steps { color:#c6d3e1 !important; }
+html[data-theme="dark"] .usage-card ol strong, html[data-theme="dark"] .usage-steps strong { color:#e9f2f8 !important; }
+html[data-theme="dark"] .tablewrap, html[data-theme="dark"] .tariff-table-wrap { border-color:#344b5e !important; background:#101d2b !important; }
+html[data-theme="dark"] table, html[data-theme="dark"] .vip-tariff-table { background:#101d2b !important; }
+html[data-theme="dark"] th, html[data-theme="dark"] .vip-tariff-table th { background:#1b3042 !important; color:#bed0de !important; border-color:#30465a !important; }
+html[data-theme="dark"] td, html[data-theme="dark"] .vip-tariff-table td { color:#d7e3ec !important; border-color:#263c4f !important; }
+html[data-theme="dark"] tbody tr:hover, html[data-theme="dark"] .vip-tariff-table tbody tr:hover td { background:#1b3042 !important; }
+html[data-theme="dark"] .active-row, html[data-theme="dark"] .active-row td,
+html[data-theme="dark"] .selected-nominal, html[data-theme="dark"] .selected-nominal td {
+  background:#1c3a4b !important; color:#b9e4dc !important;
+}
+html[data-theme="dark"] .btn, html[data-theme="dark"] button.btn, html[data-theme="dark"] .copy-btn {
+  color:#fff !important; border-color:#258f83 !important; background:linear-gradient(135deg,#168f88,#176d78 60%,#225a79) !important;
+}
+html[data-theme="dark"] .theme-toggle { color:#e6f1f6 !important; border-color:#40586a !important; background:#172838 !important; }
+html[data-theme="dark"] .number-step-button { color:#9ab3c0 !important; }
+</style>
+
+
+<style id="stable-flow-text-color-fix-v1">
+/* Чёткая цветовая иерархия текста в обеих темах */
+html:not([data-theme="dark"]) body { color:#304b60 !important; }
+html:not([data-theme="dark"]) .hero, html:not([data-theme="dark"]) .card,
+html:not([data-theme="dark"]) .notice, html:not([data-theme="dark"]) .ratebox,
+html:not([data-theme="dark"]) .metric, html:not([data-theme="dark"]) .tariff { color:#304b60 !important; }
+html:not([data-theme="dark"]) .hero h1, html:not([data-theme="dark"]) .card h2,
+html:not([data-theme="dark"]) h1, html:not([data-theme="dark"]) h2,
+html:not([data-theme="dark"]) h3 { color:#20384b !important; }
+html:not([data-theme="dark"]) .hero p, html:not([data-theme="dark"]) .description,
+html:not([data-theme="dark"]) .program-description, html:not([data-theme="dark"]) .usage-card ol,
+html:not([data-theme="dark"]) .usage-steps, html:not([data-theme="dark"]) .notice p { color:#526b7d !important; }
+html:not([data-theme="dark"]) label, html:not([data-theme="dark"]) .field-label { color:#405b6e !important; }
+html:not([data-theme="dark"]) .metric span, html:not([data-theme="dark"]) .tariff span,
+html:not([data-theme="dark"]) .muted, html:not([data-theme="dark"]) .hint,
+html:not([data-theme="dark"]) .foot, html:not([data-theme="dark"]) small { color:#718493 !important; }
+html:not([data-theme="dark"]) .metric strong { color:#20384b !important; }
+html:not([data-theme="dark"]) .metric.primary strong, html:not([data-theme="dark"]) .ratebox strong,
+html:not([data-theme="dark"]) .tariff strong, html:not([data-theme="dark"]) .eyebrow,
+html:not([data-theme="dark"]) .program-label { color:#087f73 !important; }
+html:not([data-theme="dark"]) .usage-card ol strong, html:not([data-theme="dark"]) .usage-steps strong { color:#087f73 !important; }
+html:not([data-theme="dark"]) input, html:not([data-theme="dark"]) select,
+html:not([data-theme="dark"]) textarea { color:#263e50 !important; }
+html:not([data-theme="dark"]) input::placeholder, html:not([data-theme="dark"]) textarea::placeholder { color:#8a9aa5 !important; }
+html:not([data-theme="dark"]) th { color:#496477 !important; }
+html:not([data-theme="dark"]) td { color:#304b60 !important; }
+html[data-theme="dark"] body, html[data-theme="dark"] .hero,
+html[data-theme="dark"] .card, html[data-theme="dark"] .notice,
+html[data-theme="dark"] .ratebox, html[data-theme="dark"] .metric,
+html[data-theme="dark"] .tariff { color:#edf4ff !important; }
+html[data-theme="dark"] .hero h1, html[data-theme="dark"] .card h2,
+html[data-theme="dark"] h1, html[data-theme="dark"] h2,
+html[data-theme="dark"] h3 { color:#f1f6fc !important; }
+html[data-theme="dark"] .hero p, html[data-theme="dark"] .description,
+html[data-theme="dark"] .program-description, html[data-theme="dark"] .usage-card ol,
+html[data-theme="dark"] .usage-steps, html[data-theme="dark"] .notice p { color:#c1cfdd !important; }
+html[data-theme="dark"] label, html[data-theme="dark"] .field-label { color:#d7e2ef !important; }
+html[data-theme="dark"] .metric span, html[data-theme="dark"] .tariff span,
+html[data-theme="dark"] .muted, html[data-theme="dark"] .hint,
+html[data-theme="dark"] .foot, html[data-theme="dark"] small { color:#9aafbf !important; }
+html[data-theme="dark"] .metric strong { color:#edf4ff !important; }
+html[data-theme="dark"] .metric.primary strong, html[data-theme="dark"] .ratebox strong,
+html[data-theme="dark"] .tariff strong, html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .program-label, html[data-theme="dark"] .usage-card ol strong,
+html[data-theme="dark"] .usage-steps strong { color:#8fe2d7 !important; }
+html[data-theme="dark"] input, html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { color:#edf5ff !important; }
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color:#8297a8 !important; }
+html[data-theme="dark"] th { color:#bed0de !important; }
+html[data-theme="dark"] td { color:#d7e3ec !important; }
+
+/* Умеренные интервалы между абзацами — в ритме шапки Fast Flow */
+.hero .program-description { display: grid !important; gap: 12px !important; }
+.hero .program-description > p { margin: 0 !important; padding: 0 !important; line-height: 1.58 !important; }
+.hero .program-description .description-parameters { margin-top: 2px !important; gap: 8px !important; }
+.hero .program-description .description-parameters > p { margin: 0 !important; line-height: 1.55 !important; }
+.hero .program-description .description-parameters ul { margin: 0 !important; padding-top: 0 !important; gap: 5px !important; }
+.hero .program-description .description-parameters li { line-height: 1.5 !important; }
+@media (max-width: 740px) {
+  .hero .program-description { gap: 10px !important; }
+  .hero .program-description .description-parameters { gap: 7px !important; }
+}
+</style>
+
+
+<style id="stable-flow-usage-section-fast-style">
+/* Раздел «Как пользоваться» — типографика и оформление как в Быстром Потоке */
+.usage-card h2 {
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.02em !important;
+  margin: 0 0 14px !important;
+  color: var(--text) !important;
+}
+.usage-card ol {
+  margin: 0 !important;
+  padding-left: 1.35rem !important;
+  display: grid !important;
+  gap: 10px !important;
+  font-size: .91rem !important;
+  line-height: 1.55 !important;
+  color: #405b6e !important;
+}
+.usage-card ol li { margin: 0 !important; padding-left: 3px !important; line-height: 1.55 !important; }
+.usage-card ol strong { color: #087f73 !important; font-weight: 750 !important; }
+html[data-theme="dark"] .usage-card ol { color: #b9cbd8 !important; }
+html[data-theme="dark"] .usage-card ol strong { color: #e9f2f8 !important; }
+@media (max-width: 600px) {
+  .usage-card h2 { font-size: 17px !important; margin-bottom: 12px !important; }
+  .usage-card ol { gap: 9px !important; font-size: .9rem !important; }
+}
+</style>
+
+
+<style id="stable-flow-usage-palette-exact-fast-flow-v16">
+/* Точные цвета инструкции из fast-flow.html */
+html:not([data-theme="dark"]) body .usage-card ol,
+html:not([data-theme="dark"]) body .usage-card ol li {
+  color: #405b6e !important;
+  -webkit-text-fill-color: #405b6e !important;
+  opacity: 1 !important;
+}
+html:not([data-theme="dark"]) body .usage-card ol li strong {
+  color: #203b50 !important;
+  -webkit-text-fill-color: #203b50 !important;
+  font-weight: 750 !important;
+}
+html[data-theme="dark"] body .usage-card ol,
+html[data-theme="dark"] body .usage-card ol li {
+  color: #b9cbd8 !important;
+  -webkit-text-fill-color: #b9cbd8 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body .usage-card ol li strong {
+  color: #e9f2f8 !important;
+  -webkit-text-fill-color: #e9f2f8 !important;
+  font-weight: 750 !important;
+}
+</style>
+
+
+<style id="stable-flow-erub-rate-line-match-fast-flow">
+/* Подпись курса в карточке ERUB — по образцу Быстрого Потока. */
+.metrics .erub-metric .rate-used-line {
+  display:block !important;
+  margin:6px 0 0 !important;
+  padding-top:7px !important;
+  border-top:1px solid rgba(113,132,147,.2) !important;
+  color:#718493 !important;
+  font-size:.74rem !important;
+  font-weight:550 !important;
+  line-height:1.38 !important;
+}
+.metrics .erub-metric #rateUsed {
+  display:inline !important;
+  color:#405b6e !important;
+  font-size:inherit !important;
+  font-weight:750 !important;
+  letter-spacing:0 !important;
+}
+html[data-theme="dark"] .metrics .erub-metric .rate-used-line {
+  border-top-color:rgba(169,189,202,.22) !important;
+}
+html[data-theme="dark"] .metrics .erub-metric #rateUsed {
+  color:#d5e5ec !important;
+}
+</style>
+
 </body></html>
+
+<style id="copy-feedback-fast-flow-colors">
+html[data-theme="light"] .copy-feedback,
+html:not([data-theme="dark"]) .copy-feedback {
+  color: #087f73 !important;
+}
+html[data-theme="dark"] .copy-feedback {
+  color: #83dfd0 !important;
+}
+</style>

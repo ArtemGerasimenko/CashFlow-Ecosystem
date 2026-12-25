@@ -919,6 +919,334 @@ main > section.cards > a.card.stable {
   object-fit:contain;
 }
 </style>
+
+
+<style id="cashflow-potok-cash-navigation">
+.cashflow-flow-nav{width:100%;max-width:900px;margin:14px auto 18px;display:flex;justify-content:center}
+.cashflow-flow-nav-link{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:12px 20px;border:1px solid #22c9bd;border-radius:16px;background:linear-gradient(105deg,#073b49,#0b2342 70%,#102d48);color:#eaffff;text-decoration:none;font-weight:900;font-size:clamp(1rem,2.4vw,1.22rem);letter-spacing:.12em;box-shadow:0 0 14px #14c9bd35,inset 0 1px 0 #ffffff20;transition:filter .18s,transform .18s}
+.cashflow-flow-nav-link:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.cashflow-flow-nav-link span{font-size:1.3em;color:#69e8d8}
+.cashflow-flow-section{width:100%;max-width:none;margin:0 auto 24px;scroll-margin-top:14px}
+.cashflow-flow-heading{margin:0 0 16px;padding:20px 22px;border:1px solid #247c91;border-radius:20px;background:radial-gradient(ellipse at 90% 0,#14616b55,transparent 55%),linear-gradient(120deg,#102b45,#0b1c32);text-align:center}
+.cashflow-flow-eyebrow{color:#69e8d8;font-size:.72rem;font-weight:850;letter-spacing:.18em}
+.cashflow-flow-heading h2{margin:5px 0;color:#f4fbff;font-size:clamp(1.55rem,4vw,2.1rem);font-weight:950;letter-spacing:.09em}
+.cashflow-flow-heading h2 span{color:#5ce0d0}
+.cashflow-flow-heading p{margin:0;color:#b8cbdc;font-size:.92rem}
+.cashflow-flow-cards{gap:13px}
+.cashflow-flow-cards .card{min-height:142px}
+.cashflow-flow-cards .art{min-height:140px}
+.cashflow-flow-cards .fast-flow{--accent:#4ac8ff;--glow:#139de855}
+.cashflow-flow-cards .growing-flow{--accent:#42d6a0;--glow:#16b97855}
+.cashflow-flow-cards .stable{--accent:#e7bd63;--glow:#d39a3455}
+.cashflow-flow-cards .year-flow{--accent:#a99aff;--glow:#7860e955}
+.cashflow-flow-cards .cumulative-flow{--accent:#58d4d0;--glow:#18aaa455}
+.cashflow-flow-cards .fast-flow .tag{border-color:#239ed1;color:#c5f1ff}
+.cashflow-flow-cards .growing-flow .tag{border-color:#26a878;color:#c2ffe5}
+.cashflow-flow-cards .stable .tag{border-color:#b88b36;color:#ffe7b0}
+.cashflow-flow-cards .year-flow .tag{border-color:#8272d5;color:#e0d9ff}
+.cashflow-flow-cards .cumulative-flow .tag{border-color:#269d9a;color:#c5fffb}
+.cashflow-flow-cards .fast-flow .arrow{border-color:#4ac8ff}
+.cashflow-flow-cards .growing-flow .arrow{border-color:#42d6a0}
+.cashflow-flow-cards .stable .arrow{border-color:#e7bd63}
+.cashflow-flow-cards .year-flow .arrow{border-color:#a99aff}
+.cashflow-flow-cards .cumulative-flow .arrow{border-color:#58d4d0}
+@media(max-width:600px){
+ .cashflow-flow-nav{margin:10px auto 14px}
+ .cashflow-flow-nav-link{min-height:48px}
+ .cashflow-flow-heading{padding:16px 13px}
+ .cashflow-flow-cards{gap:10px}
+ .cashflow-flow-cards .card{min-height:104px}
+ .cashflow-flow-cards .art{min-height:102px}
+ .cashflow-flow-cards .tags{gap:5px}
+ .cashflow-flow-cards .tag{font-size:.66rem;padding:4px 7px}
+}
+</style>
+
+
+<style id="cashflow-flow-cards-width-v3">
+/* Компактная широкая навигация: пять равных карточек на всю ширину секции. */
+.cashflow-flow-cards{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:10px !important;
+  align-items:stretch;
+  width:100% !important;
+}
+.cashflow-flow-cards .card{
+  display:flex !important;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:158px !important;
+  padding:0 !important;
+  border-radius:18px !important;
+  text-align:center;
+}
+.cashflow-flow-cards .art{
+  display:none !important;
+}
+.cashflow-flow-cards .content{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-width:0;
+  padding:18px 10px 12px !important;
+}
+.cashflow-flow-cards .content h2{
+  width:100%;
+  font-size:clamp(.88rem,1.35vw,1.08rem) !important;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+.cashflow-flow-cards .content p{
+  margin-top:7px;
+  font-size:.78rem !important;
+  line-height:1.3;
+  text-align:center;
+}
+.cashflow-flow-cards .tags{
+  justify-content:center;
+  margin-top:10px;
+}
+.cashflow-flow-cards .tag{
+  white-space:normal;
+  justify-content:center;
+  font-size:.66rem;
+  line-height:1.2;
+}
+.cashflow-flow-cards .arrow{
+  position:absolute;
+  right:8px;
+  top:8px;
+  width:25px;
+  height:25px;
+  margin:0;
+  border-width:1px;
+  font-size:1.25rem;
+  padding:0 0 2px 1px;
+}
+@media(max-width:760px){
+  .cashflow-flow-cards{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  .cashflow-flow-cards .card{min-height:140px !important}
+  .cashflow-flow-cards .content{padding:17px 7px 10px !important}
+  .cashflow-flow-cards .content h2{font-size:.88rem !important}
+}
+@media(max-width:480px){
+  .cashflow-flow-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  .cashflow-flow-cards .card{min-height:128px !important}
+  .cashflow-flow-cards .content h2{font-size:.92rem !important}
+  .cashflow-flow-cards .content p{font-size:.72rem !important}
+}
+</style>
+
+
+<style id="cashflow-flow-card-pastel-dark-colors">
+/* Цвета карточек повторяют образец, но затемнены для контраста с белым текстом. */
+.cashflow-flow-cards .card.stable{
+  background:linear-gradient(145deg,#4b4568 0%,#302b4c 58%,#24233e 100%) !important;
+  border-color:#aaa0dc !important;
+  --accent:#aaa0dc;--glow:rgba(170,160,220,.28);
+}
+.cashflow-flow-cards .card.fast-flow{
+  background:linear-gradient(145deg,#61462b 0%,#45321f 58%,#30251d 100%) !important;
+  border-color:#e7b77d !important;
+  --accent:#e7b77d;--glow:rgba(231,183,125,.26);
+}
+.cashflow-flow-cards .card.growing-flow{
+  background:linear-gradient(145deg,#31564f 0%,#23443f 58%,#1b3435 100%) !important;
+  border-color:#8ecfc0 !important;
+  --accent:#8ecfc0;--glow:rgba(142,207,192,.25);
+}
+.cashflow-flow-cards .card.year-flow{
+  background:linear-gradient(145deg,#603d56 0%,#452c43 58%,#322338 100%) !important;
+  border-color:#dfa0c4 !important;
+  --accent:#dfa0c4;--glow:rgba(223,160,196,.25);
+}
+.cashflow-flow-cards .card.cumulative-flow{
+  background:linear-gradient(145deg,#554064 0%,#3e2e50 58%,#2c233e 100%) !important;
+  border-color:#c1a4df !important;
+  --accent:#c1a4df;--glow:rgba(193,164,223,.25);
+}
+.cashflow-flow-cards .card .content h2{color:#fff !important}
+.cashflow-flow-cards .card .content p{color:#e1e8f4 !important}
+.cashflow-flow-cards .card .tag{
+  background:rgba(8,15,32,.34) !important;
+  color:#f5f7ff !important;
+}
+.cashflow-flow-cards .card .arrow{
+  background:rgba(7,18,38,.68) !important;
+  color:#fff !important;
+}
+</style>
+
+
+<style id="cashflow-flow-card-regular-weight-v6">
+/* Убираем избыточную жирность текста только внутри карточек потоков. */
+.cashflow-flow-cards .card .content h2{
+  font-weight:500 !important;
+}
+.cashflow-flow-cards .card .content p{
+  font-weight:400 !important;
+}
+.cashflow-flow-cards .card .tag{
+  font-weight:500 !important;
+}
+.cashflow-flow-cards .card .arrow{
+  font-weight:400 !important;
+}
+</style>
+
+
+<style id="cashflow-potok-cash-logo-heading">
+.cashflow-flow-heading-logo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:170px;
+  padding:15px 20px 17px;
+}
+.cashflow-flow-heading-logo .cashflow-flow-logo{
+  display:block;
+  width:clamp(112px,13vw,158px);
+  height:auto;
+  max-height:130px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.24));
+}
+.cashflow-flow-heading-logo p{
+  margin:0;
+  color:#dce8f5;
+  font-size:.9rem;
+  line-height:1.4;
+  text-align:center;
+}
+@media(max-width:600px){
+  .cashflow-flow-heading-logo{min-height:145px;padding:12px 12px 14px;gap:7px}
+  .cashflow-flow-heading-logo .cashflow-flow-logo{width:112px;max-height:105px}
+  .cashflow-flow-heading-logo p{font-size:.82rem}
+}
+</style>
+
+
+<style id="cashflow-flow-unified-panel-v8">
+/* Заголовок и карточки объединены в единый визуальный блок. */
+.cashflow-flow-panel{
+  width:100%;
+  padding:clamp(14px,2vw,24px);
+  border:1px solid rgba(75,210,207,.58);
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(34,171,180,.14),transparent 58%),
+    linear-gradient(145deg,rgba(13,48,72,.92),rgba(7,25,48,.94));
+  box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden;
+}
+.cashflow-flow-panel .cashflow-flow-heading{
+  margin:0 0 clamp(12px,1.5vw,18px) !important;
+  padding:0 8px 10px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.cashflow-flow-panel .cashflow-flow-cards{
+  margin:0 !important;
+}
+@media(max-width:600px){
+  .cashflow-flow-panel{padding:12px;border-radius:18px}
+  .cashflow-flow-panel .cashflow-flow-heading{margin-bottom:10px !important;padding-bottom:8px !important}
+}
+</style>
+
+
+<style id="cashflow-flow-text-wordmark-v9">
+.cashflow-flow-heading-logo{
+  min-height:0 !important;
+  gap:9px !important;
+  padding:8px 10px 12px !important;
+}
+.cashflow-flow-wordmark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.22em;
+  margin:0 !important;
+  padding:5px 18px 7px;
+  border-radius:12px;
+  background:rgba(245,248,252,.96);
+  color:#111318;
+  font-size:clamp(2rem,4vw,3.15rem) !important;
+  font-weight:950 !important;
+  line-height:1.05 !important;
+  letter-spacing:.025em;
+  text-shadow:none !important;
+}
+.cashflow-flow-wordmark span{
+  color:#e53945 !important;
+  font-weight:950 !important;
+}
+.cashflow-flow-wordmark strong{
+  color:#111318 !important;
+  font-weight:950 !important;
+}
+.cashflow-flow-heading-logo p{
+  margin:0 !important;
+}
+@media(max-width:600px){
+  .cashflow-flow-heading-logo{min-height:0 !important;padding:6px 6px 10px !important;gap:7px !important}
+  .cashflow-flow-wordmark{font-size:clamp(1.7rem,8vw,2.25rem) !important;padding:5px 13px 6px}
+}
+</style>
+
+
+<style id="cashflow-flow-wordmark-inline-v10">
+.cashflow-flow-wordmark{
+  display:inline-flex !important;
+  align-items:baseline !important;
+  justify-content:center !important;
+  gap:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font-size:clamp(2rem,4vw,3.15rem) !important;
+  font-weight:950 !important;
+  letter-spacing:0 !important;
+  line-height:1.05 !important;
+}
+.cashflow-flow-wordmark span,
+.cashflow-flow-wordmark strong{
+  display:inline !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.cashflow-flow-wordmark span{color:#e53945 !important}
+.cashflow-flow-wordmark strong{color:#111318 !important}
+@media(max-width:600px){
+  .cashflow-flow-wordmark{font-size:clamp(1.7rem,8vw,2.25rem) !important}
+}
+</style>
+
+
+<style id="cashflow-flow-wordmark-size-v11">
+.cashflow-flow-wordmark{
+  font-size:clamp(2.8rem,5.8vw,4.4rem) !important;
+  line-height:1 !important;
+}
+@media(max-width:600px){
+  .cashflow-flow-wordmark{font-size:clamp(2.35rem,10vw,3.2rem) !important}
+}
+</style>
+
 </head>
 
 <body>
@@ -947,12 +1275,40 @@ main > section.cards > a.card.stable {
   <p class="cashflow-chat-note">Сообщения видны всем посетителям сайта и сохраняются на сервере.</p>
 </aside>
 <button id="chatLauncher" class="cashflow-chat-launcher" type="button" aria-label="Открыть чат CashFlow Ecosystem">💬 Чат</button>
-<section aria-label="Список симуляторов" class="cards">
+<section id="potok-cash" aria-label="Симуляторы потоков Cash" class="cashflow-flow-section">
+<div class="cashflow-flow-panel">
+<div class="cashflow-flow-heading cashflow-flow-heading-logo">
+  <h2 class="cashflow-flow-wordmark"><span>ПОТОК</span><strong>CASH</strong></h2>
+  <p>Выберите поток, чтобы открыть соответствующий симулятор и выполнить расчёт.</p>
+</div>
+<section aria-label="Список симуляторов потоков" class="cards cashflow-flow-cards">
 <a class="card stable" href="stable-flow.html">
 <div aria-hidden="true" class="art">⚖️</div>
-<div class="content"><h2>Стабильный Поток</h2><p>Симулятор стабильного потока · Россия</p><div class="tags"><span class="tag">▦ Фиксированные выплаты · 300 дней</span></div></div>
+<div class="content"><h2>Стабильный поток</h2><p>Симулятор стабильного потока</p><div class="tags"><span class="tag">▦ Фиксированные выплаты · 300 дней</span></div></div>
 <span aria-hidden="true" class="arrow">›</span>
 </a>
+<a class="card fast-flow" href="fast-flow.html">
+<div aria-hidden="true" class="art">⚡</div>
+<div class="content"><h2>Быстрый поток</h2><p>Симулятор быстрого потока</p><div class="tags"><span class="tag">30 дней · 15 начислений</span><span class="tag">БП / СБП</span></div></div>
+<span aria-hidden="true" class="arrow">›</span>
+</a>
+<a class="card growing-flow" href="growing-flow.html">
+<div aria-hidden="true" class="art">📈</div>
+<div class="content"><h2>Растущий поток</h2><p>Симулятор растущего потока</p><div class="tags"><span class="tag">Увеличение взноса</span></div></div>
+<span aria-hidden="true" class="arrow">›</span>
+</a>
+<a class="card year-flow" href="year-flow.html">
+<div aria-hidden="true" class="art">📅</div>
+<div class="content"><h2>Годовой поток</h2><p>Симулятор годового потока</p><div class="tags"><span class="tag">Выплаты после года · 50 недель</span></div></div>
+<span aria-hidden="true" class="arrow">›</span>
+</a>
+<a class="card cumulative-flow" href="cumulative-flow.html">
+<div aria-hidden="true" class="art">🏦</div>
+<div class="content"><h2>Накопительный поток</h2><p>Симулятор накопительного потока</p><div class="tags"><span class="tag">Накопление от 3 до 25 лет</span></div></div>
+<span aria-hidden="true" class="arrow">›</span>
+</a>
+</section>
+</div>
 </section>
 <section aria-label="Платформы CASHFLOW FUND" class="fund-platforms">
 <div class="ecr-heading"><h2>ПЛАТФОРМЫ <span>CASHFLOW FUND</span></h2><p>Выберите региональную площадку и перейдите к регистрации</p></div>
