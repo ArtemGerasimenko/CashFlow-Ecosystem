@@ -1795,15 +1795,26 @@ $('erubRate').addEventListener('input',update);
 $('erubRate').addEventListener('blur',()=>{const value=parseRateInput($('erubRate').value);if(Number.isFinite(value)&&value>=1)$('erubRate').value=formatRateInput(value);});
 document.querySelectorAll('input[name="period"]').forEach(el=>el.addEventListener('change',update));
 function buildCopyText(){
+ const amount=window.parseAmountInput($('amount').value);
+ const monthly=Number(String($('monthly').textContent).replace(/RUB/g,'').replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+ const rate=parseRateInput($('erubRate').value);
+ const topup=Number.isFinite(amount)&&Number.isFinite(monthly)?monthly-amount:NaN;
  return [
-  `Накопительный Поток (НП) · ${selectedYear()} лет`,
-  `Начальный взнос и ежемесячное пополнение: ${$('amount').value} RUB`,
-  `Коэффициент: ${$('multiplier').textContent}`,
-  `Период каждого этапа: ${$('duration').textContent}`,
-  `Курс: 1 ERUB = ${$('erubRate').value||'не указан'} RUB`,
-  `Подтяжка ERUB на один взнос: ${$('erubAmount').textContent}`,
-  `Ежемесячная выплата: ${$('monthly').textContent}`,
-  `Всего за период выплат: ${$('total').textContent}`
+  'НАКОПИТЕЛЬНЫЙ ПОТОК (НП)',
+  '',
+  'ПАРАМЕТРЫ РАСЧЁТА',
+  `Начальный взнос: ${fmt(amount)} RUB`,
+  `Ежемесячное пополнение: ${fmt(amount)} RUB`,
+  `Коэффициент: ${$('multiplier').textContent.trim()}`,
+  `Сумма выплаты за месяц: ${$('monthly').textContent.trim()}`,
+  `Сумма подтяжки на один взнос: ${fmt(topup)} RUB`,
+  `Курс ERUB: ${fmt(rate,2)} RUB за 1 ERUB`,
+  `ERUB для подтяжки одного взноса: ${$('erubAmount').textContent.trim()}`,
+  '',
+  'ВЫПЛАТЫ',
+  `Продолжительность выплат: ${$('duration').textContent.trim()}`,
+  `Ежемесячная выплата: ${$('monthly').textContent.trim()}`,
+  `Общая сумма выплат: ${$('total').textContent.trim()}`
  ].join('\n');
 }
 async function copyCalculation(){

@@ -1500,17 +1500,21 @@ function render(){
  el('copy').disabled=!(validAmount&&validRate);
 }
 function buildCopyText(){
+ const rate=parseNumericInput(el('rate').value);
  return [
- 'Стабильный Поток (СтП)',
- 'Площадка: 🇷🇺 Россия',
- `Номинал потока: ${el('outAmount').textContent}`,
- `Подтяжка (+200%): ${el('outBonus').textContent}`,
- `Курс ERUB: ${el('rate').value||'не указан'} RUB за 1 ERUB`,
- `Количество ERUB: ${el('outErub').textContent}`,
- `Курс подтяжки: ${el('rateUsed').textContent}`,
- `Ежедневная выплата (1%): ${el('outDaily').textContent}`,
- `Срок: ${DAYS} дней`,
- `Всего выплат: ${el('outPayout').textContent}`
+  'СТАБИЛЬНЫЙ ПОТОК (СтП)',
+  '',
+  'ПАРАМЕТРЫ РАСЧЁТА',
+  `Номинал потока: ${el('outAmount').textContent.trim()}`,
+  `Подтяжка: +${UPLIFT_PERCENT}%`,
+  `Сумма подтяжки: ${el('outBonus').textContent.trim()}`,
+  `Курс ERUB: ${fmt(rate,2)} RUB за 1 ERUB`,
+  `ERUB для подтяжки: ${el('outErub').textContent.trim()}`,
+  '',
+  'ВЫПЛАТЫ',
+  `Ежедневная выплата: ${el('outDaily').textContent.trim()}`,
+  `Продолжительность выплат: ${DAYS} дней`,
+  `Общая сумма выплат: ${el('outPayout').textContent.trim()}`
  ].join('\n');
 }
 async function copyCalculation(){

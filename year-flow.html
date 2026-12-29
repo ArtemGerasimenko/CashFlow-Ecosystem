@@ -2220,72 +2220,20 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
   <script>
     'use strict';
 
-    const originalTiers = [[1000,1.8],[2500,2],[5000,2.2],[10000,2.4],[25000,2.6],[50000,2.8],[100000,3]];
-    const polandTiers = [[4000,1.8],[10000,2],[20000,2.2],[40000,2.4],[100000,2.6],[200000,2.8],[400000,3]];
-    const chinaTiers = [[8000,1.8],[20000,2],[40000,2.2],[80000,2.4],[200000,2.6],[400000,2.8],[800000,3]];
-    const kyrgyzstanTiers = [[100000,1.8],[250000,2],[500000,2.2],[1000000,2.4],[2500000,2.6],[5000000,2.8],[10000000,3]];
     const russiaTiers = [[100000,1.8],[250000,2],[500000,2.2],[1000000,2.4],[2500000,2.6],[5000000,2.8],[10000000,3]];
-
-    const tiersByMarket = {
-      EU: originalTiers,
-      ES: originalTiers,
-      GB: originalTiers,
-      VIP: originalTiers,
-      PL: polandTiers,
-      CN: chinaTiers,
-      KG: kyrgyzstanTiers,
-      RU: russiaTiers
-    };
-
-    const marketNames = {
-      ES: '🇪🇸 Испания',
-      EU: '🇪🇺 Европа',
-      VIP: '⭐ VIP',
-      GB: '🇬🇧 Британия',
-      PL: '🇵🇱 Польша',
-      CN: '🇨🇳 Китай',
-      KG: '🇰🇬 Кыргызстан',
-      RU: '🇷🇺 Россия'
-    };
-
-    const defaultSettings = {
-      VIP: { currency: 'USDT', rate: '27', amount: 1000 },
-      EU:  { currency: 'EUR',  rate: '25', amount: 1000 },
-      ES:  { currency: 'EUR',  rate: '25', amount: 1000 },
-      GB:  { currency: 'GBP',  rate: '20', amount: 1000 },
-      PL:  { currency: 'PLN',  rate: '100', amount: 4000 },
-      CN:  { currency: 'CNY',  rate: '180', amount: 8000 },
-      KG:  { currency: 'KGS',  rate: '2500', amount: 100000 },
-      RU:  { currency: 'RUB',  rate: '', amount: 100000 }
-    };
-
     const $ = (selector) => document.querySelector(selector);
     const fmt = (value, digits = 2) => Number.isFinite(value)
       ? value.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits })
       : '—';
-
-    function getMarket() {
-      return 'RU';
-    }
-
-    function getTiers() {
-      return tiersByMarket[getMarket()] || originalTiers;
-    }
-
-    function getCurrency() {
-      return (defaultSettings[getMarket()] || defaultSettings.EU).currency;
-    }
-
-
-    function getToken() {
-      return getMarket() === 'RU' ? 'ERUB' : 'ECR';
-    }
+    function getTiers() { return russiaTiers; }
+    function getCurrency() { return 'RUB'; }
+    function getToken() { return 'ERUB'; }
 
     function populateAmounts(preferredAmount) {
       const select = $('#amount');
       const tiers = getTiers();
       const current = String(preferredAmount ?? select.value ?? tiers[0][0]);
-      const currency = getCurrency();
+      const currency = 'RUB';
 
       select.replaceChildren();
       for (const [nominal] of tiers) {
@@ -2325,14 +2273,13 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
     }
 
     function render() {
-      const market = getMarket();
       const tiers = getTiers();
       const amount = Number($('#amount').value);
-      const currency = getCurrency();
+      const currency = 'RUB';
       const pickerValue = $('#amountPickerValue');
       if (pickerValue) pickerValue.textContent = amount > 0 ? `${fmt(amount, 0)} ${currency}` : 'Выберите сумму';
       const rate = Number($('#rate').value);
-      const token = getToken();
+      const token = 'ERUB';
       const chosen = tiers.find(([nominal]) => nominal === amount) || null;
       const multiplier = chosen ? chosen[1] : null;
       const totalAfterPullup = multiplier === null ? NaN : amount * multiplier;
@@ -2366,19 +2313,22 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
     }
 
     function buildCopyText() {
-      const token = getToken();
+      const rate = Number(String($('#rate').value || '').replace(',', '.'));
       return [
-        'Симулятор Годового Потока (ГП)',
-        'Валюта расчёта: RUB',
-        `Сумма взноса: ${$('#outAmount').textContent}`,
-        `Коэффициент: ${$('#outPct').textContent}`,
-        `Сумма после полной подтяжки: ${$('#outBonus').textContent}`,
-        `Еженедельная выплата (1/50): ${$('#outTotal').textContent}`,
-        `${token} для полной подтяжки: ${$('#outEcr').textContent}`,
-        `Курс 1 ${token}: ${$('#outRate').textContent}`
+        'ГОДОВОЙ ПОТОК (ГП)',
+        '',
+        'ПАРАМЕТРЫ РАСЧЁТА',
+        `Сумма взноса: ${$('#outAmount').textContent.trim()}`,
+        `Коэффициент: ${$('#outPct').textContent.trim()}`,
+        `Сумма после полной подтяжки: ${$('#outBonus').textContent.trim()}`,
+        `Курс ERUB: ${fmt(rate, 2)} RUB за 1 ERUB`,
+        `ERUB для полной подтяжки: ${$('#outEcr').textContent.trim()}`,
+        '',
+        'ВЫПЛАТЫ',
+        `Еженедельная выплата: ${$('#outTotal').textContent.trim()}`,
+        'Количество выплат: 50'
       ].join('\n');
     }
-
     async function copyCalculation() {
       const textToCopy = buildCopyText();
       const feedback = $('#copyFeedback');
@@ -2424,7 +2374,7 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
 
     function renderAmountOptions() {
       const currentValue = $('#amount').value;
-      const currency = getCurrency();
+      const currency = 'RUB';
       amountOptions.replaceChildren();
       for (const [nominal, multiplier] of getTiers()) {
         const optionButton = document.createElement('button');

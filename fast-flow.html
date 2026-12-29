@@ -1881,7 +1881,7 @@ function render(){
  minimumWarning.textContent=`Номинал ниже минимального значения для выбранного типа потока.`;
  minimumWarning.hidden=Number.isFinite(a)&&a>=minimumDeposit;
  document.querySelector('#tiersHeading').textContent=`📈 ТАБЛИЦА ТАРИФОВ · ${k==='FF'?'БП':'СБП'}`;
- const token=market==='RU'?'ERUB':'ECR';
+ const token='ERUB';
  const safeAmount=Number.isFinite(a)&&a>0?a:0;
  const safeRate=Number.isFinite(r)&&r>0?r:0;
  const cascadePullupHeader=document.querySelector('#cascadePullupHeader');
@@ -1929,7 +1929,7 @@ function render(){
    payoutSubtext.textContent='Итоговая сумма выплачивается целиком одним платежом';
    dailyPayoutMetric.dataset.payoutMode='single';
  }
- document.querySelector('#ecr').textContent=safeAmount>0&&safeRate>0?`${fmt(p/safeRate,8)} ${market==='RU'?'ERUB':'ECR'}`:'—';
+ document.querySelector('#ecr').textContent=safeAmount>0&&safeRate>0?`${fmt(p/safeRate,8)} ERUB`:'—';
  document.querySelector('#rateUsed').textContent=Number.isFinite(r)?`${fmt(r,2)} RUB`:'—';
  document.querySelector('#pullupLabel').textContent=`Количество ERUB для подтяжки`;
  document.querySelector('#tiers').innerHTML=t.map(x=>`<tr class="${chosen&&chosen[0]===x[0]?'selected-nominal':''}"><td>${x[0].toLocaleString('ru-RU')} ${c.name}</td><td>+${fmt(x[1],1)}%</td></tr>`).join('');
@@ -2025,20 +2025,33 @@ document.querySelector('#kind').addEventListener('change',()=>{
   syncPicker();
 })();function buildCopyText() {
  const kind=document.querySelector('#kind').value;
- return [
-   `${kind==='FF'?'Быстрый поток':'Супер Быстрый Поток'} — расчёт`,
-   `Тип: ${kind==='FF'?'Быстрый поток · 30 дней':'Супер Быстрый Поток · 15 начислений'}`,
-   `Номинал потока: ${document.querySelector('#principal').textContent}`,
-   `${document.querySelector('#nextNominalThreshold').textContent}`,
-   `Курс ERUB: ${fmt(parseRateInput(document.querySelector('#rate').value),2)} RUB`,
-   `Применяемый тариф: ${document.querySelector('#pct').textContent}`,
-   `Сумма подтяжки: ${document.querySelector('#profit').textContent}`,
-   `Итоговая сумма с подтяжкой: ${document.querySelector('#total').textContent}`,
-   kind==='FF'
-     ? `Ежедневная выплата · 30 дней: ${document.querySelector('#dailyPayout').textContent}`
-     : `Порядок выплаты: после завершения 15 начислений итоговая сумма выплачивается целиком одним платежом`,
-   `Количество ERUB для подтяжки: ${document.querySelector('#ecr').textContent}`
- ].join('\n');
+ const isFast=kind==='FF';
+ const rate=fmt(parseRateInput(document.querySelector('#rate').value),2);
+ const next=document.querySelector('#nextNominalValue').textContent.trim();
+ const copyRub=value=>{const n=Number(String(value).replace(/RUB/g,'').replace(/[+\s\u00a0\u202f]/g,'').replace(',','.'));return Number.isFinite(n)?`${n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})} RUB`:'—';};
+ const principal=copyRub(document.querySelector('#principal').textContent);
+ const nextNumber=Number(String(next).replace(/RUB/g,'').replace(/[+\s\u00a0\u202f]/g,'').replace(',','.'));
+ const nextValue=Number.isFinite(nextNumber)?`${nextNumber.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})} RUB`:'—';
+ const lines=[
+  isFast?'БЫСТРЫЙ ПОТОК (БП)':'СУПЕРБЫСТРЫЙ ПОТОК (СБП)',
+  '',
+  'ПАРАМЕТРЫ РАСЧЁТА',
+  `Номинал потока: ${principal}`,
+  `До следующего порога: ${next.startsWith('+')?'+':''}${nextValue}`,
+  `Применяемый тариф: ${document.querySelector('#pct').textContent.trim()}`,
+  `Сумма подтяжки: ${document.querySelector('#profit').textContent.trim()}`,
+  `Итоговая сумма с подтяжкой: ${document.querySelector('#total').textContent.trim()}`,
+  `Курс ERUB: ${rate} RUB за 1 ERUB`,
+  `ERUB для подтяжки: ${document.querySelector('#ecr').textContent.trim()}`,
+  '',
+  'ВЫПЛАТЫ'
+ ];
+ if(isFast){
+  lines.push(`Ежедневная выплата: ${document.querySelector('#dailyPayout').textContent.trim()}`,'Количество начислений: 30');
+ }else{
+  lines.push('Количество начислений: 15','Порядок выплаты: одним платежом после завершения всех начислений',`Сумма выплаты: ${document.querySelector('#total').textContent.trim()}`);
+ }
+ return lines.join('\n');
 }
 
 async function copyCalculation() {
@@ -2073,11 +2086,8 @@ document.querySelector('#copy').addEventListener('click',copyCalculation);;rende
 
 /* Dynamic hero heading: program + selected platform */
 (function(){
-  const names = {
-    EU: 'Европа', ES: 'Испания', UK: 'Британия',
-    PL: 'Польша', CN: 'Китай', KG: 'Кыргызстан', RU: 'Россия'
-  };
-  const flags = {EU:'🇪🇺', ES:'🇪🇸', UK:'🇬🇧', PL:'🇵🇱', CN:'🇨🇳', KG:'🇰🇬', RU:'🇷🇺'};
+  const names = { RU: 'Россия' };
+  const flags = { RU: '🇷🇺' };
   const usageSteps = document.getElementById('usageSteps');
   const usageContent = {
     FF: [

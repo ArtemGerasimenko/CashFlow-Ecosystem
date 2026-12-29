@@ -1024,7 +1024,7 @@ html[data-theme="dark"] #nextTopUpValue.remaining-low{color:#54d69a!important}
 #outThreshold{display:block;margin-top:6px;color:var(--muted);font-size:.78rem;line-height:1.4;font-weight:600}
 html[data-theme="dark"] #outThreshold{color:#a9bdca}
 </style>
-
+\n
 <style id="cashflow-erub-course-reference-style">
 .metric.token-course-card { padding: 15px 17px !important; }
 .metric-subtext.token-rate-line {
@@ -1172,7 +1172,7 @@ html[data-theme="dark"] .metric.token-course-card .metric-subtext.token-rate-lin
   <h2 id="usageHeading">ℹ️ КАК ПОЛЬЗОВАТЬСЯ РАСЧЁТОМ</h2>
   <ol>
     <li><strong>Укажите сумму пополнения.</strong> Введите сумму в валюте выбранной площадки.</li>
-    <li><strong>Проверьте курс ERUB.</strong> Для России укажите актуальную стоимость 1 ERUB в RUB вручную.</li>
+    <li><strong>Проверьте курс ERUB.</strong> Укажите актуальную стоимость 1 ERUB в RUB вручную.</li>
     <li><strong>Проверьте процент подтяжки.</strong> Он определяется автоматически на основании суммы пополнения и тарифной таблицы выбранной площадки.</li>
     <li><strong>Изучите результат.</strong> Калькулятор покажет процент подтяжки, сумму подтяжки, итоговую сумму и количество ERUB для подтяжки.</li>
     <li><strong>Скопируйте расчёт.</strong> Нажмите кнопку под результатами, чтобы скопировать основные параметры.</li>
@@ -1180,50 +1180,32 @@ html[data-theme="dark"] .metric.token-course-card .metric-subtext.token-rate-lin
 </section>
 </main>
 <script>
-const tiersByMarket = {
- ES: [[50,50],[100,60],[250,70],[500,80],[1000,100],[2000,110],[3000,120],[5000,130],[10000,150]],
- EU: [[50,50],[100,60],[250,70],[500,80],[1000,100],[2000,110],[3000,120],[5000,130],[10000,150]],
- GB: [[50,50],[100,60],[250,70],[500,80],[1000,100],[2000,110],[3000,120],[5000,130],[10000,150]],
- PL: [[250,60],[500,70],[1000,80],[2500,100],[5000,110],[10000,120],[15000,130],[25000,150],[50000,160],[100000,170]],
- CN: [[500,50],[1000,60],[2500,70],[5000,80],[10000,100],[20000,110],[30000,120],[50000,130],[100000,150]],
- KG: [[1000,50],[5000,60],[10000,80],[50000,100],[100000,120],[500000,150],[1000000,170]],
- RU: [[100,50],[5000,75],[10000,100],[50000,125],[100000,150],[500000,175],[1000000,200]]
-};
-function getTiers(){ return tiersByMarket[document.querySelector('#market').value] || tiersByMarket.ES; }
-const marketNames = {ES:'🇪🇸 Испания',EU:'🇪🇺 Европа',GB:'🇬🇧 Британия',PL:'🇵🇱 Польша',CN:'🇨🇳 Китай',KG:'🇰🇬 Кыргызстан',RU:'🇷🇺 Россия'};
-const marketCurrency = {ES:'EUR',EU:'EUR',GB:'GBP',PL:'PLN',CN:'CNY',KG:'KGS',RU:'RUB'};
-const marketRate = {ES:25,EU:25,GB:20,PL:100,CN:180,KG:2500,RU:''};
-const minDepositByMarket = {ES:1,EU:1,GB:1,PL:1,CN:1,KG:100,RU:100};
-function getMinThreshold(market=document.querySelector('#market').value){ return minDepositByMarket[market] ?? 1; }
+const tiers = [[100,50],[5000,75],[10000,100],[50000,125],[100000,150],[500000,175],[1000000,200]];
+function getTiers(){ return tiers; }
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-let previousMarket=document.querySelector('#market').value;
+const market='RU';
 function render(){
- const market=document.querySelector('#market').value;
  document.querySelector('#pageTitle').textContent='Симулятор Растущего Потока';
  const rateInput=document.querySelector('#rate');
- const isRussia=market==='RU';
+ const isRussia=true;
  const currencyInput=document.querySelector('#currency');
- if(isRussia){rateInput.readOnly=false;rateInput.removeAttribute('readonly');rateInput.removeAttribute('aria-readonly');rateInput.removeAttribute('inputmode');}
- else {rateInput.readOnly=true;rateInput.setAttribute('readonly','');rateInput.setAttribute('aria-readonly','true');rateInput.setAttribute('inputmode','none');rateInput.value=String(marketRate[market]||250);}
- currencyInput.readOnly=true; currencyInput.setAttribute('readonly',''); currencyInput.setAttribute('aria-readonly','true');
- currencyInput.value=marketCurrency[market]||'EUR';
- if(isRussia && previousMarket!=='RU') rateInput.value='';
- previousMarket=market;
+ rateInput.readOnly=false; rateInput.removeAttribute('readonly'); rateInput.removeAttribute('aria-readonly');
+ currencyInput.value='RUB';
  const amountRaw=document.querySelector('#amount').value.trim().replace(/[\s\u00a0\u202f]/g,'');
  const amount=amountRaw===''?NaN:Number(amountRaw);
- const currency=(document.querySelector('#currency').value.trim()||marketCurrency[market]||'валюта').toUpperCase();
+ const currency='RUB';
  const rateRaw=document.querySelector('#rate').value.trim();
  const rate=rateRaw===''?NaN:Number(rateRaw.replace(',', '.'));
- const minThreshold=getMinThreshold(market);
+ const minThreshold=100;
  const amountInput=document.querySelector('#amount');
  amountInput.min=String(minThreshold);
  const belowMinimum=!Number.isFinite(amount)||amount<minThreshold;
  const minWarning=document.querySelector('#minWarning');
  minWarning.textContent=belowMinimum?`Минимальный взнос от ${fmt(minThreshold,0)} ${currency}.`:'';
  minWarning.hidden=!belowMinimum;
- const token=market==='RU'?'ERUB':'ECR';
+ const token='ERUB';
  document.querySelector('#tokenLabel').textContent=`Количество ${token} для подтяжки`;
- document.querySelector('#rateLabel').textContent=isRussia?'Стоимость 1 ERUB в RUB':`Курс подтяжки · ${currency} за 1 ECR`;
+ document.querySelector('#rateLabel').textContent='Курс подтяжки · RUB за 1 ERUB';
  const tiers=getTiers(); let chosen=null; if(!belowMinimum){ chosen=tiers[0]||null; for(const tier of tiers) if(amount>=tier[0]) chosen=tier; }
  const pct=chosen?chosen[1]:null,bonus=(pct===null||!Number.isFinite(amount))?0:amount*pct/100,total=(pct===null||!Number.isFinite(amount))?NaN:amount+bonus,ecr=(Number.isFinite(rate)&&rate>0)?bonus/rate:NaN;
  document.querySelector('#outAmount').textContent=Number.isFinite(amount)&&amount>0?`${fmt(amount)} ${currency}`:'—';
@@ -1232,7 +1214,7 @@ function render(){
  document.querySelector('#outBonus').textContent=pct===null||!Number.isFinite(amount)?'—':`${fmt(bonus)} ${currency}`;
  document.querySelector('#outTotal').textContent=pct===null||!Number.isFinite(total)?'—':`${fmt(total)} ${currency}`;
  document.querySelector('#outEcr').textContent=pct===null||!Number.isFinite(ecr)||!(rate>0)?'—':`${fmt(ecr,8)} ${token}`;
- document.querySelector('#outTokenRateValue').textContent=Number.isFinite(rate)&&rate>0?`${fmt(rate,2)} ${isRussia?'RUB':`${currency} за 1 ECR`}`:'не указан';
+ document.querySelector('#outTokenRateValue').textContent=Number.isFinite(rate)&&rate>0?`${fmt(rate,2)} RUB за 1 ERUB`:'не указан';
  const nextTier=tiers.find(t=>Number.isFinite(amount)&&Number(amount)<Number(t[0]));
  const nextTopUpValue=document.querySelector('#nextTopUpValue');
  nextTopUpValue.classList.remove('remaining-high','remaining-medium','remaining-low');
@@ -1256,30 +1238,20 @@ function render(){
  document.querySelector('#tiers').innerHTML=tiers.map(t=>`<tr class="${chosen&&chosen[0]===t[0]?'active-row':''}"><td>от ${fmt(t[0],0)} ${currency}</td><td>+${fmt(t[1],0)}%</td></tr>`).join('');
  document.querySelector('#copy').disabled=belowMinimum;
 }
-document.querySelectorAll('#amount,#currency,#rate').forEach(el=>el.addEventListener('input',render));
-document.querySelector('#market').addEventListener('change',()=>{
- const market=document.querySelector('#market').value;
- const currency=marketCurrency[market]||'EUR';
- document.querySelector('#currency').value=currency;
- if(market==='RU'){document.querySelector('#rate').value='';}else{document.querySelector('#rate').value=String(marketRate[market]||250);}
- const amountInput=document.querySelector('#amount');
- const minThreshold=getMinThreshold(market);
- amountInput.min=String(minThreshold);
- // При каждом переключении площадки сразу устанавливаем её минимальный порог входа.
- amountInput.value=String(minThreshold);
- render();
-});
+document.querySelectorAll('#amount,#rate').forEach(el=>el.addEventListener('input',render));
+
 function buildCopyText() {
- const market=document.querySelector('#market').value;
- const token=market==='RU'?'ERUB':'ECR';
+ const rate=Number(String(document.querySelector('#rate').value||'').replace(',','.'));
  return [
-  `Растущий Поток (РП) — расчёт`,
-  `Сумма пополнения: ${document.querySelector('#outAmount').textContent}`,
-  `Процент подтяжки: ${document.querySelector('#outPct').textContent}`,
-  `Сумма подтяжки: ${document.querySelector('#outBonus').textContent}`,
-  `Итоговая сумма после подтяжки: ${document.querySelector('#outTotal').textContent}`,
-  `Курс ${token}: ${document.querySelector('#rate').value || 'не указан'} ${market==='RU'?'RUB':'за 1 ECR'}`,
-  `${token} для подтяжки: ${document.querySelector('#outEcr').textContent}`
+  'РАСТУЩИЙ ПОТОК (РП)',
+  '',
+  'ПАРАМЕТРЫ РАСЧЁТА',
+  `Сумма пополнения: ${document.querySelector('#outAmount').textContent.trim()}`,
+  `Подтяжка: ${document.querySelector('#outPct').textContent.trim()}`,
+  `Сумма подтяжки: ${document.querySelector('#outBonus').textContent.trim()}`,
+  `Итоговая сумма после подтяжки: ${document.querySelector('#outTotal').textContent.trim()}`,
+  `Курс ERUB: ${fmt(rate,2)} RUB за 1 ERUB`,
+  `ERUB для подтяжки: ${document.querySelector('#outEcr').textContent.trim()}`
  ].join('\n');
 }
 async function copyCalculation() {
@@ -1309,7 +1281,7 @@ document.querySelector('#copy').addEventListener('click',copyCalculation);
 
 render();
 // Обновляем отображаемый курс, если страница остаётся открытой после полуночи по Москве.
-setInterval(()=>{ if(document.querySelector('#market').value==='RU') render(); },30000);
+setInterval(render,30000);
 </script>
 <script id="theme-switch-script">
 (() => {
