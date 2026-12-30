@@ -2116,6 +2116,102 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
 @media (max-width:760px) { .hero #yearDescription { width:100% !important; } }
 </style>
 
+
+<style id="year-flow-fast-flow-header-description">
+
+/* Fast Flow layout aligned to Growing Flow: shared CashFlow cards, fields, metrics and hints. */
+.hero{display:flex!important;flex-direction:column!important;gap:0!important}
+.hero .conditions-block{max-width:900px!important;margin:20px 0 0!important;padding-top:17px!important;border-top:1px solid rgba(22,143,136,.20)!important}
+.hero .conditions-block[hidden]{display:none!important}
+.hero .conditions-block h2{margin:0 0 12px!important;color:#087f73!important;font-size:.86rem!important;font-weight:800!important;line-height:1.4!important;letter-spacing:.02em!important}
+.hero .conditions-copy{display:grid!important;gap:14px!important}
+.hero .conditions-copy p{max-width:850px!important;margin:0!important;color:#526b7d!important;font-size:.96rem!important;line-height:1.6!important}
+.hero .conditions-copy strong{color:#203b50!important;font-weight:800!important}
+#calculator{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:16px!important}
+#calculator>.card{margin:0!important;padding:clamp(18px,2.2vw,26px)!important}
+.card{min-width:0!important;margin:16px 0!important;padding:clamp(18px,2.2vw,26px)!important}
+.card h2{margin:0 0 18px!important}
+.intro{margin:0 0 18px!important;color:#526b7d!important;font-size:.92rem!important;line-height:1.58!important}
+#calculator .field{min-width:0!important;margin:0!important}
+#calculator .field label{display:block!important;margin:0 0 8px!important}
+#calculator>.card>.field{margin-bottom:16px!important}
+.ff-fields-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:16px!important}
+#calculator .hint{display:block!important;margin:9px 0 0!important;padding:11px 13px!important;border:1px solid #d6e3e9!important;border-radius:13px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.84rem!important;line-height:1.5!important}
+#calculator .min-warning{margin:8px 2px 0!important;color:#c62828!important;font-size:.86rem!important;font-weight:800!important;line-height:1.45!important}
+#calculator .min-warning[hidden]{display:none!important}
+.metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.metric{min-width:0!important;padding:17px 18px!important;border:1px solid #d7e4ea!important;border-radius:17px!important;background:linear-gradient(145deg,#f8fbfc,#f1f7f8)!important}
+.metric span{display:block!important;margin-bottom:7px!important;color:#718493!important;font-size:.86rem!important;font-weight:700!important;line-height:1.4!important}
+.metric strong{display:block!important;margin-top:0!important;color:#203b50!important;font-size:clamp(1.1rem,2vw,1.45rem)!important;font-weight:850!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+.metric.primary{border-color:#b9dfd9!important;background:linear-gradient(135deg,#e8f7f4,#edf7fb)!important}
+.metric.primary strong{color:#08786f!important}
+.metric.wide{grid-column:1/-1!important}
+.metric-subtext{display:block!important;margin-top:6px!important;color:#718493!important;font-size:.78rem!important;line-height:1.4!important}
+.metric-subtext.next-threshold{font-weight:600!important}
+.metric-subtext.next-threshold #nextNominalValue{display:inline!important;font-weight:850!important;transition:color .18s ease!important}
+#nextNominalValue.remaining-high{color:#d93636!important}
+#nextNominalValue.remaining-medium{color:#e58a18!important}
+#nextNominalValue.remaining-low{color:#15966a!important}
+html[data-theme="dark"] #nextNominalValue.remaining-high{color:#ff6969!important}
+html[data-theme="dark"] #nextNominalValue.remaining-medium{color:#ffb347!important}
+html[data-theme="dark"] #nextNominalValue.remaining-low{color:#54d69a!important}
+
+.result-status{margin:16px 0 0!important;white-space:normal!important}
+.note{margin:14px 0 0!important;padding:13px 14px!important;border:1px solid #d6e3e9!important;border-radius:14px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.86rem!important;line-height:1.55!important}
+.copy-feedback{min-height:1.35em!important;margin:8px 2px 0!important;color:#087f73!important;font-size:.82rem!important;line-height:1.4!important}
+#tariffTable.tariff-reference{margin:16px 0!important;padding:clamp(18px,2.2vw,26px)!important}
+#tariffTable .tariff-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;border:1px solid #d6e3e9!important;border-radius:16px!important;background:#fff!important;-webkit-overflow-scrolling:touch!important}
+#tariffTable .vip-tariff-table{width:100%!important;min-width:360px!important;border-collapse:collapse!important;background:#fff!important;font-size:.9rem!important}
+#tariffTable .vip-tariff-table th,#tariffTable .vip-tariff-table td{padding:12px 14px!important;border-bottom:1px solid #e5edf1!important;text-align:left!important;white-space:nowrap!important}
+#tariffTable .vip-tariff-table th{background:#eff6f7!important;color:#36566a!important;font-size:.84rem!important;font-weight:800!important}
+#tariffTable .vip-tariff-table td{color:#405b6e!important;font-size:.9rem!important;font-variant-numeric:tabular-nums!important}
+#tariffTable .vip-tariff-table tbody tr.selected-nominal{background:#e5f5f2!important;color:#087f73!important;font-weight:750!important}
+#tariffTable .vip-tariff-table tbody tr.selected-nominal td{background:transparent!important;color:#087f73!important;font-weight:750!important}
+#tariffTable .foot{display:block!important;margin:9px 0 0!important;padding:11px 13px!important;border:1px solid #d6e3e9!important;border-radius:13px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.84rem!important;line-height:1.5!important}
+.usage-guide.usage-card ol{display:grid!important;gap:10px!important;margin:0!important;padding-left:1.35rem!important;color:#405b6e!important;font-size:.91rem!important;line-height:1.58!important}
+.usage-guide.usage-card ol li{margin:0!important;padding-left:3px!important}
+.usage-guide.usage-card ol strong{color:#087f73!important;font-weight:780!important}
+.usage-guide .usage-note{display:block!important;margin-top:16px!important;padding:13px 14px!important;border:1px solid #d6e3e9!important;border-radius:14px!important;background:#f3f7fa!important;color:#5b7182!important;font-size:.86rem!important;line-height:1.55!important}
+@media(max-width:760px){
+  #calculator{gap:12px!important;margin-top:12px!important}
+  #calculator>.card,#tariffTable,.usage-guide{padding:18px!important;border-radius:20px!important}
+  .hero .conditions-block{margin-top:16px!important;padding-top:14px!important}
+  .hero .conditions-copy{gap:12px!important}
+  .hero .conditions-copy p{font-size:.92rem!important;line-height:1.58!important}
+  .ff-fields-grid{grid-template-columns:1fr!important;gap:12px!important}
+  .metrics{gap:9px!important}
+  .metric{padding:14px!important}
+  .metric strong{font-size:1.18rem!important}
+}
+@media(max-width:430px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .metric.wide{grid-column:1/-1!important}
+  .metric{padding:12px!important}
+  .metric.result-secondary span{font-size:.76rem!important;line-height:1.32!important}
+  .metric.result-secondary strong{font-size:clamp(.82rem,3.8vw,1.02rem)!important;line-height:1.28!important;overflow-wrap:anywhere!important}
+  .metric.result-secondary .metric-subtext{font-size:.70rem!important;line-height:1.32!important}
+  #tariffTable .vip-tariff-table{min-width:320px!important}
+}
+html[data-theme="dark"] .hero .conditions-block{border-top-color:rgba(104,223,206,.22)!important}
+html[data-theme="dark"] .hero .conditions-block h2{color:#75d8c8!important}
+html[data-theme="dark"] .hero .conditions-copy p{color:#b8cbd8!important}
+html[data-theme="dark"] .hero .conditions-copy strong{color:#edf4ff!important}
+html[data-theme="dark"] .intro{color:#9aafbf!important}
+html[data-theme="dark"] #calculator .hint,html[data-theme="dark"] #tariffTable .foot,html[data-theme="dark"] .note,html[data-theme="dark"] .usage-guide .usage-note{border-color:#304658!important;background:#142333!important;color:#bfd0dc!important}
+html[data-theme="dark"] .metric{border-color:#30475b!important;background:linear-gradient(145deg,#17293a,#122131)!important}
+html[data-theme="dark"] .metric span,html[data-theme="dark"] .metric-subtext{color:#a9bdca!important}
+html[data-theme="dark"] .metric strong{color:#edf4fb!important}
+html[data-theme="dark"] .metric.primary{border-color:#286d68!important;background:linear-gradient(135deg,#163a3b,#173144)!important}
+html[data-theme="dark"] .metric.primary strong{color:#8de1d2!important}
+html[data-theme="dark"] #tariffTable .tariff-table-wrap{border-color:#344b5e!important;background:#101d2b!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table{background:#101d2b!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table th{background:#1b3042!important;color:#c5d8e4!important;border-color:#30465a!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table td{color:#d4e0e9!important;border-color:#2b4053!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal{background:#1c4148!important;color:#b9eee4!important}
+html[data-theme="dark"] #tariffTable .vip-tariff-table tbody tr.selected-nominal td{background:transparent!important;color:#b9eee4!important}
+html[data-theme="dark"] .usage-guide.usage-card ol{color:#c5d6e1!important}
+
+</style>
 </head>
 <body>
   <main>
@@ -2126,11 +2222,13 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
         <span id="pageTitle">Симулятор Годового Потока</span>
       </h1>
       
-      <div id="yearDescription" class="sff-hero-info" aria-label="Условия и описание">
-        <div class="sff-hero-info-title">УСЛОВИЯ И ОПИСАНИЕ</div>
-        <p><strong>Годовой Поток (ГП)</strong> — формат, в котором выбранный номинал создаётся один раз. В отличие от потоков с регулярным пополнением, для него не требуется ежемесячно вносить фиксированную сумму.</p>
-        <p>После создания потока сумма увеличивается по коэффициенту выбранного номинала. Через год после открытия начинаются еженедельные выплаты: итоговая сумма делится на 50 равных частей, по одной части в неделю.</p>
-        <p>Коэффициент зависит от выбранного номинала: для каждого доступного значения установлен свой тариф. Выбранный тариф отображается в таблице ниже.</p>
+      <div aria-label="УСЛОВИЯ И ОПИСАНИЕ" aria-live="polite" class="conditions-block" id="yearDescription">
+        <h2>УСЛОВИЯ И ОПИСАНИЕ</h2>
+        <div class="conditions-copy">
+          <p><strong>Годовой Поток (ГП)</strong> — формат, в котором выбранный номинал создаётся один раз. В отличие от потоков с регулярным пополнением, для него не требуется ежемесячно вносить фиксированную сумму.</p>
+          <p>После создания потока сумма увеличивается по коэффициенту выбранного номинала. Через год после открытия начинаются еженедельные выплаты: итоговая сумма делится на 50 равных частей, по одной части в неделю.</p>
+          <p>Коэффициент зависит от выбранного номинала: для каждого доступного значения установлен свой тариф. Выбранный тариф отображается в таблице ниже.</p>
+        </div>
       </div>
     </header>
 
