@@ -2460,13 +2460,12 @@ html[data-theme="dark"] #calculator > .result-card .metric.primary strong { colo
     });
 
     function syncMarketSettings(resetAmount = true) {
-      const settings = defaultSettings.RU;
       $('#rate').readOnly = false;
       $('#rate').removeAttribute('readonly');
       $('#rate').setAttribute('inputmode', 'decimal');
       $('#rate').removeAttribute('aria-readonly');
       $('#rate').setAttribute('aria-label', 'Введите курс ERUB вручную в российских рублях');
-      if (resetAmount) populateAmounts(settings.amount);
+      if (resetAmount) populateAmounts();
       render();
     }
 
